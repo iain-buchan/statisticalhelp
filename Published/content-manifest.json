@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "format": "statsdirect-published-content-v1",
   "publisher": "StatsDirectHelpEditor",
-  "publicationId": "3bafaac6-73e8-458f-8bf3-6f561db1f4af",
-  "publishedAtUtc": "2026-11-29T17:08:27.9620263+00:00",
+  "publicationId": "d3ad8592-74bd-4080-bc10-9f633705cbeb",
+  "publishedAtUtc": "2026-11-29T17:49:54.3732077+00:00",
   "producer": {
     "version": "1.0.7\u002Bd0c65c553c8194c4733066b0367a54d2a37bb11e",
     "sourceCommit": "d0c65c553c8194c4733066b0367a54d2a37bb11e"
   },
-  "helpSourceSha256": "01d1b78990564649a5400bb613b4de32705d85a7a1aff63dd4191bc6954be757",
+  "helpSourceSha256": "2c6523aa47731b17b821fcfa36177c10824f4e14928923e40a48af607ac717a9",
   "tutorSourceSha256": "3779ac876448b0fd685ba232f53c5da0801bce738d6ad8f23e2f997c657b0368",
   "artifacts": {
     "website": {
@@ -28,7 +28,7 @@
         {
           "path": ".statsdirect-help-website.json",
           "bytes": 120355,
-          "sha256": "79264db9fc0dadc9948f44d3daee977d3e2b0715e1d4496e1f2232bc32d90ec4"
+          "sha256": "0e9648c0ae5211cbfcc3875e02202e420590701049bd267f8754a0e501493f3b"
         },
         {
           "path": "Data/Alias.xml",
@@ -297,13 +297,13 @@
         },
         {
           "path": "basics/worksheet_ai.htm",
-          "bytes": 19464,
-          "sha256": "f197970c2b7f794ea5c73efdc332ae0d69e6cf9032357924b0b5d6119a9dc4d5"
+          "bytes": 19442,
+          "sha256": "1b5321cb65f6bf832c0f6ca7cbca3c2d253ae53e4f73568b3db3fb8c748621a2"
         },
         {
           "path": "build-info.json",
-          "bytes": 218,
-          "sha256": "08d69248bc5dcd5556563f172c0889b8d4f3ca6c92f4157d16fd55f9a46e25d0"
+          "bytes": 219,
+          "sha256": "d3c2a16cd1ca3faa31def494f620f097f5cfc8642e6bf92f94c3bd9efa86a3dd"
         },
         {
           "path": "chi_square_tests/22.htm",
@@ -3498,7 +3498,7 @@
         {
           "path": "resources/help-editor-runtime/publication.json",
           "bytes": 132,
-          "sha256": "59174ba12763a40d2f1f066b690026f492d50296db030079d764cbb30305365c"
+          "sha256": "03b9b813bfeea68a6ae8c9afb4a395c37bd41201b52b1265a9f1b07a60c2d57a"
         },
         {
           "path": "resources/help-editor-runtime/topic.css",
@@ -4077,8 +4077,8 @@
         },
         {
           "path": "search-index.js",
-          "bytes": 886490,
-          "sha256": "38f600b8228646eed9e00d626d73a2233c20cc96c1015d7f6ea10b089bac2114"
+          "bytes": 886497,
+          "sha256": "6099d211592d613ca1725c42ea3a8cd2aa3de5744206fa822e4a46ddb667cdb1"
         },
         {
           "path": "survival_analysis/abridged_life_table.htm",
@@ -4426,7 +4426,7 @@
         {
           "path": ".statsdirect-desktop-help.json",
           "bytes": 221898,
-          "sha256": "9da4bd37793e0b5a4b0f2690b8bdca2fecc5b49ec4c95272c232d320cf6e0963"
+          "sha256": "03bf6bf08ab1b978c3a9141d01038f3e1f4df896c369a0b3c0c998c72d4ca013"
         },
         {
           "path": ".statsdirect-help-output.json",
@@ -4700,13 +4700,13 @@
         },
         {
           "path": "basics/worksheet_ai.htm",
-          "bytes": 19487,
-          "sha256": "24cb723e6bfa33a6688ab879ca0d19477f6bc69c6a638b887469e4ba64b58d62"
+          "bytes": 19465,
+          "sha256": "dde04bb821265d245a115a61152004a9ca16672c64e64451108d9a15a3f76dff"
         },
         {
           "path": "build-info.json",
           "bytes": 220,
-          "sha256": "d508acb19ba68fc9a6739c51f865353b8d654ed3303d58442b9d6d93db4ca3db"
+          "sha256": "00297485c1367422cd4def72ecf3e1f18edc3d5bd5dae007dd1f2856409122ba"
         },
         {
           "path": "chi_square_tests/22.htm",
@@ -7901,7 +7901,7 @@
         {
           "path": "resources/help-editor-runtime/publication.json",
           "bytes": 133,
-          "sha256": "96481ccc7f79d099f9b1d41e2c1c9e5906da55c1c1575d2d742695f981fbe952"
+          "sha256": "39b39a2697fde4015eb5e6b38cb5eec7355724bc4a8de973f5180565d3c4f2e4"
         },
         {
           "path": "resources/help-editor-runtime/topic.css",
@@ -8480,8 +8480,8 @@
         },
         {
           "path": "search-index.js",
-          "bytes": 886532,
-          "sha256": "3b2a99adb01302a37d0d9bf46fbcab50618c47517e9144878065697e7890ebfc"
+          "bytes": 886539,
+          "sha256": "e849a5bc9ead6c4cdf4ed35a4f2f8f0c8bc479bda3f00d0a8f5b9598efd74237"
         },
         {
           "path": "survival_analysis/abridged_life_table.htm",
@@ -8845,7 +8845,7 @@
         {
           "path": "manifest.json",
           "bytes": 43737,
-          "sha256": "f92105a0240d607dde105e1fabb2bb457cfa40c4ed8ac973ea03d2cb7958c989"
+          "sha256": "4f1f11efc710a063ac0600ae1c657f0e7a6ba98ad3d217b0aa491950995321e6"
         },
         {
           "path": "questions.json",
