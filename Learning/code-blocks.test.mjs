@@ -29,11 +29,13 @@ test('the reference reader returns the code blocks the examples give', () => {
 });
 test('the page differs from the readers only in the cases recorded as differences', () => {
   // A new difference is a decision, not an accident: a case gains "page" here and in this list together.
-  // learning-v1.1.13 (marked 18): the page now ends a quoted block at a line with no quote marker, closes a fence
-  // followed by a tab, and does not close one followed by the other fence character. Under a numbered step, a short
-  // code line after a blank line now stays in the block, as the readers have it.
+  // learning-v1.1.13 (marked 18): the page now ends a quoted block at a line with no quote marker, keeps two spaces of
+  // a tab after a quote marker (CommonMark's tab stops; a block whose every line has the tab still shows the readers'
+  // text), closes a fence followed by a tab, and does not close one followed by the other fence character. Under a
+  // numbered step, a short code line after a blank line now stays in the block, as the readers have it.
   assert.deepEqual(examples.cases.filter(c => c.page).map(c => c.name), [
     'a quoted block with a line that has no quote marker',
+    'a quoted block whose code line has a tab after its quote marker',
     'a closing fence followed by a tab does not close',
     'a closing fence followed by the other fence character closes',
     'an unclosed block at the end of a reply',

@@ -336,6 +336,22 @@
    ]
   },
   {
+   "name": "a quoted block whose code line has a tab after its quote marker",
+   "markdown": "> ```r\n>\tx <- 1\n> ```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "  x <- 1"
+    }
+   ]
+  },
+  {
    "name": "a fence on a bullet's own line",
    "markdown": "- ```r\n  x <- 1\n  ```",
    "blocks": [
