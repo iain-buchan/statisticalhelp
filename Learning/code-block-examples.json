@@ -1,5 +1,5 @@
 {
- "about": "Replies that hold fenced code. For each case, \"blocks\" is what the reference reader (code-blocks.mjs) and each host's own reader return, in order: \"r\" (the language is R), \"shown\" (the code as the page shows it, which is what a click sends) and \"text\" (the code a host opens or copies; given only where it differs from \"shown\"). The page shows exactly \"blocks\" unless the case has \"page\", which records what the page shows where it is known to differ. \"matches\" gives, for a click with a position and the text the page sent, the index of the block a host uses (among the R blocks when \"rOnly\", else among all blocks), or -1 for none.",
+ "about": "Replies that hold fenced code. For each case, \"blocks\" is what the reference reader (code-blocks.mjs) and each host's own reader return, in order: \"r\" (the language is R), \"shown\" (the code as the page shows it, which is what a click sends) and \"text\" (the code a host opens or copies; given only where it differs from \"shown\"). The page shows exactly \"blocks\" unless the case has \"page\", which records what the page shows where it is known to differ. \"matches\" gives, for a click, the index of the block a host uses (among the R blocks when \"rOnly\", else among all blocks), or -1 for none: an Open in R click carries its place among the page's R blocks (\"position\"), the code the page shows (\"shown\") and, from pages that send it, the code of the R blocks before it on the page (\"before\"); a Copy click carries the code alone (\"position\" -1).",
  "cases": [
   {
    "name": "a plain r block",
@@ -313,12 +313,6 @@
      "r": true,
      "shown": "a\n b"
     }
-   ],
-   "page": [
-    {
-     "r": true,
-     "shown": "a"
-    }
    ]
   },
   {
@@ -328,6 +322,32 @@
     {
      "r": true,
      "shown": "a\nb"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "a"
+    },
+    {
+     "r": false,
+     "shown": ""
+    }
+   ]
+  },
+  {
+   "name": "a quoted block whose code line has a tab after its quote marker",
+   "markdown": "> ```r\n>\tx <- 1\n> ```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "  x <- 1"
     }
    ]
   },
@@ -369,6 +389,16 @@
      "r": true,
      "shown": "x <- 1\n```\t\n\nafter\n\n```r\ny <- 2"
     }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "y <- 2"
+    }
    ]
   },
   {
@@ -378,6 +408,12 @@
     {
      "r": true,
      "shown": "x <- 1"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 1\n```~\n\nafter"
     }
    ]
   },
@@ -450,6 +486,409 @@
      "shown": "a\n b"
     }
    ]
+  },
+  {
+   "name": "an earlier block's code shown again by a quoted block with a line that has no quote marker",
+   "markdown": "```r\nx <- 1\n```\n\n```r\nmean(x)\n```\n\n```r\nx <- 5\n```\n\n> ```r\n> mean(x)\nsummary(x)\n> ```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "mean(x)"
+    },
+    {
+     "r": true,
+     "shown": "x <- 5"
+    },
+    {
+     "r": true,
+     "shown": "mean(x)\nsummary(x)"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "mean(x)"
+    },
+    {
+     "r": true,
+     "shown": "x <- 5"
+    },
+    {
+     "r": true,
+     "shown": "mean(x)"
+    },
+    {
+     "r": false,
+     "shown": ""
+    }
+   ]
+  },
+  {
+   "name": "an unclosed block at the end of a reply that repeats an earlier block",
+   "markdown": "```r\nx <- 1\n```\n\n```r\nx <- 5\n```\n\n```r\nx <- 1",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "x <- 5"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "x <- 5"
+    },
+    {
+     "r": true,
+     "shown": "x <- 1"
+    }
+   ]
+  },
+  {
+   "name": "a fence inside raw HTML, another block, then the same code",
+   "markdown": "<details>\n<summary>R code</summary>\n```r\nmean(x)\n```\n</details>\n\n```r\nx <- 5\n```\n\n```r\nmean(x)\n```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "mean(x)"
+    },
+    {
+     "r": true,
+     "shown": "x <- 5"
+    },
+    {
+     "r": true,
+     "shown": "mean(x)"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 5"
+    },
+    {
+     "r": true,
+     "shown": "mean(x)"
+    }
+   ]
+  },
+  {
+   "name": "a fence inside raw HTML, then the same code",
+   "markdown": "<details>\n```r\nmean(x)\n```\n</details>\n\n```r\nmean(x)\n```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "mean(x)"
+    },
+    {
+     "r": true,
+     "shown": "mean(x)"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "mean(x)"
+    }
+   ]
+  },
+  {
+   "name": "a closing fence followed by a tab, then two blocks with the same code",
+   "markdown": "```r\nx <- 1\n```\t\n\n```r\ny <- 2\n```\n\n```r\ny <- 2\n```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1\n```\t\n\n```r\ny <- 2"
+    },
+    {
+     "r": true,
+     "shown": "y <- 2"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "y <- 2"
+    },
+    {
+     "r": true,
+     "shown": "y <- 2"
+    }
+   ]
+  },
+  {
+   "name": "two blocks that show the same code, one written with a tab",
+   "markdown": "```r\nf <- function() {\n\tx\n}\n```\n\n```r\nf <- function() {\n    x\n}\n```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "f <- function() {\n    x\n}",
+     "text": "f <- function() {\n\tx\n}"
+    },
+    {
+     "r": true,
+     "shown": "f <- function() {\n    x\n}"
+    }
+   ]
+  },
+  {
+   "name": "a fence indented four spaces outside a list, then the same code",
+   "markdown": "Text\n\n    ```r\n    x <- 1\n    ```\n\n```r\nx <- 1\n```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "x <- 1"
+    }
+   ],
+   "page": [
+    {
+     "r": false,
+     "shown": "```r\nx <- 1\n```"
+    },
+    {
+     "r": true,
+     "shown": "x <- 1"
+    }
+   ]
+  },
+  {
+   "name": "a fence after a tab on a bullet's own line, after two blocks",
+   "markdown": "```r\nx <- 1\n```\n\n```r\nx <- 5\n```\n\n-\t```r\n\tx <- 1\n\t```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "x <- 5"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "x <- 5"
+    },
+    {
+     "r": true,
+     "shown": "x <- 1"
+    }
+   ]
+  },
+  {
+   "name": "a console line at the left margin in a fence under a tight numbered step",
+   "markdown": "1. In the console:\n   ```r\n   x <- c(1, 2, 3)\n> mean(x)\n[1] 2\n   ```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- c(1, 2, 3)\n> mean(x)\n[1] 2"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- c(1, 2, 3)"
+    },
+    {
+     "r": false,
+     "shown": ""
+    }
+   ]
+  },
+  {
+   "name": "a comment indented past its step's code, then a shorter line, in a fence under a tight numbered step",
+   "markdown": "1. Fit:\n   ```r\n      # fit\n  m <- lm(y ~ x)\n   ```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "   # fit\n  m <- lm(y ~ x)"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "   # fit"
+    },
+    {
+     "r": false,
+     "shown": ""
+    }
+   ]
+  },
+  {
+   "name": "a console line at the left margin under a numbered step, then the same code twice with a change between",
+   "markdown": "1. In the console:\n   ```r\n   x <- c(1, 2, 3)\n> mean(x)\n[1] 2\n   ```\n\nCheck the mean:\n\n```r\nmean(x)\n```\n\nNow change the data:\n\n```r\nx <- c(4, 5, 6)\n```\n\n```r\nmean(x)\n```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- c(1, 2, 3)\n> mean(x)\n[1] 2"
+    },
+    {
+     "r": true,
+     "shown": "mean(x)"
+    },
+    {
+     "r": true,
+     "shown": "x <- c(4, 5, 6)"
+    },
+    {
+     "r": true,
+     "shown": "mean(x)"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- c(1, 2, 3)"
+    },
+    {
+     "r": false,
+     "shown": "\nCheck the mean:\n\n```r\nmean(x)"
+    },
+    {
+     "r": true,
+     "shown": "x <- c(4, 5, 6)"
+    },
+    {
+     "r": true,
+     "shown": "mean(x)"
+    }
+   ]
+  },
+  {
+   "name": "a quoted block whose last quoted line is empty, closed by a fence with no quote marker",
+   "markdown": "> ```r\n> a\n>\n```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "a\n"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "a"
+    },
+    {
+     "r": false,
+     "shown": ""
+    }
+   ]
+  },
+  {
+   "name": "a quoted block whose blank line has no quote marker",
+   "markdown": "> ```r\n> a\n\n> ```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "a\n"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "a"
+    },
+    {
+     "r": false,
+     "shown": ""
+    }
+   ]
+  },
+  {
+   "name": "a bare list marker followed by spaces, with a closing fence indented past its opener",
+   "markdown": "1.  \n    ```r\n    x <- 1\n       ```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 1\n   ```"
+    }
+   ]
+  },
+  {
+   "name": "a line of = at the left margin in a fence on a numbered step's own line",
+   "markdown": "1. ```r\n   x <- 1\n=\n   ```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1\n="
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 1\n    ="
+    }
+   ]
+  },
+  {
+   "name": "a console line at the left margin in a fence under a numbered step after a blank line",
+   "markdown": "1. Run:\n\n   ```r\n   x <- 1\n> x\n   ```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1\n> x"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": false,
+     "shown": ""
+    }
+   ]
+  },
+  {
+   "name": "a closing fence indented more than three spaces but at most three past its indented opener",
+   "markdown": "   ```r\n   a\n      ```\n   b\n   ```",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "a"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "a\n   ```\nb"
+    }
+   ]
   }
  ],
  "matches": [
@@ -462,12 +901,12 @@
    "expect": 1
   },
   {
-   "name": "a wrong position is corrected by the text",
+   "name": "a wrong position is not corrected by the text",
    "case": "r, python, r in one reply",
    "rOnly": true,
    "position": 0,
    "shown": "last <- 3",
-   "expect": 1
+   "expect": -1
   },
   {
    "name": "Copy has no position and finds any block by its text",
@@ -494,12 +933,12 @@
    "expect": 1
   },
   {
-   "name": "of two blocks with the same code and no usable position, the first",
+   "name": "of two blocks with the same code and no usable position, neither",
    "case": "two blocks with the same code",
    "rOnly": true,
    "position": 7,
    "shown": "x <- 1",
-   "expect": 0
+   "expect": -1
   },
   {
    "name": "a block with a leading tab is matched by the text the page shows",
@@ -523,6 +962,207 @@
    "rOnly": true,
    "position": 0,
    "shown": "x <- 1",
+   "expect": -1
+  },
+  {
+   "name": "the block at the position, when the R code before it is as the page shows it",
+   "case": "r, python, r in one reply",
+   "rOnly": true,
+   "position": 1,
+   "shown": "last <- 3",
+   "before": [
+    "first <- 1"
+   ],
+   "expect": 1
+  },
+  {
+   "name": "of two blocks with the same code, the second, when the page shows the first before it",
+   "case": "two blocks with the same code",
+   "rOnly": true,
+   "position": 1,
+   "shown": "x <- 1",
+   "before": [
+    "x <- 1"
+   ],
+   "expect": 1
+  },
+  {
+   "name": "a quoted block that shows an earlier block's code is not matched to that block",
+   "case": "an earlier block's code shown again by a quoted block with a line that has no quote marker",
+   "rOnly": true,
+   "position": 3,
+   "shown": "mean(x)",
+   "before": [
+    "x <- 1",
+    "mean(x)",
+    "x <- 5"
+   ],
+   "expect": -1
+  },
+  {
+   "name": "a block before a difference from the page is matched",
+   "case": "an earlier block's code shown again by a quoted block with a line that has no quote marker",
+   "rOnly": true,
+   "position": 2,
+   "shown": "x <- 5",
+   "before": [
+    "x <- 1",
+    "mean(x)"
+   ],
+   "expect": 2
+  },
+  {
+   "name": "Copy of a quoted block that shows an earlier block's code copies that code",
+   "case": "an earlier block's code shown again by a quoted block with a line that has no quote marker",
+   "rOnly": false,
+   "position": -1,
+   "shown": "mean(x)",
+   "expect": 1
+  },
+  {
+   "name": "an unclosed block that repeats an earlier block's code is not matched to it",
+   "case": "an unclosed block at the end of a reply that repeats an earlier block",
+   "rOnly": true,
+   "position": 2,
+   "shown": "x <- 1",
+   "before": [
+    "x <- 1",
+    "x <- 5"
+   ],
+   "expect": -1
+  },
+  {
+   "name": "a block before an unclosed block is matched",
+   "case": "an unclosed block at the end of a reply that repeats an earlier block",
+   "rOnly": true,
+   "position": 1,
+   "shown": "x <- 5",
+   "before": [
+    "x <- 1"
+   ],
+   "expect": 1
+  },
+  {
+   "name": "Copy of an unclosed block copies the same code from an earlier block",
+   "case": "an unclosed block at the end of a reply that repeats an earlier block",
+   "rOnly": false,
+   "position": -1,
+   "shown": "x <- 1",
+   "expect": 0
+  },
+  {
+   "name": "a block after a fence inside raw HTML is not matched to that fence's block",
+   "case": "a fence inside raw HTML, another block, then the same code",
+   "rOnly": true,
+   "position": 1,
+   "shown": "mean(x)",
+   "before": [
+    "x <- 5"
+   ],
+   "expect": -1
+  },
+  {
+   "name": "a block is not matched when the host reads R code before it that the page does not show",
+   "case": "a fence inside raw HTML, another block, then the same code",
+   "rOnly": true,
+   "position": 0,
+   "shown": "x <- 5",
+   "before": [],
+   "expect": -1
+  },
+  {
+   "name": "a block is matched by its code and the R code before it, wherever the host read them",
+   "case": "a fence inside raw HTML, then the same code",
+   "rOnly": true,
+   "position": 0,
+   "shown": "mean(x)",
+   "before": [],
+   "expect": 0
+  },
+  {
+   "name": "a block that the host reads inside an earlier block is not matched",
+   "case": "a closing fence followed by a tab, then two blocks with the same code",
+   "rOnly": true,
+   "position": 1,
+   "shown": "y <- 2",
+   "before": [
+    "x <- 1"
+   ],
+   "expect": -1
+  },
+  {
+   "name": "a block after one that the host reads differently is not matched",
+   "case": "a closing fence followed by a tab, then two blocks with the same code",
+   "rOnly": true,
+   "position": 2,
+   "shown": "y <- 2",
+   "before": [
+    "x <- 1",
+    "y <- 2"
+   ],
+   "expect": -1
+  },
+  {
+   "name": "Copy does not choose between blocks that show the same code but hold different code",
+   "case": "two blocks that show the same code, one written with a tab",
+   "rOnly": false,
+   "position": -1,
+   "shown": "f <- function() {\n    x\n}",
+   "expect": -1
+  },
+  {
+   "name": "Open in R tells blocks that show the same code apart by position",
+   "case": "two blocks that show the same code, one written with a tab",
+   "rOnly": true,
+   "position": 1,
+   "shown": "f <- function() {\n    x\n}",
+   "before": [
+    "f <- function() {\n    x\n}"
+   ],
+   "expect": 1
+  },
+  {
+   "name": "a fence the page shows as plain code does not stop a match when the R code agrees",
+   "case": "a fence indented four spaces outside a list, then the same code",
+   "rOnly": true,
+   "position": 0,
+   "shown": "x <- 1",
+   "before": [],
+   "expect": 0
+  },
+  {
+   "name": "a block the host does not read is not matched to an earlier block with its code",
+   "case": "a fence after a tab on a bullet's own line, after two blocks",
+   "rOnly": true,
+   "position": 2,
+   "shown": "x <- 1",
+   "before": [
+    "x <- 1",
+    "x <- 5"
+   ],
+   "expect": -1
+  },
+  {
+   "name": "a block after a block the page cuts short is not matched to an earlier block with its code",
+   "case": "a console line at the left margin under a numbered step, then the same code twice with a change between",
+   "rOnly": true,
+   "position": 2,
+   "shown": "mean(x)",
+   "before": [
+    "x <- c(1, 2, 3)",
+    "x <- c(4, 5, 6)"
+   ],
+   "expect": -1
+  },
+  {
+   "name": "a block after a block the page cuts short is not matched, although the host reads its code",
+   "case": "a console line at the left margin under a numbered step, then the same code twice with a change between",
+   "rOnly": true,
+   "position": 1,
+   "shown": "x <- c(4, 5, 6)",
+   "before": [
+    "x <- c(1, 2, 3)"
+   ],
    "expect": -1
   }
  ]
