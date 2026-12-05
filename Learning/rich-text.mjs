@@ -6,14 +6,39 @@ import r from 'highlight.js/lib/languages/r';
 hljs.registerLanguage('r',r);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const math=(text,displayMode)=>katex.renderToString(text,{displayMode,throwOnError:false,trust:false,strict:'ignore',maxExpand:500,maxSize:20});
-const renderer=new marked.Renderer();
-renderer.html=esc;
-renderer.code = (code, info = '') => {
-  const language = info.trim().split(/[ \t]+/, 1)[0].toLowerCase();
+// marked passes each renderer its token (marked 13 and later) and leaves escaping to the renderer (marked 15 and later).
+// Raw HTML in a reply is shown as text. A fenced block's language is the first word of its info string.
+// Headings get no ids and e-mail addresses are not mangled: marked's defaults since marked 8.
+// The page shows each code block's text as marked 4 gave it, which the reference reader and each host's reader expect when
+// they match a click to its block (code-blocks.mjs, HOST-CONTRACT.md, Code blocks). Three things changed after marked 4:
+// - marked 4 expanded each line's leading tabs, after any leading spaces, to four spaces each before it read a reply, and
+//   later versions keep the tabs. The preprocess hook below does what marked 4 did.
+// - Later versions add a newline to a fenced block whose text is empty or ends with a blank line, and keep the newline
+//   at the end of an indented block that a line of text follows. marked 4 kept neither.
+// - Later versions take an indented opening fence's indent from every line, as far as each line is indented, and do so
+//   after tilde fences too, as CommonMark says. marked 4 took it only after a backtick fence, and only from lines indented
+//   at least as far as the fence; it left the other lines as they were.
+const expandLeadingTabs=s=>s.replace(/^( *)(\t+)/gm,(_,spaces,tabs)=>spaces+'    '.repeat(tabs.length));
+function marked4Text({raw,text,codeBlockStyle}){
+ if(codeBlockStyle==='indented')return text.replace(/\n+$/,'');
+ const fence=/^( {1,3})(`{3}|~{3})/.exec(raw);
+ // marked's text is empty only for a block with no line between its fences.
+ if(!fence||!text)return text.replace(/\n$/,'');
+ // The block's own lines follow the opening fence's line in raw, one for each line of its text.
+ const indent=fence[1].length;
+ return raw.split('\n').slice(1,1+text.replace(/\n$/,'').split('\n').length)
+  .map(line=>fence[2]==='~~~'||(/^\s+/.exec(line)?.[0].length??0)<indent?line:line.slice(indent)).join('\n');
+}
+const renderer={
+ html:({text})=>esc(text),
+ code(token){
+  const code = marked4Text(token);
+  const language = (token.lang??'').trim().split(/[ \t]+/, 1)[0].toLowerCase();
   const isR = language === 'r' || language === 'rscript';
   return `<div class="code-block"><div class="code-actions"><span>${isR?'R':'Code'}</span><button type="button" data-code="copy">Copy</button>${isR?'<button type="button" data-code="r">Open in R</button>':''}</div><pre><code>${isR?hljs.highlight(code,{language:'r'}).value:esc(code)}</code></pre></div>`;
+ }
 };
-marked.use({renderer,mangle:false,headerIds:false,extensions:[
+marked.use({renderer,hooks:{preprocess:expandLeadingTabs},extensions:[
  {name:'mathBlock',level:'block',start:src=>src.search(/\\\[|\$\$/),tokenizer(src){const m=/^(?:\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$)(?:\n|$)/.exec(src);if(m)return {type:'mathBlock',raw:m[0],text:m[1]??m[2]};},renderer:t=>math(t.text,true)},
  {name:'mathInline',level:'inline',start:src=>src.search(/\\\(|\$/),tokenizer(src){const m=/^(?:\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$(?!\d))/.exec(src);if(m)return {type:'mathInline',raw:m[0],text:m[1]??m[2]};},renderer:t=>math(t.text,false)}
 ]});

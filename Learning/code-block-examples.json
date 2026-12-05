@@ -313,12 +313,6 @@
      "r": true,
      "shown": "a\n b"
     }
-   ],
-   "page": [
-    {
-     "r": true,
-     "shown": "a"
-    }
    ]
   },
   {
@@ -328,6 +322,16 @@
     {
      "r": true,
      "shown": "a\nb"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "a"
+    },
+    {
+     "r": false,
+     "shown": ""
     }
    ]
   },
@@ -369,6 +373,16 @@
      "r": true,
      "shown": "x <- 1\n```\t\n\nafter\n\n```r\ny <- 2"
     }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "y <- 2"
+    }
    ]
   },
   {
@@ -378,6 +392,12 @@
     {
      "r": true,
      "shown": "x <- 1"
+    }
+   ],
+   "page": [
+    {
+     "r": true,
+     "shown": "x <- 1\n```~\n\nafter"
     }
    ]
   },

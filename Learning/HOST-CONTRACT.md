@@ -79,6 +79,7 @@ Added 20 November 2026 (learning-v1.1.6). The page renders a reply with marked; 
 - `openRCode` carries the shown text as the optional field `code`. A host given no `code` goes by position alone, as before.
 - `bindRichText` shows "Copied" only when the host's `copy(code)` callback does not report a failure: the callback may return `false`, or a promise of `false`, when nothing was copied. A callback that returns nothing is taken to have copied.
 - The cases marked `page` in the examples are the known differences between the page and the readers (an unfinished block, a fence indented four spaces outside a list, and a few rarer layouts). A click on such a block finds no match and the host shows the notice.
+- learning-v1.1.13 renders with marked 18 and keeps the text marked 4 gave each block, so the readers do not change. Three rare layouts now differ from the readers, and one no longer does: see `code-blocks.test.mjs`.
 
 ## The bank module
 

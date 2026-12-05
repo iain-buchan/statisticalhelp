@@ -29,14 +29,34 @@ test('the reference reader returns the code blocks the examples give', () => {
 });
 test('the page differs from the readers only in the cases recorded as differences', () => {
   // A new difference is a decision, not an accident: a case gains "page" here and in this list together.
+  // learning-v1.1.13 (marked 18): the page now ends a quoted block at a line with no quote marker, closes a fence
+  // followed by a tab, and does not close one followed by the other fence character. Under a numbered step, a short
+  // code line after a blank line now stays in the block, as the readers have it.
   assert.deepEqual(examples.cases.filter(c => c.page).map(c => c.name), [
-    'a short line in a block under a numbered step, after a blank line',
+    'a quoted block with a line that has no quote marker',
+    'a closing fence followed by a tab does not close',
+    'a closing fence followed by the other fence character closes',
     'an unclosed block at the end of a reply',
     'a fence indented four spaces outside a list',
     'a quoted block with no closing fence',
     'an indented tilde fence outside a list',
     'a fence indented beyond its numbered step, with a shorter code line',
   ]);
+});
+test('the page shows each block\'s text as marked 4 did', () => {
+  // Leading tabs as four spaces each, no newline added after a last blank line, the spaces of a line indented less than
+  // its backtick fence kept, a tilde fence's indent kept, and no newline at the end of an indented block (rich-text.mjs).
+  for (const [markdown, shown] of [
+    ['```r\nx <- 1\n\n```', 'x <- 1\n'],
+    ['```r\n\n```', ''],
+    ['```r\n```', ''],
+    ['  ```r\n  a\n b\n  ```', 'a\n b'],
+    ['  ~~~r\n  a\n b\n  ~~~', '  a\n b'],
+    ['Text:\n\n    x <- 1\nMore.', 'x <- 1'],
+    ['Text:\n\n \tx <- 1', ' x <- 1'],
+    ['```r\n\tx\n \ty\n```', '    x\n     y'],
+    ['1. Step:\n\n   ```r\n   \tx\n   ```', '    x'],
+  ]) assert.deepEqual(pageBlocks(markdown).map(b => b.shown), [shown], markdown);
 });
 test('a click is matched to a block as the examples give', () => {
   for (const m of examples.matches) {
