@@ -47,10 +47,16 @@ export function richText(text){
 }
 // copy(code) may return false, or a promise of false, when the host copied nothing: "Copied" is then not shown.
 // A callback that returns nothing is taken to have copied (HOST-CONTRACT.md, Code blocks).
+// openR(code,{messageID,blockIndex,before}): the block's place among the message's R blocks, and the code the page shows in each
+// R block before it, so that a host uses its own block only when its reading of the reply has that same R code up to the block.
+const shownCode=button=>button.closest('.code-block').querySelector('code').textContent;
 export function bindRichText(element,{copy,openR}){
  element.querySelectorAll('a').forEach(a=>{if(!/^https?:\/\//i.test(a.getAttribute('href')??''))a.removeAttribute('href');else {a.target='_blank';a.rel='noopener noreferrer';}});
  element.querySelectorAll('[data-code]').forEach(button=>button.onclick=()=>{
-  const code=button.closest('.code-block').querySelector('code').textContent;
-  if(button.dataset.code==='r'){const message=button.closest('[data-message-id]');openR(code,{messageID:message?.dataset.messageId,blockIndex:message?Array.from(message.querySelectorAll('[data-code=r]')).indexOf(button):-1});}else Promise.resolve(copy(code)).then(copied=>{if(copied===false)return;button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1500);},()=>{});
+  const code=shownCode(button);
+  if(button.dataset.code==='r'){
+   const message=button.closest('[data-message-id]'),buttons=message?Array.from(message.querySelectorAll('[data-code=r]')):[],blockIndex=buttons.indexOf(button);
+   openR(code,{messageID:message?.dataset.messageId,blockIndex,before:buttons.slice(0,Math.max(blockIndex,0)).map(shownCode)});
+  }else Promise.resolve(copy(code)).then(copied=>{if(copied===false)return;button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1500);},()=>{});
  });
 }

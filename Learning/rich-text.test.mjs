@@ -63,3 +63,14 @@ test('Copy says Copied only when the host does not report a failure', async () =
   assert.equal(await run(false), 'Copy');
   assert.equal(await run(Promise.resolve(false)), 'Copy');
 });
+test('Open in R sends the code of the R blocks before the clicked one', () => {
+  const block = code => ({querySelector: () => ({textContent: code})});
+  const message = {dataset: {messageId: 'm1'}, querySelectorAll: () => buttons};
+  const buttons = ['x <- 1', 'mean(x)', 'x <- 5'].map(code => ({dataset: {code: 'r'}, closest: selector => selector === '.code-block' ? block(code) : message}));
+  let sent;
+  richText.bindRichText({querySelectorAll: selector => selector === 'a' ? [] : buttons}, {copy() {}, openR: (code, info) => { sent = {code, ...info}; }});
+  buttons[2].onclick();
+  assert.deepEqual(sent, {code: 'x <- 5', messageID: 'm1', blockIndex: 2, before: ['x <- 1', 'mean(x)']});
+  buttons[0].onclick();
+  assert.deepEqual(sent, {code: 'x <- 1', messageID: 'm1', blockIndex: 0, before: []});
+});

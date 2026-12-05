@@ -66,14 +66,25 @@ export function readBlocks(markdown) {
 }
 
 /**
- * Which block a click means. `position` is the block's place among the page's buttons (among R blocks
- * when rOnly, among all blocks otherwise) and `shown` is the code text the page sent with the click.
- * Returns the index in that same list (R blocks when rOnly, else all blocks), or -1.
- * The block at the position wins when its shown text is the page's text; otherwise the first block
- * with that text; otherwise there is no match, and a host says so instead of using another block.
+ * Which block a click means: an index into the host's list (its R blocks when rOnly, else all its blocks), or -1 for none,
+ * in which case a host says so instead of using another block. `shown` is the clicked block's code as the page shows it.
+ *
+ * Open in R (rOnly): `position` is the block's place among the message's R blocks on the page, and `before` is the code the
+ * page shows in each of the message's R blocks before it, in order. The host uses its R block at `position` only when that
+ * block shows `shown` and each R block before it shows the code at the same place in `before`, so that the code a host opens,
+ * and the code its script takes from the reply, is the code the page showed. A page that sends no `before` (an older page)
+ * is matched by position and text alone. The text is never used to look for the block elsewhere.
+ *
+ * Copy (not rOnly): by text alone, with no position: the first block with that text, when every block with that text holds
+ * the same code of its own, so that which of them is copied cannot matter.
  */
-export function findBlock(blocks, position, shown, rOnly = true) {
+export function findBlock(blocks, position, shown, rOnly = true, before) {
   const list = rOnly ? blocks.filter(block => block.r) : blocks;
-  if (Number.isInteger(position) && position >= 0 && position < list.length && list[position].shown === shown) return position;
-  return list.findIndex(block => block.shown === shown);
+  if (!rOnly) {
+    const same = list.filter(block => block.shown === shown);
+    return same.length > 0 && same.every(block => block.text === same[0].text) ? list.indexOf(same[0]) : -1;
+  }
+  if (!Number.isInteger(position) || position < 0 || position >= list.length || list[position].shown !== shown) return -1;
+  if (before === undefined) return position;
+  return Array.isArray(before) && before.length === position && before.every((code, i) => list[i].shown === code) ? position : -1;
 }
