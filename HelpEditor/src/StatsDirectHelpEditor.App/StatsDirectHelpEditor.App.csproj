@@ -12,7 +12,7 @@
     <ApplicationIcon>Assets\HelpEditor.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
     <ProjectReference Include="../StatsDirectHelpEditor.Core/StatsDirectHelpEditor.Core.csproj" />
     <Content Include="Web/**/*" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="AppHelp/provenance.json;AppHelp/LICENSE.StatsDirect.txt" CopyToOutputDirectory="PreserveNewest" />
