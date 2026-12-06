@@ -38,7 +38,11 @@ const renderer={
   return `<div class="code-block"><div class="code-actions"><span>${isR?'R':'Code'}</span><button type="button" data-code="copy">Copy</button>${isR?'<button type="button" data-code="r">Open in R</button>':''}</div><pre><code>${isR?hljs.highlight(code,{language:'r'}).value:esc(code)}</code></pre></div>`;
  }
 };
-marked.use({renderer,hooks:{preprocess:expandLeadingTabs},extensions:[
+// marked leaves the text after an inline <code>, <pre>, <kbd> or <script> tag unescaped, and a browser still reads a tag
+// in it that marked did not take for one, such as <b data-code=r !>. The hook has marked escape that text as it escapes
+// any other, so that only the code renderer's buttons carry data-code.
+const escapeRawText=token=>{if(token.type==='text'&&token.escaped)token.escaped=false;};
+marked.use({renderer,walkTokens:escapeRawText,hooks:{preprocess:expandLeadingTabs},extensions:[
  {name:'mathBlock',level:'block',start:src=>src.search(/\\\[|\$\$/),tokenizer(src){const m=/^(?:\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$)(?:\n|$)/.exec(src);if(m)return {type:'mathBlock',raw:m[0],text:m[1]??m[2]};},renderer:t=>math(t.text,true)},
  {name:'mathInline',level:'inline',start:src=>src.search(/\\\(|\$/),tokenizer(src){const m=/^(?:\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$(?!\d))/.exec(src);if(m)return {type:'mathInline',raw:m[0],text:m[1]??m[2]};},renderer:t=>math(t.text,false)}
 ]});
@@ -49,13 +53,17 @@ export function richText(text){
 // A callback that returns nothing is taken to have copied (HOST-CONTRACT.md, Code blocks).
 // openR(code,{messageID,blockIndex,before}): the block's place among the message's R blocks, and the code the page shows in each
 // R block before it, so that a host uses its own block only when its reading of the reply has that same R code up to the block.
-const shownCode=button=>button.closest('.code-block').querySelector('code').textContent;
+// Only the code renderer's buttons, each beside the code its block shows, are bound and counted. Any other element with
+// data-code is left alone, so it can neither send code nor shift the place of the R blocks after it.
+const shownCode=button=>button.closest('.code-block')?.querySelector('pre>code')?.textContent;
+const codeButtons=(element,kind)=>Array.from(element.querySelectorAll(`.code-block>.code-actions>button[data-code${kind?`=${kind}`:''}]`)).filter(button=>typeof shownCode(button)==='string');
 export function bindRichText(element,{copy,openR}){
  element.querySelectorAll('a').forEach(a=>{if(!/^https?:\/\//i.test(a.getAttribute('href')??''))a.removeAttribute('href');else {a.target='_blank';a.rel='noopener noreferrer';}});
- element.querySelectorAll('[data-code]').forEach(button=>button.onclick=()=>{
+ codeButtons(element).forEach(button=>button.onclick=()=>{
   const code=shownCode(button);
+  if(typeof code!=='string')return;
   if(button.dataset.code==='r'){
-   const message=button.closest('[data-message-id]'),buttons=message?Array.from(message.querySelectorAll('[data-code=r]')):[],blockIndex=buttons.indexOf(button);
+   const message=button.closest('[data-message-id]'),buttons=message?codeButtons(message,'r'):[],blockIndex=buttons.indexOf(button);
    openR(code,{messageID:message?.dataset.messageId,blockIndex,before:buttons.slice(0,Math.max(blockIndex,0)).map(shownCode)});
   }else Promise.resolve(copy(code)).then(copied=>{if(copied===false)return;button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1500);},()=>{});
  });

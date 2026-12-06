@@ -889,6 +889,48 @@
      "shown": "a\n   ```\nb"
     }
    ]
+  },
+  {
+   "name": "a line feed then a combining mark between two r blocks",
+   "markdown": "```r\nx <- 1\n```\ń\n```r\ny <- 2\n```\n",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "y <- 2"
+    }
+   ]
+  },
+  {
+   "name": "a carriage return then a combining mark between two r blocks",
+   "markdown": "```r\rx <- 1\r```\ŕ\r```r\ry <- 2\r```\r",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "y <- 2"
+    }
+   ]
+  },
+  {
+   "name": "a carriage return and line feed then a combining mark between two r blocks",
+   "markdown": "```r\r\nx <- 1\r\n```\r\ń\r\n```r\r\ny <- 2\r\n```\r\n",
+   "blocks": [
+    {
+     "r": true,
+     "shown": "x <- 1"
+    },
+    {
+     "r": true,
+     "shown": "y <- 2"
+    }
+   ]
   }
  ],
  "matches": [
@@ -1164,6 +1206,39 @@
     "x <- c(1, 2, 3)"
    ],
    "expect": -1
+  },
+  {
+   "name": "the second block after a line feed and a combining mark",
+   "case": "a line feed then a combining mark between two r blocks",
+   "rOnly": true,
+   "position": 1,
+   "shown": "y <- 2",
+   "before": [
+    "x <- 1"
+   ],
+   "expect": 1
+  },
+  {
+   "name": "the second block after a carriage return and a combining mark",
+   "case": "a carriage return then a combining mark between two r blocks",
+   "rOnly": true,
+   "position": 1,
+   "shown": "y <- 2",
+   "before": [
+    "x <- 1"
+   ],
+   "expect": 1
+  },
+  {
+   "name": "the second block after a carriage return, a line feed and a combining mark",
+   "case": "a carriage return and line feed then a combining mark between two r blocks",
+   "rOnly": true,
+   "position": 1,
+   "shown": "y <- 2",
+   "before": [
+    "x <- 1"
+   ],
+   "expect": 1
   }
  ]
 }
