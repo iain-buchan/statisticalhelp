@@ -57,6 +57,9 @@ select{appearance:none;min-height:38px;height:auto;line-height:1.4;padding:8px 2
 .tipped{position:relative;flex:none}
 .tip{position:absolute;right:0;bottom:100%;z-index:5;width:max-content;max-width:min(340px,80vw);padding:6px 10px;border:solid transparent;border-width:6px 0;border-radius:12px;background:#173c52;background-clip:padding-box;color:white;font-size:12px;line-height:1.4;overflow-wrap:anywhere;visibility:hidden}
 .masthead .tip{top:100%;bottom:auto}
+/* The note beside Send stays inside the conversation, however narrow the page is. */
+.composer{container-type:inline-size}
+.composer .tip{max-width:min(340px,100cqw)}
 .tipped:hover>.tip{visibility:visible;transition:visibility 0s .3s}
 button:focus-visible+.tip{visibility:visible}
 .tips-away .tipped>.tip{visibility:hidden;transition:none}
