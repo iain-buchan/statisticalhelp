@@ -93,7 +93,7 @@ export function reviewRecord(state) {
     marking:'Provisional fixed-key MCQ scoring: 1 correct, 0 otherwise. First answers retained. Confidence and free-text reasoning are not graded. Independent practice is unsupervised and cannot certify exam readiness.',
     reviewStatus:'No accreditation or CPD points awarded by StatsDirect. Imported provider responses are recorded separately and are not authenticated. Email preparation does not confirm delivery or acceptance.',
     training:structuredClone(state.training),courseKey:state.courseKey,courseWork:structuredClone(state.courseWork),providerReviews:structuredClone(state.providerReviews),evidence:structuredClone(state.evidence),
-    sharingConsents:structuredClone(state.sharingConsents??[]),attempts,conversation:structuredClone(state.conversation),activities:structuredClone(state.activities),reflection:state.reflection,
+    sharingConsents:structuredClone(state.sharingConsents??[]),attempts,conversation:state.conversation.map(({recipient,...entry})=>structuredClone(entry)),activities:structuredClone(state.activities),reflection:state.reflection,
     ...(attempts.some(a=>a.questionSnapshots.some(q=>q.sameAsAttempt!==undefined)||a.contentPublication?.sameAsAttempt!==undefined)?{repeatedContent:"An entry {id, sameAsAttempt: n} in an attempt's questionSnapshots, or {sameAsAttempt: n} as its contentPublication, stands for the same content given in full in attempts[n]."}:{})};
 }
 export function reviewText(record) {
