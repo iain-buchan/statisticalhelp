@@ -12,7 +12,8 @@ that publication separately from the code here.
 ## What is here
 
 - `app.mjs` and the modules beside it: the page and its logic. `host.mjs` is the bridge to the
-  host application.
+  host application. `connection.mjs` holds the words and rules of the connection to the AI
+  provider, and which messages go with a question.
 - `index.html` and `learn.css`: the page and its stylesheet.
 - `host-contract.json` and `HOST-CONTRACT.md`: the contract between this code and a host, as a
   version number and the document that defines it (actions the page posts, callbacks it

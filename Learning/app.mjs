@@ -12,9 +12,10 @@ import {lessonGuideHTML,learningTargetHTML} from './lesson-guide.mjs';
 import {courseKey,courseLessons,courseQuestions,adoptCourse,submitCourseWork,addProviderReview,safeURL,validEmail,statisticalSkills} from './provider-course.mjs';
 import {trainingHTML,bindTraining,courseWorkHTML,providerRecordHTML} from './course-ui.mjs';
 import {bridge,platformOf,wordsFor,hostClassName} from './host.mjs';
+import {disconnected,isConnected,providerName,sendButton,connectionButton,sendHelp,connectionHelp,sharingNote,currentFrom,earlierMessages} from './connection.mjs';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let state=newPortfolio(),loaded=false,settings={configured:false,service:'',label:'Not connected'},pending=null,revision=0,feedback=null,reviewApproved=false,coursePack=null;
+let state=newPortfolio(),loaded=false,settings=disconnected,signingIn=false,pending=null,revision=0,feedback=null,reviewApproved=false,coursePack=null;
 let bridgeGeneration='';
 let streamedText='',streamTimer=null,renderedStudy=null;
 let workspace={choice:"__none__",choices:[],label:"Lessons only · open documents are not shared"};
@@ -27,13 +28,11 @@ const words=()=>wordsFor(platform());
 const hostClass=()=>{for(const c of [...document.documentElement.classList])if(c.startsWith('host-'))document.documentElement.classList.remove(c);document.documentElement.classList.add(hostClassName(platform()));};
 const allLessons=()=>[...lessons,...courseLessons(coursePack)];
 const lesson=()=>allLessons().find(x=>x.id===state.lesson)??lessons[0];
-function privacyText() {
-  if (settings.disabled) return `The online tutor is disabled by ${words().computer}’s learning policy. Local lessons, practice, help and R examples remain available.`;
-  if (settings.configured) return 'Sending shares learning context and up to 40 recent messages with OpenAI. Use Tutor context to choose which open StatsDirect documents to share. Earlier shared content can remain in the conversation. Do not include person identifiers.';
-  return 'Connect your ChatGPT account to use the tutor. Codex is included with ChatGPT Free. Your plan’s usage limits apply.';
-}
-const sendLabel=()=>settings.disabled?'Online tutor disabled':settings.configured?'Send':settings.signingIn?'Finish sign-in':'Use my ChatGPT';
 const independent=()=>state.quiz?.mode==='test'&&!state.quiz.completedAt;
+// The messages of this lesson, and those of them that belong with the next question.
+const thread=()=>visibleLessonConversation(state);
+const currentThread=()=>{const all=thread();return all.slice(currentFrom(all,settings.recipient));};
+const connectionBlocked=()=>settings.state==='restoring'||settings.state==='disabled';
 function notice(text) {
   $('notice').textContent = text;
   $('noticeBanner').hidden = !text;
@@ -72,15 +71,15 @@ function render(){
   $('practiceNav').classList.toggle('current',state.view==='practice');$('practiceNav').disabled=Boolean(pending);$('recordNav').classList.toggle('current',state.view==='record');
   $('sourcesNav').classList.toggle('current',state.view==='sources');$('sourcesNav').disabled=independent();
   updatePracticeCount();
-  $('options').disabled=independent()||Boolean(pending);$('settings').disabled=Boolean(pending)||Boolean(settings.disabled);
+  $('options').disabled=independent()||Boolean(pending);updateConnection();
   if(state.view==='options')renderOptions();else if(state.view==='sources')renderSources();else if(state.view==='practice')renderPractice();else if(state.view==='record')renderRecord();else renderStudy();
 }
 const bodyHTML=richText;
 // Learners see reading recommendations (sources with a link) under a reply; the provenance of lesson prompts stays in the record for teachers.
 const furtherReadingHTML=entry=>{const links=(entry.courseSources??[]).filter(s=>safeURL(s.url));return links.length?`<div class="small context-used">Further reading: ${links.map(s=>`<a href="${esc(safeURL(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('; ')}</div>`:'';};
 // The composer doubles as the answer box: say so when the latest tutor or study-guide message asks a question.
-const composerLabel=()=>awaitingAnswer(visibleLessonConversation(state).at(-1))?'Answer the question above, or ask your own':'Ask a question, explain your thinking, or paste a small R example';
-const composerPlaceholder=()=>{const last=visibleLessonConversation(state).at(-1);if(!awaitingAnswer(last))return 'For example: why do we analyse the differences?';return optionLetters(last.text).length>=3?'For example: C, because …':'Type your answer here';};
+const composerLabel=()=>awaitingAnswer(currentThread().at(-1))?'Answer the question above, or ask your own':'Ask a question, explain your thinking, or paste a small R example';
+const composerPlaceholder=()=>{const last=currentThread().at(-1);if(!awaitingAnswer(last))return 'For example: why do we analyse the differences?';return optionLetters(last.text).length>=3?'For example: C, because …':'Type your answer here';};
 const quickAnswersHTML=entry=>{const letters=optionLetters(entry.text);return letters.length>=3?`<div class="quick-answers" role="group" aria-label="Choose an answer">${letters.map(x=>`<button type="button" data-answer="${x}">Answer ${x}</button>`).join('')}</div>`:'';};
 function renderStudy(){const l=lesson();if(ensureLessonPrompt(state,allLessons()))save();
   const key=state.id+':'+l.id,reading=renderedStudy===key?conversationReading($('messages')):null;
@@ -92,7 +91,7 @@ function renderStudy(){const l=lesson();if(ensureLessonPrompt(state,allLessons()
     scrollTop: detail.scrollTop
   }));
   $('main').innerHTML = `<section class="lesson-material" aria-label="Lesson materials"><section class="intro"><div class="eyebrow">${esc(l.topic)}</div><h1>${esc(l.title)}</h1>${l.providerCourse?`<p class="small">From ${esc(coursePack.title)}</p>`:''}</section><div class="actions">${l.operation?'<button class="primary" data-action="example">Try in StatsDirect</button>':''}${l.r?'<button data-action="r">Explore in R</button>':''}${l.help?'<button class="link-button" data-action="help">Read help ↗</button>':''}</div><details class="lesson-guide"><summary>Lesson guide and worked example</summary>${lessonGuideHTML(l,allLessons(),esc,safeURL)}</details>${courseWorkHTML(state,l)}</section>
-  <section class="chat"><div class="chat-heading"><strong>Your biostatistics tutor</strong><button id="focusConversation" class="link-button">${state.conversationFocus?'Show lesson controls':'Expand conversation'}</button><span id="tutorBadge" class="badge">${esc(settings.label)}</span></div><div id="messages" class="messages" role="log" aria-label="Learning conversation"></div><div class="composer"><label for="question">${esc(composerLabel())}</label><textarea id="question" rows="2" maxlength="4000" aria-describedby="composerKeys connectionPrivacy" placeholder="${esc(composerPlaceholder())}" ${pending?'disabled':''}>${esc(state.draft)}</textarea><div class="composer-bottom"><div><small id="composerKeys">Enter sends. Shift+Enter adds a line.</small><small id="connectionPrivacy">${esc(privacyText())}</small></div><button id="send" class="primary" ${pending||settings.disabled?'disabled':''}>${esc(sendLabel())}</button>${pending?'<button id="stop">Stop</button>':''}</div><p class="small" id="chatStatus" role="status">${pending?'The tutor is thinking…':''}</p></div><div class="suggestions"><button data-prompt="Explain this without assuming I know any statistics.">Explain simply</button><button data-prompt="Ask me one original exam-style question on this topic, then wait for my answer.">Test my understanding</button><button data-prompt="Walk me through the bundled R example line by line, and suggest one small change I can try.">Help me learn R</button></div></section>`;
+  <section class="chat"><div class="chat-heading"><strong>Your biostatistics tutor</strong><button id="focusConversation" class="link-button">${state.conversationFocus?'Show lesson controls':'Expand conversation'}</button><span id="tutorBadge" class="badge" role="status">${esc(settings.label)}</span></div><div id="messages" class="messages" role="log" aria-label="Learning conversation"></div><div class="composer"><label for="question">${esc(composerLabel())}</label><textarea id="question" rows="2" maxlength="4000" aria-describedby="composerKeys connectionPrivacy" placeholder="${esc(composerPlaceholder())}" ${pending?'disabled':''}>${esc(state.draft)}</textarea><div class="composer-bottom"><div><small id="composerKeys">Enter sends. Shift+Enter adds a line.</small><small id="connectionPrivacy"></small></div><span class="tipped"><button id="send" class="primary" aria-describedby="sendHelp"></button><span id="sendHelp" class="tip" role="tooltip"></span></span>${pending?'<button id="stop">Stop</button>':''}</div><p class="small" id="chatStatus" role="status">${pending?'The tutor is thinking…':''}</p></div><div class="suggestions"><button data-prompt="Explain this without assuming I know any statistics.">Explain simply</button><button data-prompt="Ask me one original exam-style question on this topic, then wait for my answer.">Test my understanding</button><button data-prompt="Walk me through the bundled R example line by line, and suggest one small change I can try.">Help me learn R</button></div></section>`;
   const material = document.querySelector('.lesson-material');
   material.querySelectorAll('details').forEach((detail, index) => {
     if (!detailState[index]) return;
@@ -100,46 +99,67 @@ function renderStudy(){const l=lesson();if(ensureLessonPrompt(state,allLessons()
     detail.scrollTop = detailState[index].scrollTop;
   });
   material.scrollTop = materialScroll;
-  const thread=visibleLessonConversation(state),last=thread.at(-1);
-  $('messages').innerHTML=thread.map(c=>{
-    const guide=guidePresentation(c,l);
-    const content=`<div class="message-body">${bodyHTML(c.text)}</div>${furtherReadingHTML(c)}${c.workspaceSources?.length?`<div class="small context-used">Used: ${c.workspaceSources.map(esc).join('; ')}</div>`:''}`;
-    if(guide.earlier)return `<details class="earlier-guide" data-message-id="${esc(c.id)}"><summary>${esc(guide.label)}</summary>${content}</details>`;
-    return `<article data-message-id="${esc(c.id)}" class="message ${c.role==='user'?'user':''}"><div class="message-label">${c.role==='user'?'YOU':esc(guide.label.toUpperCase())}${c.model?' · '+esc(c.model):''}</div>${content}${c===last&&c.role==='assistant'?quickAnswersHTML(c):''}</article>`;
-  }).join('');
+  renderMessages(reading);
   if($('courseAnswer')){$('courseAnswer').oninput=()=>{state.workDrafts[l.id]=$('courseAnswer').value;save();};$('saveCourseWork').onclick=()=>{try{submitCourseWork(state,l,$('courseAnswer').value);activity('Saved practical submission: '+l.title);notice('Submission saved to My learning record.');renderStudy();}catch(e){notice(e.message);}};}
   $('focusConversation').onclick=()=>{state.conversationFocus=!state.conversationFocus;save();render();};
-  bindConversation();
-  if(pending)renderStream(false);
   renderWorkspace();
-  restoreConversationReading($('messages'),reading);
   $('question').oninput=()=>{state.draft=$('question').value;save();};
   $('question').onkeydown = event => {
     if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) return;
     event.preventDefault();
     if (!event.repeat) send();
   };
-  $('send').onclick=()=>settings.configured?send():configure();
+  $('send').onclick=()=>isConnected(settings)?send():connect();
   if($('stop'))$('stop').onclick=()=>{const id=pending;post({action:'cancel',id});window.statsDirectLearn.tutorError({id,message:'Reply stopped. You can send another question.'});};
   document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>openActivity(b.dataset.action));
   document.querySelectorAll('[data-prompt]').forEach(button => {
-    button.disabled = Boolean(pending) || Boolean(settings.disabled);
     button.onclick = () => {
-      if (settings.configured) send(button.dataset.prompt);
+      if (isConnected(settings)) send(button.dataset.prompt);
       else {
         const question = $('question');
         if (!question.value.trim()) {
           question.value = state.draft = button.dataset.prompt;
           save();
         }
-        configure();
+        connect();
       }
     };
   });
+  updateConnection();
+}
+// Only the conversation, so that a change of account leaves the question box and the lesson as they are.
+function renderMessages(reading){
+  const l=lesson(),all=thread(),from=currentFrom(all,settings.recipient),last=all.slice(from).at(-1);
+  const messages=all.map(c=>{
+    const guide=guidePresentation(c,l);
+    const content=`<div class="message-body">${bodyHTML(c.text)}</div>${furtherReadingHTML(c)}${c.workspaceSources?.length?`<div class="small context-used">Used: ${c.workspaceSources.map(esc).join('; ')}</div>`:''}`;
+    if(guide.earlier)return `<details class="earlier-guide" data-message-id="${esc(c.id)}"><summary>${esc(guide.label)}</summary>${content}</details>`;
+    return `<article data-message-id="${esc(c.id)}" class="message ${c.role==='user'?'user':''}"><div class="message-label">${c.role==='user'?'YOU':esc(guide.label.toUpperCase())}${c.model?' · '+esc(c.model):''}</div>${content}${c===last&&c.role==='assistant'?quickAnswersHTML(c):''}</article>`;
+  });
+  if(from)messages.splice(from,0,`<p id="earlierMessages" class="earlier-messages">${esc(earlierMessages(settings))}</p>`);
+  $('messages').innerHTML=messages.join('');
   document.querySelectorAll('[data-answer]').forEach(b=>{b.disabled=Boolean(pending);b.onclick=()=>{state.draft='My answer: '+b.dataset.answer+', because ';save();renderStudy();const q=$('question');q.focus();q.setSelectionRange(q.value.length,q.value.length);};});
+  bindConversation();
+  if(pending)renderStream(false);
+  restoreConversationReading($('messages'),reading);
+}
+// Says what each button does now and whom a question would go to. It leaves the text of the question alone.
+function updateConnection(){
+  const connection=$('settings');
+  connection.textContent=connectionButton(settings);connection.disabled=settings.state==='restoring';
+  $('settingsHelp').textContent=connectionHelp(settings);
+  const button=$('send');if(!button)return;
+  const off=Boolean(pending)||connectionBlocked();
+  if(off&&document.activeElement===button)$('question').focus();
+  button.textContent=sendButton(settings);button.disabled=off;
+  $('sendHelp').textContent=sendHelp(settings);
+  $('connectionPrivacy').textContent=sharingNote(settings);
+  $('tutorBadge').textContent=settings.label;
+  document.querySelector('label[for=question]').textContent=composerLabel();$('question').placeholder=composerPlaceholder();
+  document.querySelectorAll('[data-prompt]').forEach(prompt=>{prompt.disabled=off;});
 }
 function bindConversation(){const generation=bridgeGeneration,lessonID=lesson().id;bindRichText($('messages'),{
-  copy:code=>{if(native)post({action:'copyCode',code});else navigator.clipboard.writeText(code).catch(()=>notice('Select the code and copy it.'));},
+  copy:code=>{if(code.length>100_000){notice('That code block is too long for the Copy button. Select the code in the conversation and copy it instead.');return false;}if(native)post({action:'copyCode',code});else navigator.clipboard.writeText(code).catch(()=>notice('Select the code and copy it.'));},
   openR:(code,position)=>{if(native)post({action:'openRCode',generation,lessonID,...position,code});else notice(`Open ${words().app} to review and run this code in an R session.`);}
 });}
 function renderStream(preserve=true){
@@ -159,27 +179,33 @@ function refreshEvidenceChoices(){
 }
 function renderWorkspace(){
   const element=$('workspaceContext');if(!element)return;
-  element.innerHTML=`<label for="workspaceChoice">Tutor context</label><div class="workspace-controls"><select id="workspaceChoice" ${pending||independent()||settings.disabled?'disabled':''}><option value="__none__">Lessons only · no documents</option><option value="">All open documents · focus active</option>${workspace.choices.map(d=>`<option value="${esc(d.id)}">${esc(d.title)}</option>`).join('')}</select><button id="refreshWorkspace" class="link-button" ${pending?'disabled':''}>Refresh</button></div><small id="workspaceLabel" role="status" title="${esc(workspace.label)}">${esc(workspace.label)}</small>`;
+  element.innerHTML=`<label for="workspaceChoice">Tutor context</label><div class="workspace-controls"><select id="workspaceChoice" ${pending||independent()||settings.state==='disabled'?'disabled':''}><option value="__none__">Lessons only · no documents</option><option value="">All open documents · focus active</option>${workspace.choices.map(d=>`<option value="${esc(d.id)}">${esc(d.title)}</option>`).join('')}</select><button id="refreshWorkspace" class="link-button" ${pending?'disabled':''}>Refresh</button></div><small id="workspaceLabel" role="status" title="${esc(workspace.label)}">${esc(workspace.label)}</small>`;
   $('workspaceChoice').value=workspace.choice;
   $('workspaceChoice').onchange=()=>post({action:'workspace',choice:$('workspaceChoice').value});
   $('refreshWorkspace').onclick=()=>post({action:'workspace'});
 }
-function configure(){if(settings.disabled){notice(privacyText());return;}if(native)post({action:'settings'});else notice(`Choose Use my ChatGPT in ${words().application} to sign in through your browser. No API key is needed.`);}
+// Opens AI Options. After a failed check the host looks at the saved sign-in again first. Neither sends anything.
+function connect(){
+  if(settings.state==='restoring')return;
+  if(native)post({action:'aiOptions',...(settings.state==='offline'?{retry:true}:{})});
+  else notice(`Choose AI Options in ${words().application} to sign in through your browser. No API key is needed.`);
+}
 function openActivity(action){if(independent())return;teachingSupport();const l=lesson();activity(`${action==='r'?'Opened bundled R example':action==='help'?'Opened help':'Opened StatsDirect analysis'}: ${l.title}`);if(native)post({action,lesson:l.id});else if(action==='help')window.open('../Help/'+l.help,'_blank');else notice(`Open this learning window in ${words().application} to start the `+(action==='r'?'R session':'StatsDirect analysis')+'.');}
 function send(prompt) {
-  if (pending || independent() || settings.disabled) return;
+  if (pending || independent() || connectionBlocked()) return;
   const text = (prompt ?? $('question')?.value ?? state.draft).trim();
   if (!text) return;
-  if (!settings.configured) { configure(); return; }
+  if (!isConnected(settings)) { connect(); return; }
+  const recipient = settings.recipient;
   teachingSupport();
   const current = lesson();
-  const entry = transcriptEntry(state, 'user', text, 'Learner', {lessonId: current.id, lessonTitle: current.title});
+  const entry = transcriptEntry(state, 'user', text, 'Learner', {lessonId: current.id, lessonTitle: current.title, recipient});
   if (prompt === undefined) state.draft = '';
   pending = crypto.randomUUID();
   streamedText = '';
   save();
   render();
-  post({action:'ask',id:pending,userMessageID:entry.id,lesson:lesson().id,profile:tracks[state.profile].title,stage:stages[state.stage],practiceContext:practiceContext(state),learningGoals:state.learning,messages:conversationForTutor(state)});
+  post({action:'ask',id:pending,recipient,userMessageID:entry.id,lesson:lesson().id,profile:tracks[state.profile].title,stage:stages[state.stage],practiceContext:practiceContext(state),learningGoals:state.learning,messages:conversationForTutor(state,recipient)});
 }
 function startQuiz(mode, source) {
   if (pending || (state.quiz && !state.quiz.completedAt)) return;
@@ -297,7 +323,7 @@ function navigate(view) {
   render();
   if (view === 'options') window.scrollTo(0, 0);
 }
-$('settings').onclick=configure;
+$('settings').onclick=connect;
 $('options').onclick=()=>navigate('options');
 $('lessons').onclick=e=>{const button=e.target.closest('[data-lesson]');if(!button||button.disabled)return;teachingSupport();state.lessonDrafts??={};state.lessonDrafts[state.lesson]=state.draft;state.lesson=button.dataset.lesson;state.draft=state.lessonDrafts[state.lesson]??'';state.view='study';ensureLessonPrompt(state,allLessons());activity('Opened lesson: '+lesson().title);render();};
 $('sourcesNav').onclick=()=>navigate('sources');
@@ -308,18 +334,16 @@ window.statsDirectLearn={
   restore(value){try{loaded=false;pending=null;streamedText='';renderedStudy=null;state=value?restorePortfolio(value):newPortfolio();if(!state.lesson.startsWith('course:')&&!lessons.some(l=>l.id===state.lesson))state.lesson='epidemiology';labelStudyGuides(state,lessons);if(independent())state.view='practice';welcome();render();loaded=true;save();}catch(error){this.loadError(error.message);}},
   loadError(message){loaded=false;document.body.classList.remove('study-mode');$('workspaceContext').hidden=true;$('main').innerHTML='<h1>The learning record needs attention</h1><p id="loadError"></p>';$('loadError').textContent=message;notice('The existing record has not been overwritten.');},
   settings(value){
-    const wasSigningIn=settings.signingIn;settings=value;hostClass();
-    $('settings').disabled=Boolean(pending)||Boolean(value.disabled);
-    $('settings').textContent=value.disabled?'Online tutor disabled':value.configured?'Tutor connection':value.signingIn?'Finish ChatGPT sign-in':'Use my ChatGPT';
+    const earlier=settings;settings=value;hostClass();
     // Account events must not replace a textarea or a partly answered practice form.
-    if($('tutorBadge'))$('tutorBadge').textContent=value.label;
-    if($('send')){$('send').textContent=sendLabel();$('send').disabled=Boolean(pending)||Boolean(value.disabled);}
-    if($('connectionPrivacy'))$('connectionPrivacy').textContent=privacyText();
-    document.querySelectorAll('[data-prompt]').forEach(button => {
-      button.disabled = Boolean(pending) || Boolean(value.disabled);
-    });
+    if($('messages')&&(earlier.recipient!==value.recipient||earlierMessages(earlier)!==earlierMessages(value)))renderMessages(conversationReading($('messages')));
+    updateConnection();
     renderWorkspace();
-    if(wasSigningIn&&!value.signingIn)notice(value.configured?'Connected to ChatGPT. Send your question when you are ready.':value.label);
+    if(value.state==='signingIn')signingIn=true;
+    else if(signingIn&&value.state!=='restoring'){
+      signingIn=false;
+      notice(isConnected(value)?`Connected to ${providerName(value)}. Send your question when you are ready.`:value.label);
+    }
   },
   recordSharingConsent(value){
     if(!loaded)throw Error('The learning record is not ready. No document context was shared.');
@@ -332,13 +356,27 @@ window.statsDirectLearn={
   toolActivity(value){if(value.id===pending&&$('chatStatus'))$('chatStatus').textContent=value.text;},
   saved(value){if(value===revision){$('saveStatus').textContent=`Saved on ${words().computer}`;if($('optionSaved'))$('optionSaved').textContent=`Saved on ${words().computer}`;}},
   notice,
-  reply(value){if(value.id!==pending)return;pending=null;state.conversation=state.conversation.filter(c=>c.id!==value.id);if(value.workspaceSources?.length)activity('Tutor used: '+value.workspaceSources.join('; '));transcriptEntry(state,'assistant',value.text,'StatsDirect AI tutor',{id:value.id,lessonId:lesson().id,lessonTitle:lesson().title,model:value.model,responseID:value.responseID,promptVersion:value.promptVersion,diagnostics:value.diagnostics??[],learningOptions:structuredClone(state.learning),rExperience:state.stage,courseSources:value.courseSources??[],workspaceSources:value.workspaceSources??[]});save();render();},
-  tutorError(value){if(value.id&&value.id!==pending)return;const id=pending;pending=null;if(streamedText&&id){state.conversation=state.conversation.filter(c=>c.id!==id);transcriptEntry(state,'assistant',streamedText+'\n\n[Reply stopped before completion.]','StatsDirect AI tutor',{id,lessonId:lesson().id,lessonTitle:lesson().title});}streamedText='';state.diagnostics={...state.diagnostics,requestID:value.id,lastError:'Tutor reply stopped or failed',events:value.diagnostics??[]};save();notice(value.message);render();},
+  reply(value){if(value.id!==pending)return;pending=null;state.conversation=state.conversation.filter(c=>c.id!==value.id);if(value.workspaceSources?.length)activity('Tutor used: '+value.workspaceSources.join('; '));transcriptEntry(state,'assistant',value.text,'StatsDirect AI tutor',{id:value.id,lessonId:lesson().id,lessonTitle:lesson().title,model:value.model,responseID:value.responseID,promptVersion:value.promptVersion,diagnostics:value.diagnostics??[],learningOptions:structuredClone(state.learning),rExperience:state.stage,courseSources:value.courseSources??[],workspaceSources:value.workspaceSources??[],recipient:value.recipient});save();render();},
+  tutorError(value){
+    if(value.id&&value.id!==pending)return;
+    // The question box is closed while a reply is pending, so the last question is the one that stopped.
+    const id=pending,question=state.conversation.findLast(c=>c.role==='user');pending=null;
+    if(streamedText&&id){state.conversation=state.conversation.filter(c=>c.id!==id);transcriptEntry(state,'assistant',streamedText+'\n\n[Reply stopped before completion.]','StatsDirect AI tutor',{id,lessonId:lesson().id,lessonTitle:lesson().title,recipient:question?.recipient});}
+    if(id&&question&&value.reason==='recipientChanged'){
+      // Another account is connected. The question waits in its box for the learner to send, and one that never left is not kept as asked.
+      state.draft=state.draft.trim()?question.text+'\n\n'+state.draft:question.text;
+      if(value.sent===false)state.conversation=state.conversation.filter(c=>c!==question);
+    }
+    streamedText='';state.diagnostics={...state.diagnostics,requestID:value.id,lastError:'Tutor reply stopped or failed',events:value.diagnostics??[]};save();notice(value.message);render();
+  },
   exportRecord,
   coursePack(value){coursePack=value;adoptCourse(state,value);if(loaded){if(!allLessons().some(l=>l.id===state.lesson))state.lesson='epidemiology';save();render();}},
   providerReview(value){try{addProviderReview(state,value);activity('Imported provider assessment response (not authenticated)');render();}catch(e){notice(e.message);}},
   evidence(value){state.evidence.push(value);activity('Attached analysis evidence: '+value.title);renderRecord();},
   showOptions(){if(loaded)navigate('options');}
 };
+// Escape puts a button's note away until the pointer or the keyboard comes back to the button.
+document.addEventListener('keydown',event=>{if(event.key==='Escape')document.body.classList.add('tips-away');});
+for(const type of ['pointerover','focusin'])document.addEventListener(type,event=>{if(!event.target.closest?.('.tipped'))document.body.classList.remove('tips-away');});
 hostClass();
 if(native)post({action:'ready',hostContract:contract.hostContract});else{try{const stored=localStorage.getItem('statsdirect-learning-preview');window.statsDirectLearn.restore(stored?JSON.parse(stored):null);}catch(error){window.statsDirectLearn.loadError(error.message);}notice(`Browser preview. Use ${words().app} to sign in with ChatGPT, analyses, R sessions and email drafts.`);}

@@ -106,12 +106,13 @@ test('sharing confirmations persist in the learning record and exports; old port
 
 test('local R replay snapshots survive reopening but stay out of learner exports and provider conversation',async()=>{
  const {conversationForTutor}=await import('./lesson-context.mjs');
- const p=newPortfolio();transcriptEntry(p,'user','Explain pairing','Learner',{lessonId:p.lesson});
+ const p=newPortfolio();transcriptEntry(p,'user','Explain pairing','Learner',{lessonId:p.lesson,recipient:'account-a'});
  p.rContexts={request:{userMessageID:p.conversation[0].id,rSource:'PRIVATE_SOURCE_SNAPSHOT',rData:'PRIVATE_DATA_SNAPSHOT'}};
  const restored=restorePortfolio(JSON.parse(JSON.stringify(p)));
  assert.equal(restored.rContexts.request.rSource,'PRIVATE_SOURCE_SNAPSHOT');
  assert.doesNotMatch(JSON.stringify(reviewRecord(restored)),/PRIVATE_(SOURCE|DATA)_SNAPSHOT/);
- assert.doesNotMatch(JSON.stringify(conversationForTutor(restored)),/PRIVATE_(SOURCE|DATA)_SNAPSHOT/);
+ const sent=JSON.stringify(conversationForTutor(restored,'account-a'));
+ assert.match(sent,/Explain pairing/);assert.doesNotMatch(sent,/PRIVATE_(SOURCE|DATA)_SNAPSHOT/);
 });
 test('the saved form stores each question and publication once and restores every attempt exactly',()=>{
  const p=newPortfolio(),first=tracks.foundation?'foundation':Object.keys(tracks)[0];

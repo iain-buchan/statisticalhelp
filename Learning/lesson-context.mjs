@@ -1,4 +1,5 @@
 import {transcriptEntry} from './portfolio.mjs';
+import {currentFrom} from './connection.mjs';
 
 // Older records contain unlabelled guide prompts. Identify only exact bundled text;
 // never infer the topic of a learner's own words or rewrite their conversation.
@@ -23,8 +24,11 @@ export function guidePresentation(entry,currentLesson){
   const earlier=entry.lessonId!==currentLesson.id||entry.text!==currentLesson.challenge;
   return {label:`${earlier?'Earlier study guide':'Study guide'} · ${entry.lessonTitle}`,earlier};
 }
-export function conversationForTutor(state){
-  return lessonConversation(state).slice(-40).map(c=>({role:c.role,text:c.lessonTitle?`[Lesson context: ${c.lessonTitle}]\n${c.text}`:c.text}));
+// What goes with a question: the latest messages of this lesson that belong to the account it is sent to.
+export function conversationForTutor(state,recipient){
+  if(!recipient)return [];
+  const entries=lessonConversation(state);
+  return entries.slice(currentFrom(entries,recipient)).slice(-40).map(c=>({role:c.role,text:c.lessonTitle?`[Lesson context: ${c.lessonTitle}]\n${c.text}`:c.text}));
 }
 
 // Keep a separate conversation per lesson while preserving the complete portfolio.

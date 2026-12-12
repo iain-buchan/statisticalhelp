@@ -1,8 +1,10 @@
 # Learning host contract
 
-Contract 1, 6 November 2026. The Learning page (`app.mjs` and the modules beside it, bundled by each host) and the host application agree on what follows. `host-contract.json` carries the number. The page sends it in `ready` and exposes it as `window.statsDirectLearn.hostContract`.
+Contract 2, 12 December 2026. The Learning page (`app.mjs` and the modules beside it, bundled by each host) and the host application agree on what follows. `host-contract.json` carries the number. The page sends it in `ready` and exposes it as `window.statsDirectLearn.hostContract`.
 
-Each host is to compile in the number it implements and refuse a mismatch twice: at build, where its importer or bundler compares `host-contract.json` with the host's constant, and at load, where its `ready` handler answers `loadError` and stops. On 6 November 2026 the page sends and exposes the number and neither host yet reads it; the Mac host and the Windows host add the two checks when they take the package as a submodule, and until then a mismatch is caught only by the tests and suites of each build.
+Each host compiles in the number it implements and refuses a mismatch twice: at build, where its importer or bundler compares `host-contract.json` with the host's constant, and at load, where its `ready` handler answers `loadError` and stops. Neither side carries a fallback for another number, so an application moves its pin and its number in one commit.
+
+Contract 2 replaces the sign-in fields and the `settings` action of contract 1 with the connection described below: a question now names the account it is sent to, and each message keeps that account's key.
 
 Bump the number on any addition, removal or renaming of an action, a callback, a required field of either, a `lessons.json` field a host reads, a kind string, or an element id a host touches. Optional additive fields do not bump it.
 
@@ -16,12 +18,12 @@ The host registers `window.statsDirectHost` before the page runs: an object with
 |---|---|
 | ready | hostContract |
 | save | state (schemaVersion 2, in its saved form), revision |
-| settings | none; the host shows its sign-in and answers with the settings callback |
+| aiOptions | optional retry (true): check the saved sign-in again at once, and open AI Options only if that does not end connected. Otherwise the host opens AI Options. Neither sends a question |
 | workspace | choice, or none to ask for the choices |
-| ask | id, userMessageID, lesson, profile, stage, practiceContext, learningGoals, messages |
+| ask | id, recipient, userMessageID, lesson, profile, stage, practiceContext, learningGoals, messages |
 | cancel | id |
 | help, example, r | action, lesson |
-| copyCode | code: at most 100,000 units; the Mac counts UTF-8 bytes and Windows UTF-16 units, and a longer block is answered with a notice (to be made one rule at the next bump) |
+| copyCode | code: at most 100,000 UTF-16 units. The page counts them, and shows a notice for a longer block instead of posting it |
 | openRCode | generation, lessonID, messageID, blockIndex; optional code, the clicked block's text as the page shows it, and optional before, the code the page shows in each of the message's R blocks before it (see Code blocks); the host opens the code and never runs it |
 | export | format, record, text, html |
 | email | recipient, record, text, html |
@@ -30,7 +32,7 @@ The host registers `window.statsDirectHost` before the page runs: an object with
 | exampleCourse | none |
 | importCoursePack | none |
 
-An unknown action is to be answered with a notice, never dropped silently. On 6 November 2026 both hosts still drop it; the notice comes with the contract checks.
+An unknown action is to be answered with a notice, never dropped silently.
 
 ## Callbacks, host to page (all 19 required on both hosts)
 
@@ -39,7 +41,7 @@ An unknown action is to be answered with a notice, never dropped silently. On 6 
 | bridgeGeneration | the generation token, kept for openRCode |
 | restore | the saved state, or null for a new record |
 | loadError | message |
-| settings | configured, disabled, service, label, signingIn; platform (optional) |
+| settings | state, provider {id, name}, account {display, workspace} or null, recipient or null, label; platform (optional) (see Connection) |
 | recordSharingConsent | the consent entry; returns {state}, and throws before the record is loaded |
 | workspace | choice, choices [{id, title, kind}], label; the page relies on the kinds report and r, other kinds are the host's |
 | partial | id, text (ignored unless id is the pending reply) |
@@ -48,21 +50,58 @@ An unknown action is to be answered with a notice, never dropped silently. On 6 
 | toolActivity | id, text (shown while id is the pending reply) |
 | saved | the revision number saved |
 | notice | message |
-| reply | id, text, model, responseID, promptVersion, courseSources [{id, title, url?, retrievedAt?}], workspaceSources [strings], diagnostics (optional) |
-| tutorError | id (optional), message, diagnostics (optional) |
+| reply | id, recipient (from the ask), text, model, responseID, promptVersion, courseSources [{id, title, url?, retrievedAt?}], workspaceSources [strings], diagnostics (optional) |
+| tutorError | id (optional), message, reason (optional: `recipientChanged`), sent (optional, with that reason: false when nothing had gone out), diagnostics (optional) |
 | exportRecord | none |
 | coursePack | the pack object, or null |
 | providerReview | the review object |
 | evidence | title, at, text |
 | showOptions | none |
 
-Windows implements `toolActivity` when it takes the package; the Mac calls all 19 today. A host calls no callback the page's declared contract lacks, and the page defines every one of these. `resources` is a Mac host call with no page member and is not part of the contract; it is to be removed.
+A host calls no callback the page's declared contract lacks, and the page defines every one of these.
+
+## Connection
+
+One connection to the AI provider serves every AI surface of the application. The page shows it and never signs anyone in.
+
+| state | Button beside the question box | Help for the button |
+|---|---|---|
+| signedOut | Use my AI… | Choose an AI provider and sign in. Your draft is kept. |
+| setup | Set up {P}… | StatsDirect needs to install the {P} component before it can check your saved sign-in. Your draft is kept. |
+| restoring | Connecting to {P}… (disabled) | Checking your saved {P} sign-in. Your draft is kept. |
+| signingIn | Finish {P} sign-in… | Finish signing in to {P} in your browser. Your draft is kept and is not sent. |
+| connected | Send | Send to {P} as {A}. |
+| offline | Retry | StatsDirect could not reach {P} to check your sign-in. Your draft is kept. Choose Retry. |
+| disabled | AI restricted by policy (disabled) | Online AI is disabled by your organisation. Local analysis, R, lessons and help remain available. |
+
+{P} is `provider.name`. {A} is `account.display`, followed by ` ({workspace})` when there is one. When the provider gives no account name the help is "Send to {P}. Account details unavailable." The button in the page's header opens AI Options. It carries the same words, except that when connected it is named {P} and its help is "Connected to {P} as {A}." or "Connected to {P}. Account details unavailable." The help appears on hover and on keyboard focus, and is the button's accessible description.
+
+- `setup` is for a computer on which the component is missing and a sign-in was confirmed before. With no such sign-in the state is `signedOut`.
+- `offline` means that the saved sign-in could not be checked. A sign-in that the provider refuses is `signedOut`.
+- Only `connected` can send, and only then is there a `recipient`. Finishing a sign-in, Retry and AI Options never send anything: the question waits in its box.
+- `recipient` is a key for one person in one workspace of one provider. The host makes it from the provider's own ids with a secret that stays on that computer, never from the email address, and gives a new random key to a connection without those ids. The same person has the same key after a restart or an update. Keys on two computers need not match.
+- `account.display` and `account.workspace` are for the screen. Neither the page nor a host saves or exports them, puts them in diagnostics or sends them to the provider.
+- The page puts the recipient it is showing in `ask`. The host compares it with the connected account just before sending. When they differ nothing is sent: the host answers `tutorError` with the reason `recipientChanged` and `sent` false, and the page puts the question back in its box and takes it out of the conversation.
+- When the account changes or signs out during a reply, the host stops the request, refuses its late tool calls, withdraws document permissions and pending actions, sends `settings`, and then answers `tutorError` with the same reason. The page keeps the question and the partial reply in the conversation and puts the question back in its box. Nothing is sent again by itself.
+- Each question and reply is saved with its `recipient`. `messages` in `ask` carries only what was said with the same recipient since the last change of account, and StatsDirect's own study-guide text among it. A message without a recipient, as saved under contract 1, stays on the computer. The exported record leaves the key out.
+- Where the account changed the page draws a line: "Messages above stay on this computer. They are not sent to {P} as {A}.", or without " as {A}" when there is no account to name. It is drawn from the present settings and never saved.
+
+The sentences a host puts in `tutorError` for `recipientChanged`:
+
+| | Before sending | During a reply |
+|---|---|---|
+| Account named | {P} is now connected as {A}. Your question was not sent and is back in the question box. Earlier messages stay on this computer and are not sent. Check the account, then choose Send. | {P} is now connected as {A}, so the reply was stopped. Your question is back in the question box. Earlier messages stay on this computer and are not sent. Check the account, then choose Send. |
+| No account name | {P} is now connected. Account details unavailable. Your question was not sent and is back in the question box. Earlier messages stay on this computer and are not sent. Check the account, then choose Send. | {P} is now connected. Account details unavailable. The reply was stopped and your question is back in the question box. Earlier messages stay on this computer and are not sent. Check the account, then choose Send. |
+| Not connected | {P} is no longer connected. Your question was not sent and is back in the question box. | {P} is no longer connected, so the reply was stopped. Your question is back in the question box. |
+| Same account again | | You signed in to {P} again, so the reply was stopped. Your question is back in the question box. |
+
+`connection.mjs` holds these rules and words for the page.
 
 ## Order and semantics
 
 - `bridgeGeneration` precedes `restore`; `resumeReply` comes only after the page has loaded; the other ready-time callbacks may come in any order (the two hosts order them differently).
-- Stop: the page keeps `pending`, posts `cancel` and reports `tutorError` itself, so the learner's question and the streamed partial reply stay in the transcript with the stop notice. The host's own `tutorError` on cancellation is ignored once `pending` is clear. The Windows copy at origin/main (6 November 2026) clears `pending` first and removes the cancelled question; it adopts the page's semantics with the package.
-- Ids: the assistant entry's id equals the request id; every entry carries `lessonId` except the welcome entry, which belongs to the epidemiology lesson by the page's and both hosts' fallback; `ask` carries `userMessageID`; `openRCode` carries the generation token. The host keeps R contexts by request id, rebuilds the script from the saved conversation filtered by `lessonId`, and never runs it.
+- Stop: the page keeps `pending`, posts `cancel` and reports `tutorError` itself, so the learner's question and the streamed partial reply stay in the transcript with the stop notice. The host's own `tutorError` on cancellation is ignored once `pending` is clear.
+- Ids: the assistant entry's id equals the request id; every entry carries `lessonId` except the welcome entry, which belongs to the epidemiology lesson by the page's and both hosts' fallback; every question and reply carries `recipient`; `ask` carries `userMessageID`; `openRCode` carries the generation token. The host keeps R contexts by request id, rebuilds the script from the saved conversation filtered by `lessonId`, and never runs it.
 - Recovery: the host retains the portfolio and the last reply event across renderer death and replays them.
 - Saved record: the state the page hands a host (`save`, and the `{state}` that `recordSharingConsent` returns) is the saved form. Each distinct question snapshot and content publication is stored once, in `sharedContent.questions` and `sharedContent.publications`; a practice attempt (`attempts[]`, `quiz`) carries `questionRefs` and `publicationRef`, positions in those lists, in place of `questionSnapshots`, `questionIds` and `contentPublication`. `schemaVersion` stays 2 and the fields a host reads (`quiz.mode`, `quiz.completedAt`, `conversation`, `lesson`, `training`, `diagnostics`, `rContexts`) are unchanged. A host carries the rest as it comes and hands it back through `restore`; the page accepts both this form and the earlier one with the snapshots inline, and writes this form on the next save. A page older than this form refuses a record that holds such an attempt ("incompatible", not overwritten); it does not show the attempt with its own bank's wording.
 - Review record: the exported record (`record` in `export` and `email`, with its `text` and `html` twins) is built by the page; a host checks its size and carries it. An attempt ended early lists only the questions that were answered (`questionIds` still names them all). A question is given in full the first time that exact content appears in the record; a later appearance is `{id, sameAsAttempt}`, where `sameAsAttempt` is the index in `attempts` of the attempt that carries it in full. `contentPublication` follows the same rule (`{sameAsAttempt}`). `recordQuestion(record, entry)` in `portfolio.mjs` returns the full question for either kind of entry. A record that refers back carries a top-level `repeatedContent` sentence explaining the references; its text and HTML number the attempts ("Attempt 3"), the HTML heads each question with its id and version and gives each attempt's start time, and a repeated question reads "Question, options and feedback as in attempt 1." in place of the stem, options and feedback. A record in which nothing repeats is unchanged in all three forms, and the record's `schemaVersion` stays 2. The answer, key, confidence, assistance, reasoning and reflection are given for every attempt.
