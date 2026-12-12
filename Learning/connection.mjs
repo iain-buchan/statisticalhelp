@@ -38,7 +38,7 @@ export const sendHelp=settings=>settings.state==='connected'?withAccount(`Send t
 export const connectionHelp=settings=>settings.state==='connected'?withAccount(`Connected to ${providerName(settings)}`,settings):words(help,settings);
 // What the page says beside the question box: what is shared with whom, or how to connect.
 export const sharingNote=settings=>settings.state==='connected'
-  ?`Sending shares learning context and up to 40 recent messages with ${providerName(settings)}. Use Tutor context to choose which open StatsDirect documents to share. Earlier shared content can remain in the conversation. Do not include person identifiers.`
+  ?settings.sharingRestriction?.trim()||`Sending shares learning context and up to 40 recent messages with ${providerName(settings)}. Use Tutor context to choose which open StatsDirect documents to share. Earlier shared content can remain in the conversation. Do not include person identifiers.`
   :words(help,settings);
 
 // StatsDirect's own study-guide text belongs to nobody. Every other message belongs to the recipient saved with it.

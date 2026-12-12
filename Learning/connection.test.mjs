@@ -40,6 +40,16 @@ test('a connected page says who receives a question',()=>{
   assert.equal(isConnected(person),true);
   for(const recipient of [null,undefined,'',5])assert.equal(isConnected({...person,recipient}),false,'no question goes out without a recipient');
 });
+test('the host can replace the sharing description for a restricted connection',()=>{
+  const sharingRestriction='Only the current question and built-in guidance are sent.';
+  assert.equal(sharingNote({...atWork,sharingRestriction}),sharingRestriction);
+  // Hosts without the option (including Mac) still get the ordinary description, even after a restriction.
+  assert.equal(sharingNote(atWork),sharingNote(person));
+  assert.match(sharingNote(atWork),/up to 40 recent messages/);
+  assert.equal(sharingNote({...atWork,sharingRestriction:'  '}),sharingNote(atWork));
+  assert.equal(sharingNote(at('disabled',{sharingRestriction})),sharingNote(at('disabled')));
+  assert.equal(sharingNote(at('offline',{sharingRestriction})),sharingNote(at('offline')));
+});
 test('another provider is named in every sentence',()=>{
   const other={...person,provider:{id:'example',name:'Example AI'}};
   for(const text of [sendHelp(other),connectionHelp(other),sharingNote(other),earlierMessages(other),sendButton({...other,state:'restoring'}),sendHelp({...other,state:'offline'})]){

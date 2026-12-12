@@ -41,7 +41,7 @@ An unknown action is to be answered with a notice, never dropped silently.
 | bridgeGeneration | the generation token, kept for openRCode |
 | restore | the saved state, or null for a new record |
 | loadError | message |
-| settings | state, provider {id, name}, account {display, workspace} or null, recipient or null, label; platform (optional) (see Connection) |
+| settings | state, provider {id, name}, account {display, workspace} or null, recipient or null, label; platform and sharingRestriction (optional) (see Connection) |
 | recordSharingConsent | the consent entry; returns {state}, and throws before the record is loaded |
 | workspace | choice, choices [{id, title, kind}], label; the page relies on the kinds report and r, other kinds are the host's |
 | partial | id, text (ignored unless id is the pending reply) |
@@ -78,6 +78,7 @@ One connection to the AI provider serves every AI surface of the application. Th
 
 - `setup` is for a computer on which the component is missing and a sign-in was confirmed before. With no such sign-in the state is `signedOut`.
 - `offline` means that the saved sign-in could not be checked. A sign-in that the provider refuses is `signedOut`.
+- A host that restricts data sharing can supply `sharingRestriction` as plain text in each settings update. While connected, it replaces the ordinary sharing description beside the question box and in its accessible description. Omission or blank text restores the ordinary description. The host enforces its own policy.
 - Only `connected` can send, and only then is there a `recipient`. Finishing a sign-in, Retry and AI Options never send anything: the question waits in its box.
 - `recipient` is a key for one person in one workspace of one provider. The host makes it from the provider's own ids with a secret that stays on that computer, never from the email address. The same person has the same key after a restart or an update. Keys on two computers need not match. With either id missing, the recipient is a random key for this session only. It changes whenever anything that the provider reports about the account changes, also when an id appears or goes, and after a sign-in, a sign-out or a new start. It is never kept across starts.
 - `account.display` and `account.workspace` are for the screen. Neither the page nor a host saves or exports them, puts them in diagnostics or sends them to the provider.
