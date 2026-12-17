@@ -50,6 +50,25 @@ test('the host can replace the sharing description for a restricted connection',
   assert.equal(sharingNote(at('disabled',{sharingRestriction})),sharingNote(at('disabled')));
   assert.equal(sharingNote(at('offline',{sharingRestriction})),sharingNote(at('offline')));
 });
+test('Claude speaks of an API key and Microsoft Copilot of a work or school account',()=>{
+  const claude={id:'claude',name:'Claude'},copilot={id:'microsoftcopilot',name:'Microsoft Copilot'};
+  const key='Set up your Claude API key in AI Options. Your draft is kept.';
+  for(const [state,text] of Object.entries({signedOut:key,setup:key,restoring:'Checking your saved Claude API key. Your draft is kept.',offline:'StatsDirect could not reach Claude to check your API key. Your draft is kept. Choose Retry.'})){
+    const settings=at(state,{provider:claude});
+    assert.deepEqual([sendHelp(settings),connectionHelp(settings),sharingNote(settings)],[text,text,text],state);
+  }
+  assert.equal(sendHelp(at('later-state',{provider:claude})),key);
+  assert.equal(sendHelp({...unnamed,provider:claude}),'Send to Claude using the saved API key.');
+  assert.equal(connectionHelp({...unnamed,provider:claude}),'Connected to Claude using the saved API key.');
+  const work='Sign in with your Microsoft 365 work or school account. Your draft is kept.';
+  for(const providerManaged of [false,true])assert.equal(sendHelp(at('signedOut',{provider:copilot,providerManaged})),work);
+  assert.equal(sendHelp(at('restoring',{provider:copilot})),'Checking your saved Microsoft Copilot sign-in. Your draft is kept.');
+  assert.equal(sendHelp(at('disabled',{provider:claude})),sendHelp(at('disabled')));
+});
+test('where the organisation fixes the provider the page does not offer a choice of one',()=>{
+  assert.equal(sendHelp(at('signedOut',{providerManaged:true})),'Sign in to use AI. Your draft is kept.');
+  assert.equal(sendHelp(at('signedOut',{providerManaged:false})),sendHelp(at('signedOut')));
+});
 test('another provider is named in every sentence',()=>{
   const other={...person,provider:{id:'example',name:'Example AI'}};
   for(const text of [sendHelp(other),connectionHelp(other),sharingNote(other),earlierMessages(other),sendButton({...other,state:'restoring'}),sendHelp({...other,state:'offline'})]){
