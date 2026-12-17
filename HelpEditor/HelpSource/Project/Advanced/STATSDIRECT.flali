@@ -404,4 +404,5 @@
     <Map Name="LEARNING" Link="/Content/basics/learning.htm" />
     <Map Name="EXAMPLE_WORKBOOK" Link="/Content/basics/example.htm" />
     <Map Name="REPORT_WINDOW" Link="/Content/basics/report_window.htm" />
+    <Map Name="COPILOT_SETUP" Link="/Content/basics/copilot_setup.htm" />
 </CatapultAliasFile>
