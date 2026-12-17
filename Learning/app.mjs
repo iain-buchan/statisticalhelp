@@ -188,7 +188,7 @@ function renderWorkspace(){
 function connect(){
   if(settings.state==='restoring')return;
   if(native)post({action:'aiOptions',...(settings.state==='offline'?{retry:true}:{})});
-  else notice(`Choose AI Options in ${words().application} to sign in through your browser. No API key is needed.`);
+  else notice(`Choose AI Options in ${words().application} to connect to your AI provider.`);
 }
 function openActivity(action){if(independent())return;teachingSupport();const l=lesson();activity(`${action==='r'?'Opened bundled R example':action==='help'?'Opened help':'Opened StatsDirect analysis'}: ${l.title}`);if(native)post({action,lesson:l.id});else if(action==='help')window.open('../Help/'+l.help,'_blank');else notice(`Open this learning window in ${words().application} to start the `+(action==='r'?'R session':'StatsDirect analysis')+'.');}
 function send(prompt) {
@@ -379,4 +379,4 @@ window.statsDirectLearn={
 document.addEventListener('keydown',event=>{if(event.key==='Escape')document.body.classList.add('tips-away');});
 for(const type of ['pointerover','focusin'])document.addEventListener(type,event=>{if(!event.target.closest?.('.tipped'))document.body.classList.remove('tips-away');});
 hostClass();
-if(native)post({action:'ready',hostContract:contract.hostContract});else{try{const stored=localStorage.getItem('statsdirect-learning-preview');window.statsDirectLearn.restore(stored?JSON.parse(stored):null);}catch(error){window.statsDirectLearn.loadError(error.message);}notice(`Browser preview. Use ${words().app} to sign in with ChatGPT, analyses, R sessions and email drafts.`);}
+if(native)post({action:'ready',hostContract:contract.hostContract});else{try{const stored=localStorage.getItem('statsdirect-learning-preview');window.statsDirectLearn.restore(stored?JSON.parse(stored):null);}catch(error){window.statsDirectLearn.loadError(error.message);}notice(`Browser preview. Use ${words().app} to connect to your AI provider, run analyses and R sessions, and draft emails.`);}

@@ -21,25 +21,42 @@ const buttons={
   disabled:()=>'AI restricted by policy'
 };
 const help={
-  signedOut:()=>'Choose an AI provider and sign in. Your draft is kept.',
+  signedOut:(p,settings)=>settings.providerManaged?'Sign in to use AI. Your draft is kept.':'Choose an AI provider and sign in. Your draft is kept.',
   setup:p=>`StatsDirect needs to install the ${p} component before it can check your saved sign-in. Your draft is kept.`,
   restoring:p=>`Checking your saved ${p} sign-in. Your draft is kept.`,
   signingIn:p=>`Finish signing in to ${p} in your browser. Your draft is kept and is not sent.`,
   offline:p=>`StatsDirect could not reach ${p} to check your sign-in. Your draft is kept. Choose Retry.`,
   disabled:()=>'Online AI is disabled by your organisation. Local analysis, R, lessons and help remain available.'
 };
-const words=(table,settings)=>(table[settings.state]??table.signedOut)(providerName(settings));
+// Claude is connected with an API key and Microsoft Copilot with a work or school account, so some sentences are their own.
+const own={
+  claude:{
+    signedOut:()=>'Set up your Claude API key in AI Options. Your draft is kept.',
+    setup:()=>'Set up your Claude API key in AI Options. Your draft is kept.',
+    restoring:()=>'Checking your saved Claude API key. Your draft is kept.',
+    offline:()=>'StatsDirect could not reach Claude to check your API key. Your draft is kept. Choose Retry.'
+  },
+  microsoftcopilot:{signedOut:()=>'Sign in with your Microsoft 365 work or school account. Your draft is kept.'}
+};
+const words=(table,settings)=>(table[settings.state]??table.signedOut)(providerName(settings),settings);
+const helpWords=settings=>{
+  const state=Object.hasOwn(help,settings.state)?settings.state:'signedOut',mine=own[settings.provider?.id]?.[state];
+  return mine?mine():words(help,settings);
+};
 
 // The button beside the question box sends only when connected. Otherwise it says what to do first.
 export const sendButton=settings=>settings.state==='connected'?'Send':words(buttons,settings);
 export const connectionButton=settings=>settings.state==='connected'?providerName(settings):words(buttons,settings);
-const withAccount=(start,settings)=>{const name=accountName(settings);return name?`${start} as ${name}.`:`${start}. ${noDetails}`;};
-export const sendHelp=settings=>settings.state==='connected'?withAccount(`Send to ${providerName(settings)}`,settings):words(help,settings);
-export const connectionHelp=settings=>settings.state==='connected'?withAccount(`Connected to ${providerName(settings)}`,settings):words(help,settings);
+const withAccount=(start,settings)=>{
+  if(settings.provider?.id==='claude')return start+' using the saved API key.';
+  const name=accountName(settings);return name?`${start} as ${name}.`:`${start}. ${noDetails}`;
+};
+export const sendHelp=settings=>settings.state==='connected'?withAccount(`Send to ${providerName(settings)}`,settings):helpWords(settings);
+export const connectionHelp=settings=>settings.state==='connected'?withAccount(`Connected to ${providerName(settings)}`,settings):helpWords(settings);
 // What the page says beside the question box: what is shared with whom, or how to connect.
 export const sharingNote=settings=>settings.state==='connected'
   ?settings.sharingRestriction?.trim()||`Sending shares learning context and up to 40 recent messages with ${providerName(settings)}. Use Tutor context to choose which open StatsDirect documents to share. Earlier shared content can remain in the conversation. Do not include person identifiers.`
-  :words(help,settings);
+  :helpWords(settings);
 
 // StatsDirect's own study-guide text belongs to nobody. Every other message belongs to the recipient saved with it.
 const bundled=entry=>entry.role==='assistant'&&entry.source==='Study guide';

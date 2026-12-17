@@ -41,7 +41,7 @@ An unknown action is to be answered with a notice, never dropped silently.
 | bridgeGeneration | the generation token, kept for openRCode |
 | restore | the saved state, or null for a new record |
 | loadError | message |
-| settings | state, provider {id, name}, account {display, workspace} or null, recipient or null, label; platform and sharingRestriction (optional) (see Connection) |
+| settings | state, provider {id, name}, account {display, workspace} or null, recipient or null, label; platform, providerManaged and sharingRestriction (optional) (see Connection) |
 | recordSharingConsent | the consent entry; returns {state}, and throws before the record is loaded |
 | workspace | choice, choices [{id, title, kind}], label; the page relies on the kinds report and r, other kinds are the host's |
 | partial | id, text (ignored unless id is the pending reply) |
@@ -76,6 +76,8 @@ One connection to the AI provider serves every AI surface of the application. Th
 
 {P} is `provider.name`. {A} is `account.display`, followed by ` ({workspace})` when there is one. When the provider gives no account name the help is "Send to {P}. Account details unavailable." The button in the page's header opens AI Options. It carries the same words, except that when connected it is named {P} and its help is "Connected to {P} as {A}." or "Connected to {P}. Account details unavailable." The help appears on hover and on keyboard focus, and is the button's accessible description.
 
+- Two providers have sentences of their own, chosen by `provider.id`. For `claude` the page speaks of the API key while signed out, in setup, restoring and offline, and the connected help ends "using the saved API key." in place of an account. For `microsoftcopilot` the signed-out sentence names the Microsoft 365 work or school account.
+- A host can send `providerManaged: true` where the organisation fixes the provider. The signed-out sentence is then "Sign in to use AI. Your draft is kept." Omission means that the person can choose.
 - `setup` is for a computer on which the component is missing and a sign-in was confirmed before. With no such sign-in the state is `signedOut`.
 - `offline` means that the saved sign-in could not be checked. A sign-in that the provider refuses is `signedOut`.
 - A host that restricts data sharing can supply `sharingRestriction` as plain text in each settings update. While connected, it replaces the ordinary sharing description beside the question box and in its accessible description. Omission or blank text restores the ordinary description. The host enforces its own policy.

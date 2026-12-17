@@ -12,7 +12,7 @@ ${pack ? `<p><strong>${esc(pack.title)}</strong></p><p class="small">${[
 ].filter(([count]) => count > 0).map(([count, singular, plural]) => count === 1 ? `1 ${singular}` : `${count} ${plural}`).join(' · ')}</p>` :
   '<p>Import lessons, practice questions or notes from your trainer.</p>'}
 <div class="actions"><button id="importCourse">${pack?'Replace course pack…':'Import course pack…'}</button><button id="exampleCourse" class="link-button">Try example course</button></div>
-<p class="small">Course packs add their own lessons and questions alongside StatsDirect’s built-in ones. PDF, Markdown and text files supply notes. The tutor can send relevant extracts to OpenAI with your question. Import only material you have permission to share.</p>
+<p class="small">Course packs add their own lessons and questions alongside StatsDirect’s built-in ones. PDF, Markdown and text files supply notes. The tutor can send relevant extracts to your selected AI provider with your question. Import only material you have permission to share.</p>
 ${pack?`<details><summary>Included materials</summary><ul>${pack.documents.map(d=>`<li>${esc(d.title)}</li>`).join('')}</ul></details>`:''}</div>
 <details class="option-details"><summary>Provider details and assessment conditions</summary>
 <div class="form-row"><div><label for="providerName">Provider or university</label><input id="providerName" maxlength="200" value="${esc(t.providerName)}"></div><div><label for="courseVersion">Course version</label><input id="courseVersion" maxlength="80" value="${esc(t.courseVersion)}"></div></div>
