@@ -1,6 +1,7 @@
 import {recordHTML} from './record-html.mjs';
 import {richText,bindRichText} from './rich-text.mjs';
-import {conversationReading,restoreConversationReading} from './conversation-view.mjs';
+import {conversationReading,restoreConversationReading,readingToEnd} from './conversation-view.mjs';
+import {closingFence} from './code-blocks.mjs';
 import {questions,tracks} from './bank.mjs';
 import {createSession,recordAnswer,recordAssistance,learnerResult,sessionQuestion} from './quiz.mjs';
 import {newPortfolio,restorePortfolio,packPortfolio,transcriptEntry,reviewRecord,reviewText,practiceContext,stages} from './portfolio.mjs';
@@ -17,7 +18,7 @@ const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state=newPortfolio(),loaded=false,settings=disconnected,signingIn=false,pending=null,revision=0,feedback=null,reviewApproved=false,coursePack=null;
 let bridgeGeneration='';
-let streamedText='',streamTimer=null,renderedStudy=null;
+let streamedText='',streamTimer=null,renderedStudy=null,asked=false;
 let workspace={choice:"__none__",choices:[],label:"Lessons only · open documents are not shared"};
 // The host registers window.statsDirectHost before the page runs (HOST-CONTRACT.md); host.mjs holds the fallback, the platform rule and the wording.
 const host=bridge(window);
@@ -82,7 +83,8 @@ const composerLabel=()=>awaitingAnswer(currentThread().at(-1))?'Answer the quest
 const composerPlaceholder=()=>{const last=currentThread().at(-1);if(!awaitingAnswer(last))return 'For example: why do we analyse the differences?';return optionLetters(last.text).length>=3?'For example: C, because …':'Type your answer here';};
 const quickAnswersHTML=entry=>{const letters=optionLetters(entry.text);return letters.length>=3?`<div class="quick-answers" role="group" aria-label="Choose an answer">${letters.map(x=>`<button type="button" data-answer="${x}">Answer ${x}</button>`).join('')}</div>`:'';};
 function renderStudy(){const l=lesson();if(ensureLessonPrompt(state,allLessons()))save();
-  const key=state.id+':'+l.id,reading=renderedStudy===key?conversationReading($('messages')):null;
+  const key=state.id+':'+l.id,was=renderedStudy===key?conversationReading($('messages')):null,reading=asked?readingToEnd(was):was;
+  asked=false;
   const previousMaterial = renderedStudy === key ? document.querySelector('.lesson-material') : null;
   renderedStudy = key;
   const materialScroll = previousMaterial?.scrollTop ?? 0;
@@ -168,7 +170,10 @@ function renderStream(preserve=true){
   const reading=preserve?conversationReading($('messages')):null;
   if(!article){article=document.createElement('article');article.id='streamedReply';article.dataset.messageId=pending;article.className='message';$('messages').append(article);}
   article.innerHTML='<div class="message-label">TUTOR · REPLYING</div><div class="message-body">'+richText(streamedText||'Thinking…')+'</div>';
-  bindConversation();if(preserve)restoreConversationReading($('messages'),reading);
+  bindConversation();
+  // Code in a reply that is still arriving is not copied or opened: its block may be unfinished. The hosts refuse it too.
+  article.querySelectorAll('.code-block>.code-actions>button[data-code]').forEach(button=>{button.disabled=true;});
+  if(preserve)restoreConversationReading($('messages'),reading);
 }
 function refreshEvidenceChoices(){
   const select=$('evidenceDocument');if(!select)return;
@@ -203,6 +208,7 @@ function send(prompt) {
   if (prompt === undefined) state.draft = '';
   pending = crypto.randomUUID();
   streamedText = '';
+  asked = true;
   save();
   render();
   post({action:'ask',id:pending,recipient,userMessageID:entry.id,lesson:lesson().id,profile:tracks[state.profile].title,stage:stages[state.stage],practiceContext:practiceContext(state),learningGoals:state.learning,messages:conversationForTutor(state,recipient)});
@@ -360,8 +366,9 @@ window.statsDirectLearn={
   tutorError(value){
     if(value.id&&value.id!==pending)return;
     // The question box is closed while a reply is pending, so the last question is the one that stopped.
+    // A reply that stopped inside a code block has the block closed first, so that the notice is not shown as code.
     const id=pending,question=state.conversation.findLast(c=>c.role==='user');pending=null;
-    if(streamedText&&id){state.conversation=state.conversation.filter(c=>c.id!==id);transcriptEntry(state,'assistant',streamedText+'\n\n[Reply stopped before completion.]','StatsDirect AI tutor',{id,lessonId:lesson().id,lessonTitle:lesson().title,recipient:question?.recipient});}
+    if(streamedText&&id){state.conversation=state.conversation.filter(c=>c.id!==id);transcriptEntry(state,'assistant',streamedText+closingFence(streamedText)+'\n\n[Reply stopped before completion.]','StatsDirect AI tutor',{id,lessonId:lesson().id,lessonTitle:lesson().title,recipient:question?.recipient});}
     if(id&&question&&value.reason==='recipientChanged'){
       // Another account is connected. The question waits in its box for the learner to send, and one that never left is not kept as asked.
       state.draft=state.draft.trim()?question.text+'\n\n'+state.draft:question.text;

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {marked} from 'marked';
 import './rich-text.mjs';
-import {readBlocks, findBlock} from './code-blocks.mjs';
+import {readBlocks, findBlock, closingFence} from './code-blocks.mjs';
 
 // One set of example replies for the page, the reference reader and each host's own reader (HOST-CONTRACT.md, Code blocks).
 const examples = JSON.parse(fs.readFileSync(new URL('./code-block-examples.json', import.meta.url), 'utf8'));
@@ -97,4 +97,27 @@ test('a host opens or copies the reply\'s own characters, with leading tabs kept
   const [block] = readBlocks('```r\nf <- function(x) {\n\tx + 1\n}\n```');
   assert.equal(block.shown, 'f <- function(x) {\n    x + 1\n}');
   assert.equal(block.text, 'f <- function(x) {\n\tx + 1\n}');
+});
+test('a reply that stopped has its open block closed before the notice', () => {
+  const names = examples.stopped.map(s => s.name);
+  assert.equal(new Set(names).size, names.length, 'the names are unique');
+  assert.ok(examples.stopped.some(s => s.closing === '') && examples.stopped.some(s => s.closing.startsWith('\n')) && examples.stopped.some(s => /^[^\n]/.test(s.closing)));
+  for (const s of examples.stopped) {
+    assert.equal(closingFence(s.markdown), s.closing, s.name);
+    const before = readBlocks(s.markdown), closed = s.markdown + s.closing, after = readBlocks(closed);
+    // The readers gain the block the reply ended inside, and nothing else changes.
+    assert.deepEqual(after.slice(0, before.length), before, s.name);
+    assert.equal(after.length, before.length + (s.closing ? 1 : 0), s.name);
+    assert.equal(closingFence(closed), '', s.name + ': nothing more to close');
+    // The page shows the same blocks, and the notice after them as text, with one line break before it (the hosts' panes)
+    // or two (the Learning page).
+    for (const gap of ['\n', '\n\n']) {
+      const html = marked(closed + gap + '[Reply stopped before completion.]');
+      assert.deepEqual(pageBlocks(closed + gap + '[Reply stopped before completion.]'), after.map(({r, shown}) => ({r, shown})), s.name);
+      assert.ok(/<p>[^<]*\[Reply stopped before completion\.\]<\/p>\s*(?:<\/blockquote>\s*|<\/li>\s*<\/[ou]l>\s*)*$/.test(html) || !s.closing, s.name + ': ' + html);
+      assert.ok(!/<pre>(?:(?!<\/pre>)[\s\S])*Reply stopped/.test(html), s.name + ': the notice is not code');
+    }
+  }
+  assert.equal(closingFence(null), '');
+  assert.equal(closingFence(''), '');
 });
