@@ -1,5 +1,5 @@
 {
- "about": "Replies that hold fenced code. For each case, \"blocks\" is what the reference reader (code-blocks.mjs) and each host's own reader return, in order: \"r\" (the language is R), \"shown\" (the code as the page shows it, which is what a click sends) and \"text\" (the code a host opens or copies; given only where it differs from \"shown\"). The page shows exactly \"blocks\" unless the case has \"page\", which records what the page shows where it is known to differ. \"matches\" gives, for a click, the index of the block a host uses (among the R blocks when \"rOnly\", else among all blocks), or -1 for none: an Open in R click carries its place among the page's R blocks (\"position\"), the code the page shows (\"shown\") and, from pages that send it, the code of the R blocks before it on the page (\"before\"); a Copy click carries the code alone (\"position\" -1).",
+ "about": "Replies that hold fenced code. For each case, \"blocks\" is what the reference reader (code-blocks.mjs) and each host's own reader return, in order: \"r\" (the language is R), \"shown\" (the code as the page shows it, which is what a click sends) and \"text\" (the code a host opens or copies; given only where it differs from \"shown\"). The page shows exactly \"blocks\" unless the case has \"page\", which records what the page shows where it is known to differ. \"matches\" gives, for a click, the index of the block a host uses (among the R blocks when \"rOnly\", else among all blocks), or -1 for none: an Open in R click carries its place among the page's R blocks (\"position\"), the code the page shows (\"shown\") and, from pages that send it, the code of the R blocks before it on the page (\"before\"); a Copy click carries the code alone (\"position\" -1). \"stopped\" gives, for a reply that stopped before it was complete, the characters (\"closing\") that the page and each host add to their copy of it before the notice that it stopped: nothing when the reply ends outside any block, and otherwise the line that closes the block it ends inside (\"> \" for each quote marker of the opener, the opener's indent and the opener's own fence), after a line break unless the reply already ends with one. The block then counts as completed for the page and the readers, and the notice is shown as text.",
  "cases": [
   {
    "name": "a plain r block",
@@ -1239,6 +1239,98 @@
     "x <- 1"
    ],
    "expect": 1
+  }
+ ],
+ "stopped": [
+  {
+   "name": "a reply that ends outside any block",
+   "markdown": "Text.\n\n```r\nx <- 1\n```\n\nMore",
+   "closing": ""
+  },
+  {
+   "name": "a reply with no code",
+   "markdown": "Use a paired test, because",
+   "closing": ""
+  },
+  {
+   "name": "an open inline code span is not a block",
+   "markdown": "Use `mean(x",
+   "closing": ""
+  },
+  {
+   "name": "two backticks are not a fence",
+   "markdown": "Then run ``",
+   "closing": ""
+  },
+  {
+   "name": "a reply that ends in the middle of a code line",
+   "markdown": "Use:\n\n```r\nx <- c(1, 2",
+   "closing": "\n```"
+  },
+  {
+   "name": "a reply that ends after a line break inside a block",
+   "markdown": "```r\nx <- 1\n",
+   "closing": "```"
+  },
+  {
+   "name": "a reply that ends after a blank line inside a block",
+   "markdown": "```r\nx <- 1\n\n",
+   "closing": "```"
+  },
+  {
+   "name": "a reply that ends on its opening fence's line",
+   "markdown": "Try:\n\n```r",
+   "closing": "\n```"
+  },
+  {
+   "name": "a reply that ends with part of the closing fence",
+   "markdown": "```r\nx <- 1\n``",
+   "closing": "\n```"
+  },
+  {
+   "name": "a reply that ends inside a second block",
+   "markdown": "```r\na <- 1\n```\n\nThen:\n\n```r\nb <- 2",
+   "closing": "\n```"
+  },
+  {
+   "name": "a reply that ends inside a block that is not R",
+   "markdown": "```python\nprint(1",
+   "closing": "\n```"
+  },
+  {
+   "name": "a reply that ends inside a longer fence",
+   "markdown": "````r\n```\nx <- 1",
+   "closing": "\n````"
+  },
+  {
+   "name": "a reply that ends inside a tilde fence",
+   "markdown": "~~~r\nx <- 1",
+   "closing": "\n~~~"
+  },
+  {
+   "name": "a reply that ends inside a block under a numbered step",
+   "markdown": "1. Run:\n\n   ```r\n   fit <- lm(y ~ x",
+   "closing": "\n   ```"
+  },
+  {
+   "name": "a reply that ends inside a block on a bullet's own line",
+   "markdown": "- ```r\n  x <- 1",
+   "closing": "\n  ```"
+  },
+  {
+   "name": "a reply that ends inside a quoted block",
+   "markdown": "> ```r\n> x <- 1",
+   "closing": "\n> ```"
+  },
+  {
+   "name": "a reply that ends after a line break inside a quoted block",
+   "markdown": "> ```r\n> x <- 1\n",
+   "closing": "> ```"
+  },
+  {
+   "name": "a reply with CR LF line endings that ends after a line break inside a block",
+   "markdown": "```r\r\nx <- 1\r\n",
+   "closing": "```"
   }
  ]
 }

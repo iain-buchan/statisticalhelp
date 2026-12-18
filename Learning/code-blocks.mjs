@@ -4,7 +4,8 @@
 // itself, so that Open in R and Copy only ever use code the host finds in its own saved copy. This file
 // states that reader once, in plain JavaScript. The Mac and Windows hosts mirror it in their own
 // languages, and code-block-examples.json holds the replies that the page, this file and both hosts
-// are tested against (code-blocks.test.mjs here; each host has its own test). The page does not import it.
+// are tested against (code-blocks.test.mjs here; each host has its own test). The page imports closingFence only,
+// for the notice it puts after a reply that stopped.
 
 // marked expands a line's leading tabs before it reads the line: leading spaces, then a run of tabs, four spaces each.
 const expandTabs = line => line.replace(/^( *)(\t+)/, (_, spaces, tabs) => spaces + '    '.repeat(tabs.length));
@@ -32,14 +33,8 @@ function closes(line, open) {
   return spaces <= open.indent + 3 && body.startsWith(open.fence) && /^[`~]* *$/.test(body.slice(open.fence.length));
 }
 
-/**
- * The completed fenced blocks of a reply, in order. Each is {r, shown, text}:
- *   r      whether its language is r or rscript (any letter case);
- *   shown  the code as the page shows it (leading tabs as spaces), which is what a click sends;
- *   text   the code as the reply has it (leading tabs kept), which is what a host opens or copies.
- * A block with no closing fence is not returned.
- */
-export function readBlocks(markdown) {
+// The completed blocks of a reply and, when the reply ends inside a block with no closing fence, that block's opener.
+function read(markdown) {
   const original = String(markdown ?? '').replace(/\r\n|\r/g, '\n').split('\n');
   const lines = original.map(expandTabs);
   const blocks = [];
@@ -61,8 +56,31 @@ export function readBlocks(markdown) {
       text.push(original[i].startsWith(lines[i].slice(0, removed)) ? original[i].slice(removed) : code);
     }
     if (closed) blocks.push({r: open.language === 'r' || open.language === 'rscript', shown: shown.join('\n'), text: text.join('\n')});
+    else return {blocks, unclosed: {...open, depth: quoted.depth}};
   }
-  return blocks;
+  return {blocks, unclosed: null};
+}
+
+/**
+ * The completed fenced blocks of a reply, in order. Each is {r, shown, text}:
+ *   r      whether its language is r or rscript (any letter case);
+ *   shown  the code as the page shows it (leading tabs as spaces), which is what a click sends;
+ *   text   the code as the reply has it (leading tabs kept), which is what a host opens or copies.
+ * A block with no closing fence is not returned.
+ */
+export function readBlocks(markdown) { return read(markdown).blocks; }
+
+/**
+ * What to add to a reply that stopped, before the notice that it stopped: '' when the reply ends outside any block, and
+ * otherwise the line that closes the block it ends inside, so that the notice is not read as code. The line has "> " for
+ * each quote marker of the opener, the opener's indent and the opener's own fence; a line break comes first unless the
+ * reply already ends with one. The page and each host add the same characters to their own copy of the reply, and the
+ * block then counts as completed for both. The examples' "stopped" list holds the cases.
+ */
+export function closingFence(markdown) {
+  const text = String(markdown ?? ''), {unclosed} = read(text);
+  if (!unclosed) return '';
+  return (/[\r\n]$/.test(text) ? '' : '\n') + '> '.repeat(unclosed.depth) + ' '.repeat(unclosed.indent) + unclosed.fence;
 }
 
 /**
