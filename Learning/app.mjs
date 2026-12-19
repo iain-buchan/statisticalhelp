@@ -13,10 +13,11 @@ import {lessonGuideHTML,learningTargetHTML} from './lesson-guide.mjs';
 import {courseKey,courseLessons,courseQuestions,adoptCourse,submitCourseWork,addProviderReview,safeURL,validEmail,statisticalSkills} from './provider-course.mjs';
 import {trainingHTML,bindTraining,courseWorkHTML,providerRecordHTML} from './course-ui.mjs';
 import {bridge,platformOf,wordsFor,hostClassName} from './host.mjs';
+import {saveStatus} from './save-status.mjs';
 import {disconnected,isConnected,providerName,sendButton,connectionButton,sendHelp,connectionHelp,sharingNote,currentFrom,earlierMessages} from './connection.mjs';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let state=newPortfolio(),loaded=false,settings=disconnected,signingIn=false,pending=null,revision=0,feedback=null,reviewApproved=false,coursePack=null;
+let state=newPortfolio(),loaded=false,settings=disconnected,signingIn=false,pending=null,feedback=null,reviewApproved=false,coursePack=null;
 let bridgeGeneration='';
 let streamedText='',streamTimer=null,renderedStudy=null,asked=false;
 let workspace={choice:"__none__",choices:[],label:"Lessons only · open documents are not shared"};
@@ -39,7 +40,11 @@ function notice(text) {
   $('noticeBanner').hidden = !text;
 }
 $('dismissNotice').onclick = () => notice('');
-function save(){if(!loaded)return;state.updatedAt=new Date().toISOString();revision++;reviewApproved=false;$('saveStatus').textContent='Saving…';if(native)post({action:'save',state:packPortfolio(state),revision});else{try{localStorage.setItem('statsdirect-learning-preview',JSON.stringify(packPortfolio(state)));$('saveStatus').textContent='Saved in this browser';}catch{$('saveStatus').textContent='Not saved — export before closing';}}}
+// Both labels say the same, and only the latest save's completion changes them (save-status.mjs).
+let saveStatusText=null;
+function showSaveStatus(text){saveStatusText=text;$('saveStatus').textContent=text;if($('optionSaved'))$('optionSaved').textContent=text;}
+const saving=saveStatus(showSaveStatus);
+function save(){if(!loaded)return;state.updatedAt=new Date().toISOString();const revision=saving.saving();reviewApproved=false;if(native)post({action:'save',state:packPortfolio(state),revision});else{try{localStorage.setItem('statsdirect-learning-preview',JSON.stringify(packPortfolio(state)));showSaveStatus('Saved in this browser');}catch{showSaveStatus('Not saved — export before closing');}}}
 function activity(text){state.activities.push({at:new Date().toISOString(),text});save();}
 function teachingSupport(){if(state.quiz?.mode==='learn'&&!state.quiz.completedAt)recordAssistance(state.quiz,state.quiz.questionIds[state.quiz.answers.length],'explanations');}
 function welcome(){if(!state.conversation.length)transcriptEntry(state,'assistant','Welcome. We can start with a clinical, service or research question, work through an example in StatsDirect, then connect each step to R when you are ready.\n\nFirst, tell me the population and question you want to understand. Are you describing what happens, predicting an outcome, or asking whether something causes it?','Study guide');}
@@ -297,7 +302,7 @@ function renderOptions(){
   <p class="small">The tutor uses this date when you ask for a study plan.</p><p class="small">Epidemiology and causal inference are included in every pathway.</p><div class="focus-grid">${[['epidemiology','Epidemiology and study design'],['causal','Causal inference and bias'],['interpretation','Interpreting results and uncertainty'],['methods','Choosing and checking statistical methods'],['r','R coding and reproducible analysis'],['communication','Explaining evidence to others']].map(([id,title])=>`<label class="option"><input type="checkbox" name="focus" value="${id}" ${o.focus.includes(id)?'checked':''} ${['epidemiology','causal'].includes(id)?'disabled':''}><span>${title}</span></label>`).join('')}</div>
   <label for="style">How would you like the tutor to help?</label><select id="style">${['Worked examples and questions','Step-by-step explanations','Exam-style questions with feedback','Discuss my reasoning','Connect StatsDirect to R'].map(t=>`<option ${o.style===t?'selected':''}>${t}</option>`).join('')}</select></details></section>
   ${trainingHTML(state,coursePack)}
-  <div class="actions"><button id="applyOptions" class="primary">Return to learning</button><span id="optionSaved" class="small" role="status">Changes are saved as you edit.</span></div>`;
+  <div class="actions"><button id="applyOptions" class="primary">Return to learning</button><span id="optionSaved" class="small" role="status">${saveStatusText??'Changes are saved as you edit.'}</span></div>`;
   for(const id of ['statisticalSkills','qualifications','needs','priorKnowledge','targetDate','style'])$(id).oninput=()=>{o[id]=$(id).value;save();};
   if ($('returnToPractice')) $('returnToPractice').onclick = () => navigate('practice');
   $('optionProfile').onchange = event => {
@@ -360,7 +365,8 @@ window.statsDirectLearn={
   resumeReply(event){if(!loaded||!event?.value?.id)return;pending=event.value.id;streamedText=event.partial??'';if(event.action==='reply')this.reply(event.value);else if(event.action==='tutorError')this.tutorError(event.value);else render();},
   diagnostics(value){state.diagnostics=value;save();},
   toolActivity(value){if(value.id===pending&&$('chatStatus'))$('chatStatus').textContent=value.text;},
-  saved(value){if(value===revision){$('saveStatus').textContent=`Saved on ${words().computer}`;if($('optionSaved'))$('optionSaved').textContent=`Saved on ${words().computer}`;}},
+  saved(value){saving.saved(value,words().computer);},
+  saveFailed(value){saving.failed(value);},
   notice,
   reply(value){if(value.id!==pending)return;pending=null;state.conversation=state.conversation.filter(c=>c.id!==value.id);if(value.workspaceSources?.length)activity('Tutor used: '+value.workspaceSources.join('; '));transcriptEntry(state,'assistant',value.text,'StatsDirect AI tutor',{id:value.id,lessonId:lesson().id,lessonTitle:lesson().title,model:value.model,responseID:value.responseID,promptVersion:value.promptVersion,diagnostics:value.diagnostics??[],learningOptions:structuredClone(state.learning),rExperience:state.stage,courseSources:value.courseSources??[],workspaceSources:value.workspaceSources??[],recipient:value.recipient});save();render();},
   tutorError(value){

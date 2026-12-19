@@ -1,10 +1,12 @@
 # Learning host contract
 
-Contract 2, 12 December 2026. The Learning page (`app.mjs` and the modules beside it, bundled by each host) and the host application agree on what follows. `host-contract.json` carries the number. The page sends it in `ready` and exposes it as `window.statsDirectLearn.hostContract`.
+Contract 3, 19 December 2026. The Learning page (`app.mjs` and the modules beside it, bundled by each host) and the host application agree on what follows. `host-contract.json` carries the number. The page sends it in `ready` and exposes it as `window.statsDirectLearn.hostContract`.
 
 Each host compiles in the number it implements and refuses a mismatch twice: at build, where its importer or bundler compares `host-contract.json` with the host's constant, and at load, where its `ready` handler answers `loadError` and stops. Neither side carries a fallback for another number, so an application moves its pin and its number in one commit.
 
 Contract 2 replaces the sign-in fields and the `settings` action of contract 1 with the connection described below: a question now names the account it is sent to, and each message keeps that account's key.
+
+Contract 3 adds the `saveFailed` callback and numbers saves from the time the page opened (see Saving).
 
 Bump the number on any addition, removal or renaming of an action, a callback, a required field of either, a `lessons.json` field a host reads, a kind string, or an element id a host touches. Optional additive fields do not bump it.
 
@@ -34,7 +36,7 @@ The host registers `window.statsDirectHost` before the page runs: an object with
 
 An unknown action is to be answered with a notice, never dropped silently.
 
-## Callbacks, host to page (all 19 required on both hosts)
+## Callbacks, host to page (all 20 required on both hosts)
 
 | Callback | Payload the page reads |
 |---|---|
@@ -48,7 +50,8 @@ An unknown action is to be answered with a notice, never dropped silently.
 | resumeReply | action (reply or tutorError), value, partial; only after the record is loaded |
 | diagnostics | an object stored in the record as sent |
 | toolActivity | id, text (shown while id is the pending reply) |
-| saved | the revision number saved |
+| saved | the revision of the save that completed, echoed unchanged |
+| saveFailed | revision (echoed unchanged), copy: true when a separate recovery copy was saved durably, false when nothing was saved |
 | notice | message |
 | reply | id, recipient (from the ask), text, model, responseID, promptVersion, courseSources [{id, title, url?, retrievedAt?}], workspaceSources [strings], diagnostics (optional) |
 | tutorError | id (optional), message, reason (optional: `recipientChanged`), sent (optional, with that reason: false when nothing had gone out), diagnostics (optional) |
@@ -99,6 +102,14 @@ The sentences a host puts in `tutorError` for `recipientChanged`:
 | Same account again | | You signed in to {P} again, so the reply was stopped. Your question is back in the question box. |
 
 `connection.mjs` holds these rules and words for the page.
+
+## Saving
+
+- The page posts `save` with the whole record and a `revision`. Revisions start from the time the page opened, in milliseconds times 1000, and rise by one with each save: a safe integer, below 2^53. A host echoes it unchanged, as an integer and not a formatted double, in `saved` or `saveFailed`.
+- A completion counts only when its revision is the latest save's. A late `saved` or `saveFailed` for an earlier save, or from a previous page, changes nothing.
+- `#saveStatus` and `#optionSaved` always say the same: `Saving…` at each new save, `Saved on this PC` or `Saved on this Mac` after `saved`, `Saved a separate copy. Export your record before closing.` after `saveFailed` with copy true, and `Not saved. Export your record before closing.` after `saveFailed` with copy false. AI Options opens showing the current status, or `Changes are saved as you edit.` before the first save.
+- A host sends `saveFailed` whenever the main record was not saved, and the reason through `notice` (for a conflict, that the record changed in another window and where the separate copy is). It sends no `saved` and grants no sharing permission after a failed main save; saving a recovery copy grants nothing.
+- A host does not write a record that differs from the stored one only in `updatedAt`, so that a second window merely opening the record is no conflict; it answers that save with `saved`. Real first-use, migration and diagnostics saves are written.
 
 ## Order and semantics
 
