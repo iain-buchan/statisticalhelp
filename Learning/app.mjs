@@ -366,8 +366,8 @@ window.statsDirectLearn={
   diagnostics(value){state.diagnostics=value;save();},
   toolActivity(value){if(value.id===pending&&$('chatStatus'))$('chatStatus').textContent=value.text;},
   saved(value){if(saving.saved(value,words().computer))saveNotice.saved();},
-  saveFailed(value){saving.failed(value);saveNotice.failed();},
-  notice(text){saveNotice.notice(text);},
+  saveFailed(value){if(saving.failed(value))saveNotice.failed(value.message);},
+  notice,
   reply(value){if(value.id!==pending)return;pending=null;state.conversation=state.conversation.filter(c=>c.id!==value.id);if(value.workspaceSources?.length)activity('Tutor used: '+value.workspaceSources.join('; '));transcriptEntry(state,'assistant',value.text,'StatsDirect AI tutor',{id:value.id,lessonId:lesson().id,lessonTitle:lesson().title,model:value.model,responseID:value.responseID,promptVersion:value.promptVersion,diagnostics:value.diagnostics??[],learningOptions:structuredClone(state.learning),rExperience:state.stage,courseSources:value.courseSources??[],workspaceSources:value.workspaceSources??[],recipient:value.recipient});save();render();},
   tutorError(value){
     if(value.id&&value.id!==pending)return;

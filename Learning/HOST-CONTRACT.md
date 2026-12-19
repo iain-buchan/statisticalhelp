@@ -51,7 +51,7 @@ An unknown action is to be answered with a notice, never dropped silently.
 | diagnostics | an object stored in the record as sent |
 | toolActivity | id, text (shown while id is the pending reply) |
 | saved | the revision of the save that completed, echoed unchanged |
-| saveFailed | revision (echoed unchanged), copy: true when a separate recovery copy was saved durably, false when nothing was saved |
+| saveFailed | revision (echoed unchanged), copy: true when a separate recovery copy was saved durably, false when nothing was saved; message: the reason, for the learner |
 | notice | message |
 | reply | id, recipient (from the ask), text, model, responseID, promptVersion, courseSources [{id, title, url?, retrievedAt?}], workspaceSources [strings], diagnostics (optional) |
 | tutorError | id (optional), message, reason (optional: `recipientChanged`), sent (optional, with that reason: false when nothing had gone out), diagnostics (optional) |
@@ -108,7 +108,7 @@ The sentences a host puts in `tutorError` for `recipientChanged`:
 - The page posts `save` with the whole record and a `revision`. Revisions start from the time the page opened, in milliseconds times 1000, and rise by one with each save: a safe integer, below 2^53. A host echoes it unchanged, as an integer and not a formatted double, in `saved` or `saveFailed`.
 - A completion counts only when its revision is the latest save's. A late `saved` or `saveFailed` for an earlier save, or from a previous page, changes nothing.
 - `#saveStatus` and `#optionSaved` always say the same: `Saving…` at each new save, `Saved on this PC` or `Saved on this Mac` after `saved`, `Saved a separate copy. Export your record before closing.` after `saveFailed` with copy true, and `Not saved. Export your record before closing.` after `saveFailed` with copy false. AI Options opens showing the current status, or `Changes are saved as you edit.` before the first save.
-- A host sends `saveFailed` whenever the main record was not saved, then the reason as its next `notice` (for a conflict, that the record changed in another window and where the separate copy is). When the latest save later succeeds, the page clears that notice if it is still shown; a newer notice stays. It sends no `saved` and grants no sharing permission after a failed main save; saving a recovery copy grants nothing.
+- A host sends `saveFailed` whenever the main record was not saved, with the reason in `message` (for a conflict, that the record changed in another window and where the separate copy is), and no separate `notice` for it. The page shows the reason as its notice only when the failure is the latest save's, so an earlier save's reason never follows a newer save's success. When the latest save later succeeds, the page clears that reason if it is still shown; a newer notice stays. It sends no `saved` and grants no sharing permission after a failed main save; saving a recovery copy grants nothing.
 - A host does not write a record that differs from the stored one only in `updatedAt`, so that a second window merely opening the record is no conflict; it answers that save with `saved`. Real first-use, migration and diagnostics saves are written.
 
 ## Order and semantics

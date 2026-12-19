@@ -69,9 +69,16 @@ test('a success reports whether it was the latest save',()=>{
 
 const noticeBoard=()=>{let shown='';const notices=saveNotices(text=>{shown=text;},()=>shown);return {notices,shown:()=>shown,set:text=>{shown=text;}};};
 
-test('once the latest save succeeds, the notice that gave the reason for a failed save is cleared',()=>{
+test('a failure reports whether it was the latest save',()=>{
+  const {status}=recorder(5);
+  const first=status.saving(),second=status.saving();
+  assert.equal(status.failed({revision:first,copy:false}),false);
+  assert.equal(status.failed({revision:second,copy:false}),true);
+});
+
+test('the reason given with a failed save is shown, and cleared once the latest save succeeds',()=>{
   const board=noticeBoard();
-  board.notices.failed();board.notices.notice('Access to the record is denied.');
+  board.notices.failed('Access to the record is denied.');
   assert.equal(board.shown(),'Access to the record is denied.');
   board.notices.saved();
   assert.equal(board.shown(),'');
@@ -79,22 +86,37 @@ test('once the latest save succeeds, the notice that gave the reason for a faile
 
 test('a newer notice, or one the learner dismissed, stays when a save later succeeds',()=>{
   const board=noticeBoard();
-  board.notices.failed();board.notices.notice('Access to the record is denied.');
-  board.notices.notice('Course pack imported locally.');
+  board.notices.failed('Access to the record is denied.');
+  board.set('Course pack imported locally.');
   board.notices.saved();
   assert.equal(board.shown(),'Course pack imported locally.');
-  board.notices.failed();board.notices.notice('Access to the record is denied.');
-  board.set('');board.notices.notice('Connected to ChatGPT.');
+  board.notices.failed('Access to the record is denied.');
+  board.set('');board.set('Connected to ChatGPT.');
   board.notices.saved();
   assert.equal(board.shown(),'Connected to ChatGPT.');
 });
 
-test('a notice that does not follow a failed save is never cleared by a success',()=>{
+test('a notice that did not come with a failed save, or a failure with no reason, is left alone',()=>{
   const board=noticeBoard();
-  board.notices.notice('Course pack imported locally.');
+  board.set('Course pack imported locally.');
+  board.notices.failed(undefined);
   board.notices.saved();
   assert.equal(board.shown(),'Course pack imported locally.');
-  board.notices.failed();board.notices.notice('Access to the record is denied.');
-  board.notices.saved();board.notices.notice('Access to the record is denied.');board.notices.saved();
-  assert.equal(board.shown(),'Access to the record is denied.');
+});
+
+test('an earlier save\'s reason that arrives after a newer save succeeded is never shown',()=>{
+  // As app.mjs wires them: a failure's reason is shown only when the failure is the latest save's
+  const board=noticeBoard(),{shown,status}=recorder(5);
+  const saved=value=>{if(status.saved(value,'this PC'))board.notices.saved();};
+  const failed=value=>{if(status.failed(value))board.notices.failed(value.message);};
+  const first=status.saving(),second=status.saving();
+  saved(second);
+  failed({revision:first,copy:false,message:'Access to the record is denied.'});
+  assert.equal(board.shown(),'');
+  assert.equal(shown.at(-1),'Saved on this PC');
+  const third=status.saving(),fourth=status.saving();
+  failed({revision:third,copy:false,message:'Access to the record is denied.'});
+  saved(fourth);
+  assert.equal(board.shown(),'');
+  assert.equal(shown.at(-1),'Saved on this PC');
 });
