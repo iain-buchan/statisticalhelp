@@ -13,7 +13,7 @@ import {lessonGuideHTML,learningTargetHTML} from './lesson-guide.mjs';
 import {courseKey,courseLessons,courseQuestions,adoptCourse,submitCourseWork,addProviderReview,safeURL,validEmail,statisticalSkills} from './provider-course.mjs';
 import {trainingHTML,bindTraining,courseWorkHTML,providerRecordHTML} from './course-ui.mjs';
 import {bridge,platformOf,wordsFor,hostClassName} from './host.mjs';
-import {saveStatus,failedText} from './save-status.mjs';
+import {saveNotices,saveStatus,failedText} from './save-status.mjs';
 import {disconnected,isConnected,providerName,sendButton,connectionButton,sendHelp,connectionHelp,sharingNote,currentFrom,earlierMessages} from './connection.mjs';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -43,7 +43,7 @@ $('dismissNotice').onclick = () => notice('');
 // Both labels say the same, and only the latest save's completion changes them (save-status.mjs).
 let saveStatusText=null;
 function showSaveStatus(text){saveStatusText=text;$('saveStatus').textContent=text;if($('optionSaved'))$('optionSaved').textContent=text;}
-const saving=saveStatus(showSaveStatus);
+const saving=saveStatus(showSaveStatus),saveNotice=saveNotices(notice,()=>$('notice').textContent);
 function save(){if(!loaded)return;state.updatedAt=new Date().toISOString();const revision=saving.saving();reviewApproved=false;if(native)post({action:'save',state:packPortfolio(state),revision});else{try{localStorage.setItem('statsdirect-learning-preview',JSON.stringify(packPortfolio(state)));showSaveStatus('Saved in this browser');}catch{showSaveStatus(failedText);}}}
 function activity(text){state.activities.push({at:new Date().toISOString(),text});save();}
 function teachingSupport(){if(state.quiz?.mode==='learn'&&!state.quiz.completedAt)recordAssistance(state.quiz,state.quiz.questionIds[state.quiz.answers.length],'explanations');}
@@ -365,9 +365,9 @@ window.statsDirectLearn={
   resumeReply(event){if(!loaded||!event?.value?.id)return;pending=event.value.id;streamedText=event.partial??'';if(event.action==='reply')this.reply(event.value);else if(event.action==='tutorError')this.tutorError(event.value);else render();},
   diagnostics(value){state.diagnostics=value;save();},
   toolActivity(value){if(value.id===pending&&$('chatStatus'))$('chatStatus').textContent=value.text;},
-  saved(value){saving.saved(value,words().computer);},
-  saveFailed(value){saving.failed(value);},
-  notice,
+  saved(value){if(saving.saved(value,words().computer))saveNotice.saved();},
+  saveFailed(value){saving.failed(value);saveNotice.failed();},
+  notice(text){saveNotice.notice(text);},
   reply(value){if(value.id!==pending)return;pending=null;state.conversation=state.conversation.filter(c=>c.id!==value.id);if(value.workspaceSources?.length)activity('Tutor used: '+value.workspaceSources.join('; '));transcriptEntry(state,'assistant',value.text,'StatsDirect AI tutor',{id:value.id,lessonId:lesson().id,lessonTitle:lesson().title,model:value.model,responseID:value.responseID,promptVersion:value.promptVersion,diagnostics:value.diagnostics??[],learningOptions:structuredClone(state.learning),rExperience:state.stage,courseSources:value.courseSources??[],workspaceSources:value.workspaceSources??[],recipient:value.recipient});save();render();},
   tutorError(value){
     if(value.id&&value.id!==pending)return;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {saveStatus,savingText,copyText,failedText} from './save-status.mjs';
+import {saveStatus,saveNotices,savingText,copyText,failedText} from './save-status.mjs';
 
 const recorder=(openedAt)=>{const shown=[];return {shown,status:saveStatus(text=>shown.push(text),openedAt)};};
 
@@ -58,4 +58,43 @@ test('completions that name no current save are ignored',()=>{
   status.saved(String(revision),'this PC');
   status.failed(null);status.failed(undefined);status.failed({copy:true});status.failed({revision:String(revision),copy:true});
   assert.deepEqual(shown,[savingText]);
+});
+
+test('a success reports whether it was the latest save',()=>{
+  const {status}=recorder(5);
+  const first=status.saving(),second=status.saving();
+  assert.equal(status.saved(first,'this PC'),false);
+  assert.equal(status.saved(second,'this PC'),true);
+});
+
+const noticeBoard=()=>{let shown='';const notices=saveNotices(text=>{shown=text;},()=>shown);return {notices,shown:()=>shown,set:text=>{shown=text;}};};
+
+test('once the latest save succeeds, the notice that gave the reason for a failed save is cleared',()=>{
+  const board=noticeBoard();
+  board.notices.failed();board.notices.notice('Access to the record is denied.');
+  assert.equal(board.shown(),'Access to the record is denied.');
+  board.notices.saved();
+  assert.equal(board.shown(),'');
+});
+
+test('a newer notice, or one the learner dismissed, stays when a save later succeeds',()=>{
+  const board=noticeBoard();
+  board.notices.failed();board.notices.notice('Access to the record is denied.');
+  board.notices.notice('Course pack imported locally.');
+  board.notices.saved();
+  assert.equal(board.shown(),'Course pack imported locally.');
+  board.notices.failed();board.notices.notice('Access to the record is denied.');
+  board.set('');board.notices.notice('Connected to ChatGPT.');
+  board.notices.saved();
+  assert.equal(board.shown(),'Connected to ChatGPT.');
+});
+
+test('a notice that does not follow a failed save is never cleared by a success',()=>{
+  const board=noticeBoard();
+  board.notices.notice('Course pack imported locally.');
+  board.notices.saved();
+  assert.equal(board.shown(),'Course pack imported locally.');
+  board.notices.failed();board.notices.notice('Access to the record is denied.');
+  board.notices.saved();board.notices.notice('Access to the record is denied.');board.notices.saved();
+  assert.equal(board.shown(),'Access to the record is denied.');
 });
