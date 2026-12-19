@@ -13,7 +13,7 @@ import {lessonGuideHTML,learningTargetHTML} from './lesson-guide.mjs';
 import {courseKey,courseLessons,courseQuestions,adoptCourse,submitCourseWork,addProviderReview,safeURL,validEmail,statisticalSkills} from './provider-course.mjs';
 import {trainingHTML,bindTraining,courseWorkHTML,providerRecordHTML} from './course-ui.mjs';
 import {bridge,platformOf,wordsFor,hostClassName} from './host.mjs';
-import {saveStatus} from './save-status.mjs';
+import {saveStatus,failedText} from './save-status.mjs';
 import {disconnected,isConnected,providerName,sendButton,connectionButton,sendHelp,connectionHelp,sharingNote,currentFrom,earlierMessages} from './connection.mjs';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -44,7 +44,7 @@ $('dismissNotice').onclick = () => notice('');
 let saveStatusText=null;
 function showSaveStatus(text){saveStatusText=text;$('saveStatus').textContent=text;if($('optionSaved'))$('optionSaved').textContent=text;}
 const saving=saveStatus(showSaveStatus);
-function save(){if(!loaded)return;state.updatedAt=new Date().toISOString();const revision=saving.saving();reviewApproved=false;if(native)post({action:'save',state:packPortfolio(state),revision});else{try{localStorage.setItem('statsdirect-learning-preview',JSON.stringify(packPortfolio(state)));showSaveStatus('Saved in this browser');}catch{showSaveStatus('Not saved — export before closing');}}}
+function save(){if(!loaded)return;state.updatedAt=new Date().toISOString();const revision=saving.saving();reviewApproved=false;if(native)post({action:'save',state:packPortfolio(state),revision});else{try{localStorage.setItem('statsdirect-learning-preview',JSON.stringify(packPortfolio(state)));showSaveStatus('Saved in this browser');}catch{showSaveStatus(failedText);}}}
 function activity(text){state.activities.push({at:new Date().toISOString(),text});save();}
 function teachingSupport(){if(state.quiz?.mode==='learn'&&!state.quiz.completedAt)recordAssistance(state.quiz,state.quiz.questionIds[state.quiz.answers.length],'explanations');}
 function welcome(){if(!state.conversation.length)transcriptEntry(state,'assistant','Welcome. We can start with a clinical, service or research question, work through an example in StatsDirect, then connect each step to R when you are ready.\n\nFirst, tell me the population and question you want to understand. Are you describing what happens, predicting an outcome, or asking whether something causes it?','Study guide');}
