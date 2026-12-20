@@ -25,6 +25,12 @@
 - a date-time is rounded to the millisecond before its date is judged, so 0.9999999999 in `yyyy-mm-dd hh:mm:ss` rounds to a whole day and is the date 1900-01-01;
 - two examples pin these.
 
+**Amendment 4** (`learning-v3.0.1`), asked for by Iain on 20 December 2026: both forms at once, and a choice that is remembered.
+
+- "Import as:" gains a first choice, "Both (data frame and list of vectors)", and the prompt opens with the choice made the last time data was copied: Both the first time (rule 1.6);
+- with Both, the data frame is `worksheet_data` and the list of vectors is `worksheet_columns` (rules 5.1 and 5.6), R shows `str()` of each (rule 5.4), and two comments in the script say what each is for (rule 5.5);
+- two examples pin these, and `examples.json` is version 2, with `"format": "both"` and `"expect.columns"`.
+
 - This version takes in the Mac session's review of the first draft: 54 findings, each checked by a second reader, numbered M1 to M29 below where they changed a rule.
 - `examples.json` encodes these rules, and both applications must pass it before the worksheet R and R+ buttons are released.
 
@@ -61,7 +67,7 @@
 | 1.3 | **Data choices,** in this order. **No data** is selected when the prompt opens, and focused where the platform gives that control focus (M23). The choices: "Entire worksheet — A1:C4 (4 rows × 3 columns)"; "Selected cells — A1:B3 (3 rows × 2 columns)"; "No data". |
 | 1.4 | **Counts:** written in digits with commas, whatever the locale: "1,048,576 rows", "1 row", "1 column". **Cells:** written in A1 notation (M21). One area is `B5:D9`, also for whole columns or rows after trimming. A single cell is written alone, `A1`, not `A1:A1`: as one area, within a union, and in the script's comment. Several areas are written as Excel writes a union, in sheet order, with adjacent lines merged: `C3:C4,E3:E4`. The prompt lists at most three areas, then `,…` (U+2026, as with `—` and `×` in the same labels); the script's comment lists them all. |
 | 1.5 | **A choice that is not available** stays in the list, disabled, and says why: "Entire worksheet (no data)"; "Selected cells (no selection)"; "Selected cells (select one rectangle, or whole columns or rows)"; "Selected cells (no data in the selection)". |
-| 1.6 | **Then** "Import as:", with "Data frame (keep rows aligned)" selected and "List of vectors (independent samples)". It is disabled while No data is chosen. When the list is chosen, the hint "Missing values are removed separately from each vector." is shown. |
+| 1.6 | **Then** "Import as:", with three choices in this order: "Both (data frame and list of vectors)", "Data frame (keep rows aligned)" and "List of vectors (independent samples)". The prompt opens with the choice made the last time data was copied, which each application keeps with the user's preferences, and with Both the first time. It is disabled while No data is chosen. A hint is shown under it while Both is chosen, "Also gives worksheet_columns, the list of vectors without missing values.", and while the list is chosen, "Missing values are removed separately from each vector." |
 | 1.7 | **Then two check boxes.** "Use the first row as column names" is enabled only for a data choice with more than one row. It is set to the suggestion (rule 4.1) each time the data choice changes. "Use R-friendly names" is enabled only while the first box is ticked, and is unticked when the prompt opens. While the prompt is open it keeps the user's tick. |
 | 1.8 | **Buttons:** "Open" (the default) and "Cancel". |
 | 1.9 | **Today:** the titles, text, labels, order, hint, counts and check-box behaviour differ in detail on every line. **Change:** both. |
@@ -204,11 +210,12 @@ Each application's own test proves the form over the example values and a large 
 
 | | Rule |
 |---|---|
-| 5.1 | **One object,** named per C1, in the global environment of the R session that runs the import. With RStudio, that is the user's own session, once they run the script (M24). |
+| 5.1 | **One object,** named per C1, in the global environment of the R session that runs the import; with Both, a second, `worksheet_columns` (rule 5.6). With RStudio, that is the user's own session, once they run the script (M24). |
 | 5.2 | **Data frame:** columns in sheet order; automatic integer row names (compact `c(NA, -n)` or `1:n`, not character); character columns never factors (M19). |
 | 5.3 | **List of vectors:** a named list, each element its column with missing values removed. A column with no non-missing value is `logical(0)` (M19). |
-| 5.4 | **After the import** R shows what C2 decides. |
-| 5.5 | **The script's comments** are the same on both platforms, with the range text of rule 1.4 listing every area, and each control character in the sheet name written as a space: U+0000 to U+001F, CR and LF among them, and U+007F to U+009F, so CR LF gives two spaces (M25). On Windows R stops reading a script at a raw Ctrl-Z (U+001A). For example: `# Data copied from the worksheet “Sheet1”, A1:C4.` and `# Blank cells, missing-value markers and spreadsheet errors are NA.` For a list, also `# Missing values are removed separately from each vector.` When the copied cells include a date, date-time, time of day or duration, also `# Dates without a time of day are R Date values; other dates and times are text.` |
+| 5.4 | **After the import** R shows what C2 decides. With Both, `str(worksheet_data)` and then `str(worksheet_columns)`. |
+| 5.5 | **The script's comments** are the same on both platforms, with the range text of rule 1.4 listing every area, and each control character in the sheet name written as a space: U+0000 to U+001F, CR and LF among them, and U+007F to U+009F, so CR LF gives two spaces (M25). On Windows R stops reading a script at a raw Ctrl-Z (U+001A). For example: `# Data copied from the worksheet “Sheet1”, A1:C4.` and `# Blank cells, missing-value markers and spreadsheet errors are NA.` For a list, also `# Missing values are removed separately from each vector.` When the copied cells include a date, date-time, time of day or duration, also `# Dates without a time of day are R Date values; other dates and times are text.` For Both, also `# worksheet_data is a data frame: its rows stay aligned (paired data, regression).` and `# worksheet_columns is a list of the same columns as vectors, each without its missing values (independent samples).` |
+| 5.6 | **Both:** `worksheet_data` is the data frame of rule 5.2 and `worksheet_columns` is the list of vectors of rule 5.3, made from the same columns under the same names, so each is `identical()` to what its own choice gives as `worksheet_data`. A script that copies one form does not define `worksheet_columns`. A column with no missing value may be shared by the two objects, as R shares a vector until one copy is changed: the data crosses to R once. |
 
 ## 6. Delivery and files
 

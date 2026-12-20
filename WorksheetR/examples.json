@@ -1,13 +1,13 @@
 {
  "about": "Worksheets with a selection and the prompt's options, each with what StatsDirect must show and the exact R object it must create. Both StatsDirect for Windows and for Mac test their own import against every case: the object must be identical() in R to \"expect.r\", evaluated with base R only. See RULES.md, which these encode.",
- "version": 1,
+ "version": 2,
  "schema": {
   "cells": "A1 reference to stored cell. {\"number\": \"<decimal text, parsed to the nearest double>\"}; {\"text\": \"<string>\"}; {\"textUnits\": [<UTF-16 code units, for text JSON cannot carry, e.g. a lone surrogate>]}; {\"boolean\": true|false}; {\"error\": \"#DIV/0!\"}; {\"date\"|\"datetime\"|\"time\"|\"duration\": \"<1900-system serial, decimal text>\", \"format\": \"<number format>\"}; {\"formula\": \"<Excel formula>\", \"value\": <stored cell of its current value>}. A cell not listed is blank.",
   "formatOnly": "cells with formatting (a number format) and no value",
   "merged": "merged areas; only the top-left cell holds a value",
   "select": "{\"entire\": true} | {\"range\": \"B2:D3\"} | {\"columns\": [\"A\", \"C\"]} | {\"rows\": [\"2:6\"]} | {\"areas\": [\"A1:A2\", \"C1:C2\"]} | {\"all\": true} (select all) | {\"none\": true} (no selection; on Windows the active cell A1)",
-  "options": "\"format\": \"data frame\" | \"list\"; \"headings\": null (leave the suggestion) | true | false; \"friendly\": true | false. The data choice is the one the select names (Entire worksheet for \"entire\", Selected cells otherwise).",
-  "expect": "\"entire\" and \"selected\": the two data-choice labels, exactly, where given (an object gives one per platform); \"entireEnabled\", \"selectedEnabled\", \"headingsEnabled\": where given; \"headingsSuggested\": the first check box's suggestion; \"comments\": lines the script must contain; \"r\": the R expression the object must be identical() to, or null when nothing is imported; \"refusedNaming\": the import is refused with a message naming that cell, and \"refusedMessage\" gives that message exactly; \"labelsOnly\": only the labels are checked.",
+  "options": "\"format\": \"data frame\" | \"list\" | \"both\"; \"headings\": null (leave the suggestion) | true | false; \"friendly\": true | false. The data choice is the one the select names (Entire worksheet for \"entire\", Selected cells otherwise).",
+  "expect": "\"entire\" and \"selected\": the two data-choice labels, exactly, where given (an object gives one per platform); \"entireEnabled\", \"selectedEnabled\", \"headingsEnabled\": where given; \"headingsSuggested\": the first check box's suggestion; \"comments\": lines the script must contain; \"r\": the R expression the object must be identical() to, or null when nothing is imported; \"columns\": with the format \"both\", the R expression worksheet_columns must be identical() to (with another format, worksheet_columns must not exist); \"refusedNaming\": the import is refused with a message naming that cell, and \"refusedMessage\" gives that message exactly; \"labelsOnly\": only the labels are checked.",
   "sheet": "every case uses one worksheet named \"Sheet1\"",
   "skip": "{\"windows\"|\"mac\": \"<reason>\"}: a case that platform cannot build, with the reason; it runs on the other"
  },
@@ -2340,6 +2340,111 @@
    "expect": {
     "headingsSuggested": true,
     "r": "structure(list(c(1, NA, 3), c(\"x\", NA, \"y\")), names = c(\"a\", \"b\"), row.names = c(NA_integer_, -3L), class = \"data.frame\")"
+   }
+  },
+  {
+   "name": "Both forms of the same cells: the data frame, and the list as worksheet_columns",
+   "rules": [
+    "5.6",
+    "5.2",
+    "5.3",
+    "5.5",
+    "1.6"
+   ],
+   "cells": {
+    "A1": {
+     "text": "a"
+    },
+    "A2": {
+     "number": "1"
+    },
+    "A4": {
+     "number": "3"
+    },
+    "B1": {
+     "text": "b"
+    },
+    "B2": {
+     "text": "x"
+    },
+    "B3": {
+     "text": "*"
+    },
+    "B4": {
+     "text": "y"
+    }
+   },
+   "select": {
+    "entire": true
+   },
+   "options": {
+    "format": "both",
+    "headings": null,
+    "friendly": false
+   },
+   "expect": {
+    "headingsSuggested": true,
+    "comments": [
+     "# worksheet_data is a data frame: its rows stay aligned (paired data, regression).",
+     "# worksheet_columns is a list of the same columns as vectors, each without its missing values (independent samples)."
+    ],
+    "r": "structure(list(c(1, NA, 3), c(\"x\", NA, \"y\")), names = c(\"a\", \"b\"), row.names = c(NA_integer_, -3L), class = \"data.frame\")",
+    "columns": "structure(list(c(1, 3), c(\"x\", \"y\")), names = c(\"a\", \"b\"))"
+   }
+  },
+  {
+   "name": "Both forms share the names and the types: R-friendly names, a date column and a column with no value",
+   "rules": [
+    "5.6",
+    "4.6",
+    "3.9",
+    "5.3"
+   ],
+   "cells": {
+    "A1": {
+     "text": "Visit date"
+    },
+    "A2": {
+     "date": "45000",
+     "format": "yyyy-mm-dd"
+    },
+    "A4": {
+     "date": "45002",
+     "format": "yyyy-mm-dd"
+    },
+    "B1": {
+     "text": "Group label"
+    },
+    "B2": {
+     "text": "x"
+    },
+    "B3": {
+     "text": "y"
+    },
+    "B4": {
+     "text": "z"
+    },
+    "C1": {
+     "text": "Empty"
+    }
+   },
+   "select": {
+    "entire": true
+   },
+   "options": {
+    "format": "both",
+    "headings": null,
+    "friendly": true
+   },
+   "expect": {
+    "headingsSuggested": true,
+    "comments": [
+     "# worksheet_data is a data frame: its rows stay aligned (paired data, regression).",
+     "# worksheet_columns is a list of the same columns as vectors, each without its missing values (independent samples).",
+     "# Dates without a time of day are R Date values; other dates and times are text."
+    ],
+    "r": "structure(list(structure(c(19431, NA, 19433), class = \"Date\"), c(\"x\", \"y\", \"z\"), c(NA, NA, NA)), names = c(\"Visit_date\", \"Group_label\", \"Empty\"), row.names = c(NA_integer_, -3L), class = \"data.frame\")",
+    "columns": "structure(list(structure(c(19431, 19433), class = \"Date\"), c(\"x\", \"y\", \"z\"), logical(0)), names = c(\"Visit_date\", \"Group_label\", \"Empty\"))"
    }
   },
   {

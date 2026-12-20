@@ -2,7 +2,7 @@
 
 Each case: the cells (by A1 reference, with stored type), the selection, the prompt's options, and what is expected: the
 labels of the data choices, whether the first row is suggested as headings, and the R expression whose value the import
-must be identical() to (or a refusal).
+must be identical() to (or a refusal).  With both forms, also the expression for worksheet_columns.
 """
 import json, math, sys
 
@@ -430,6 +430,24 @@ case('The same cells as a data frame keep rows aligned', ['5.2', '3.2'],
      cells(col('A', T('a'), N('1'), None, N('3')), col('B', T('b'), T('x'), T('*'), T('y'))), {'entire': True},
      {'headingsSuggested': True, 'r': frame(['a', 'b'], [num(1, None, 3), chr_('x', None, 'y')], 3)})
 
+BOTH_COMMENTS = ['# worksheet_data is a data frame: its rows stay aligned (paired data, regression).',
+                 '# worksheet_columns is a list of the same columns as vectors, each without its missing values (independent samples).']
+
+case('Both forms of the same cells: the data frame, and the list as worksheet_columns', ['5.6', '5.2', '5.3', '5.5', '1.6'],
+     cells(col('A', T('a'), N('1'), None, N('3')), col('B', T('b'), T('x'), T('*'), T('y'))), {'entire': True},
+     {'headingsSuggested': True, 'comments': BOTH_COMMENTS,
+      'r': frame(['a', 'b'], [num(1, None, 3), chr_('x', None, 'y')], 3),
+      'columns': vectors(['a', 'b'], [num(1, 3), chr_('x', 'y')])}, options=opts('both'))
+
+case('Both forms share the names and the types: R-friendly names, a date column and a column with no value', ['5.6', '4.6', '3.9', '5.3'],
+     cells(col('A', T('Visit date'), D('date', '45000', 'yyyy-mm-dd'), None, D('date', '45002', 'yyyy-mm-dd')),
+           col('B', T('Group label'), T('x'), T('y'), T('z')), col('C', T('Empty'))), {'entire': True},
+     {'headingsSuggested': True,
+      'comments': BOTH_COMMENTS + ['# Dates without a time of day are R Date values; other dates and times are text.'],
+      'r': frame(['Visit_date', 'Group_label', 'Empty'], [date(19431, None, 19433), chr_('x', 'y', 'z'), lgl(None, None, None)], 3),
+      'columns': vectors(['Visit_date', 'Group_label', 'Empty'], [date(19431, 19433), chr_('x', 'y', 'z'), 'logical(0)'])},
+     options=opts('both', friendly=True))
+
 # Amendment 3
 case('Spacing and fill characters, and conditions written with a point or an exponent', ['3.9'],
      cells(col('A', T('Spacing'), D('time', '1.25', '[>10]yyyy-mm-dd_;;0.00;[h]:mm;@')),
@@ -469,16 +487,17 @@ schema = {
     'merged': 'merged areas; only the top-left cell holds a value',
     'select': '{"entire": true} | {"range": "B2:D3"} | {"columns": ["A", "C"]} | {"rows": ["2:6"]} | {"areas": ["A1:A2", "C1:C2"]} | '
               '{"all": true} (select all) | {"none": true} (no selection; on Windows the active cell A1)',
-    'options': '"format": "data frame" | "list"; "headings": null (leave the suggestion) | true | false; "friendly": true | false. '
+    'options': '"format": "data frame" | "list" | "both"; "headings": null (leave the suggestion) | true | false; "friendly": true | false. '
                'The data choice is the one the select names (Entire worksheet for "entire", Selected cells otherwise).',
     'expect': '"entire" and "selected": the two data-choice labels, exactly, where given (an object gives one per platform); '
               '"entireEnabled", "selectedEnabled", "headingsEnabled": where given; "headingsSuggested": the first check box\'s '
               'suggestion; "comments": lines the script must contain; "r": the R expression the object must be identical() '
-              'to, or null when nothing is imported; "refusedNaming": the import is refused with a message naming that cell, and "refusedMessage" gives that message exactly; '
+              'to, or null when nothing is imported; "columns": with the format "both", the R expression worksheet_columns must be '
+              'identical() to (with another format, worksheet_columns must not exist); "refusedNaming": the import is refused with a message naming that cell, and "refusedMessage" gives that message exactly; '
               '"labelsOnly": only the labels are checked.',
     'sheet': 'every case uses one worksheet named "Sheet1"',
     'skip': '{"windows"|"mac": "<reason>"}: a case that platform cannot build, with the reason; it runs on the other',
 }
-json.dump({'about': about, 'version': 1, 'schema': schema, 'cases': cases}, open(sys.argv[1], 'w', encoding='utf-8', newline='\n'),
+json.dump({'about': about, 'version': 2, 'schema': schema, 'cases': cases}, open(sys.argv[1], 'w', encoding='utf-8', newline='\n'),
           ensure_ascii=False, indent=1)
 print(len(cases), 'cases')
