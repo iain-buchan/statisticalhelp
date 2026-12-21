@@ -79,7 +79,8 @@ test('Gemini drafts suggestions and explains how to approve document sharing',()
   for(const sharingRestriction of [undefined,'','  ']){
     const description=sharingNote({...settings,sharingRestriction});
     assert.match(description,/confirm sharing/);
-    assert.match(description,/2 to 4,000 cells in up to 32 columns/);
+    assert.match(description,/the selected block of cells, or the whole worksheet in view when no block is selected/);
+    assert.match(description,/at most 4,000 cells in up to 32 columns/);
     assert.match(description,/Earlier messages, lessons and learning settings stay here/);
     assert.doesNotMatch(description,/recent messages/);
   }
