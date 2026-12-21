@@ -8,6 +8,23 @@ export const disconnected={state:'signedOut',provider:{id:'chatgpt',name:'ChatGP
 // A question can be sent only while the host names a recipient.
 export const isConnected=settings=>settings.state==='connected'&&typeof settings.recipient==='string'&&settings.recipient!=='';
 
+// Gemini receives one question. Only the host can add an approved document snapshot.
+export const isGemini=settings=>settings.provider?.id==='gemini';
+export const suggestionAction=settings=>!isConnected(settings)?'connect':isGemini(settings)?'draft':'send';
+export const tutorContext=(settings,text,ordinary)=>isGemini(settings)
+  ?{profile:'',stage:'',practiceContext:'',learningGoals:{},messages:[{role:'user',text}]}
+  :ordinary();
+const geminiSharing='StatsDirect sends only your current question to Google Gemini. It leaves out earlier messages, documents, lessons and settings. Leave out confidential information and anything that could identify someone.';
+const geminiDocuments='Google Gemini receives your current question. Choose documents in Tutor context and confirm sharing to include names and excerpts. With one workbook, Send includes the sheet name, range, row 1 headings and selected cells (2 to 4,000 cells in up to 32 columns). Earlier messages, lessons and learning settings stay here. Leave out confidential or identifying information.';
+export function tutorWorkspace(settings,workspace){
+  if(!isGemini(settings))return {none:'Lessons only · no documents',label:workspace.label};
+  if(settings.state==='disabled')return {locked:true,label:settings.label||help.disabled()};
+  if(workspace.guidanceOnly||settings.sharingRestriction?.trim()){
+    return {locked:true,label:workspace.guidanceOnly&&workspace.label||settings.sharingRestriction?.trim()||geminiSharing};
+  }
+  return {none:'Question only · no documents',label:workspace.choice==='__none__'?'Open documents are not shared':workspace.label};
+}
+
 export const providerName=settings=>settings.provider?.name||disconnected.provider.name;
 const accountName=({account})=>account?.display?account.display+(account.workspace?` (${account.workspace})`:''):'';
 const noDetails='Account details unavailable.';
@@ -54,9 +71,12 @@ const withAccount=(start,settings)=>{
 export const sendHelp=settings=>settings.state==='connected'?withAccount(`Send to ${providerName(settings)}`,settings):helpWords(settings);
 export const connectionHelp=settings=>settings.state==='connected'?withAccount(`Connected to ${providerName(settings)}`,settings):helpWords(settings);
 // What the page says beside the question box: what is shared with whom, or how to connect.
-export const sharingNote=settings=>settings.state==='connected'
-  ?settings.sharingRestriction?.trim()||`Sending shares learning context and up to 40 recent messages with ${providerName(settings)}. Use Tutor context to choose which open StatsDirect documents to share. Earlier shared content can remain in the conversation. Do not include person identifiers.`
-  :helpWords(settings);
+export function sharingNote(settings,workspace){
+  if(settings.state!=='connected')return helpWords(settings);
+  if(settings.sharingRestriction?.trim())return settings.sharingRestriction.trim();
+  if(isGemini(settings))return workspace?.guidanceOnly?geminiSharing:geminiDocuments;
+  return `Sending shares learning context and up to 40 recent messages with ${providerName(settings)}. Use Tutor context to choose which open StatsDirect documents to share. Earlier shared content can remain in the conversation. Do not include person identifiers.`;
+}
 
 // StatsDirect's own study-guide text belongs to nobody. Every other message belongs to the recipient saved with it.
 const bundled=entry=>entry.role==='assistant'&&entry.source==='Study guide';
