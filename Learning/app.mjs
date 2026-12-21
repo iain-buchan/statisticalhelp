@@ -14,7 +14,7 @@ import {courseKey,courseLessons,courseQuestions,adoptCourse,submitCourseWork,add
 import {trainingHTML,bindTraining,courseWorkHTML,providerRecordHTML} from './course-ui.mjs';
 import {bridge,platformOf,wordsFor,hostClassName} from './host.mjs';
 import {saveNotices,saveStatus,failedText} from './save-status.mjs';
-import {disconnected,isConnected,providerName,sendButton,connectionButton,sendHelp,connectionHelp,sharingNote,currentFrom,earlierMessages} from './connection.mjs';
+import {disconnected,isConnected,providerName,sendButton,connectionButton,sendHelp,connectionHelp,sharingNote,currentFrom,earlierMessages,isGemini,suggestionAction,tutorContext,tutorWorkspace} from './connection.mjs';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state=newPortfolio(),loaded=false,settings=disconnected,signingIn=false,pending=null,feedback=null,reviewApproved=false,coursePack=null;
@@ -84,8 +84,8 @@ const bodyHTML=richText;
 // Learners see reading recommendations (sources with a link) under a reply; the provenance of lesson prompts stays in the record for teachers.
 const furtherReadingHTML=entry=>{const links=(entry.courseSources??[]).filter(s=>safeURL(s.url));return links.length?`<div class="small context-used">Further reading: ${links.map(s=>`<a href="${esc(safeURL(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('; ')}</div>`:'';};
 // The composer doubles as the answer box: say so when the latest tutor or study-guide message asks a question.
-const composerLabel=()=>awaitingAnswer(currentThread().at(-1))?'Answer the question above, or ask your own':'Ask a question, explain your thinking, or paste a small R example';
-const composerPlaceholder=()=>{const last=currentThread().at(-1);if(!awaitingAnswer(last))return 'For example: why do we analyse the differences?';return optionLetters(last.text).length>=3?'For example: C, because …':'Type your answer here';};
+const composerLabel=()=>isGemini(settings)?'Ask a complete question without confidential information':awaitingAnswer(currentThread().at(-1))?'Answer the question above, or ask your own':'Ask a question, explain your thinking, or paste a small R example';
+const composerPlaceholder=()=>{if(isGemini(settings))return 'For example, when should I use a paired t test?';const last=currentThread().at(-1);if(!awaitingAnswer(last))return 'For example: why do we analyse the differences?';return optionLetters(last.text).length>=3?'For example: C, because …':'Type your answer here';};
 const quickAnswersHTML=entry=>{const letters=optionLetters(entry.text);return letters.length>=3?`<div class="quick-answers" role="group" aria-label="Choose an answer">${letters.map(x=>`<button type="button" data-answer="${x}">Answer ${x}</button>`).join('')}</div>`:'';};
 function renderStudy(){const l=lesson();if(ensureLessonPrompt(state,allLessons()))save();
   const key=state.id+':'+l.id,was=renderedStudy===key?conversationReading($('messages')):null,reading=asked?readingToEnd(was):was;
@@ -121,14 +121,16 @@ function renderStudy(){const l=lesson();if(ensureLessonPrompt(state,allLessons()
   document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>openActivity(b.dataset.action));
   document.querySelectorAll('[data-prompt]').forEach(button => {
     button.onclick = () => {
-      if (isConnected(settings)) send(button.dataset.prompt);
+      const action = suggestionAction(settings);
+      if (action === 'send') send(button.dataset.prompt);
       else {
         const question = $('question');
         if (!question.value.trim()) {
           question.value = state.draft = button.dataset.prompt;
           save();
         }
-        connect();
+        if (action === 'connect') connect();
+        else question.focus();
       }
     };
   });
@@ -160,7 +162,7 @@ function updateConnection(){
   if(off&&document.activeElement===button)$('question').focus();
   button.textContent=sendButton(settings);button.disabled=off;
   $('sendHelp').textContent=sendHelp(settings);
-  $('connectionPrivacy').textContent=sharingNote(settings);
+  $('connectionPrivacy').textContent=sharingNote(settings,workspace);
   $('tutorBadge').textContent=settings.label;
   document.querySelector('label[for=question]').textContent=composerLabel();$('question').placeholder=composerPlaceholder();
   document.querySelectorAll('[data-prompt]').forEach(prompt=>{prompt.disabled=off;});
@@ -189,7 +191,13 @@ function refreshEvidenceChoices(){
 }
 function renderWorkspace(){
   const element=$('workspaceContext');if(!element)return;
-  element.innerHTML=`<label for="workspaceChoice">Tutor context</label><div class="workspace-controls"><select id="workspaceChoice" ${pending||independent()||settings.state==='disabled'?'disabled':''}><option value="__none__">Lessons only · no documents</option><option value="">All open documents · focus active</option>${workspace.choices.map(d=>`<option value="${esc(d.id)}">${esc(d.title)}</option>`).join('')}</select><button id="refreshWorkspace" class="link-button" ${pending?'disabled':''}>Refresh</button></div><small id="workspaceLabel" role="status" title="${esc(workspace.label)}">${esc(workspace.label)}</small>`;
+  // The same choices remain available for attaching evidence to a local learning record.
+  const {locked,label,none}=tutorWorkspace(settings,workspace);
+  if(locked){
+    element.innerHTML=`<span>Tutor context</span><small id="workspaceLabel" role="status" title="${esc(label)}">${esc(label)}</small>`;
+    return;
+  }
+  element.innerHTML=`<label for="workspaceChoice">Tutor context</label><div class="workspace-controls"><select id="workspaceChoice" ${pending||independent()||settings.state==='disabled'?'disabled':''}><option value="__none__">${esc(none)}</option><option value="">All open documents · focus active</option>${workspace.choices.map(d=>`<option value="${esc(d.id)}">${esc(d.title)}</option>`).join('')}</select><button id="refreshWorkspace" class="link-button" ${pending?'disabled':''}>Refresh</button></div><small id="workspaceLabel" role="status" title="${esc(label)}">${esc(label)}</small>`;
   $('workspaceChoice').value=workspace.choice;
   $('workspaceChoice').onchange=()=>post({action:'workspace',choice:$('workspaceChoice').value});
   $('refreshWorkspace').onclick=()=>post({action:'workspace'});
@@ -216,7 +224,11 @@ function send(prompt) {
   asked = true;
   save();
   render();
-  post({action:'ask',id:pending,recipient,userMessageID:entry.id,lesson:lesson().id,profile:tracks[state.profile].title,stage:stages[state.stage],practiceContext:practiceContext(state),learningGoals:state.learning,messages:conversationForTutor(state,recipient)});
+  const context = tutorContext(settings, text, () => ({
+    profile:tracks[state.profile].title,stage:stages[state.stage],practiceContext:practiceContext(state),
+    learningGoals:state.learning,messages:conversationForTutor(state,recipient)
+  }));
+  post({action:'ask',id:pending,recipient,userMessageID:entry.id,lesson:current.id,...context});
 }
 function startQuiz(mode, source) {
   if (pending || (state.quiz && !state.quiz.completedAt)) return;
@@ -258,7 +270,7 @@ function renderPractice(){const qz=state.quiz;
     };
     return;
   }
-  if(qz.completedAt){const r=learnerResult(qz);$('main').insertAdjacentHTML('beforeend',`<section class="card"><div class="eyebrow">${qz.mode==='test'?'INDEPENDENT PRACTICE · UNSUPERVISED':'SUPPORTED PRACTICE'}</div><p class="score">${r.score}<small> / ${r.total} · provisional score</small></p><p>${r.assisted?`${r.assisted} answer(s) used recorded teaching support.`:'No in-app assistance was recorded for these answers.'}</p><p class="small">This score has not been independently verified. Prior exposure or help outside this app cannot be ruled out.</p>${qz.answers.map(a=>{const q=sessionQuestion(qz,a.questionId);return `<div class="review-line"><strong>${a.correct?'✓':'↻'} ${esc(q.topic)}</strong><p>Your answer: ${a.choice} · Key: ${q.correct} · Confidence: ${esc(a.confidence)}${a.assisted?' · Assisted':''}</p><p>${esc(q.explanation)}</p></div>`;}).join('')}<div class="actions"><button id="reviewResults" class="primary">Review my learning record</button><button id="morePractice">New practice attempt</button><button id="discussResults">Discuss with the tutor</button></div></section>`);$('reviewResults').onclick=()=>navigate('record');$('morePractice').onclick=()=>{state.attempts.push(state.quiz);state.quiz=null;save();render();};$('discussResults').onclick=()=>{state.draft='Help me understand these provisional practice results and plan my next study step:\n'+qz.answers.map(a=>{const q=sessionQuestion(qz,a.questionId);return `${q.topic}: chose ${a.choice}; key ${q.correct}. ${q.explanation}`;}).join('\n');navigate('study');};return;}
+  if(qz.completedAt){const r=learnerResult(qz);$('main').insertAdjacentHTML('beforeend',`<section class="card"><div class="eyebrow">${qz.mode==='test'?'INDEPENDENT PRACTICE · UNSUPERVISED':'SUPPORTED PRACTICE'}</div><p class="score">${r.score}<small> / ${r.total} · provisional score</small></p><p>${r.assisted?`${r.assisted} answer(s) used recorded teaching support.`:'No in-app assistance was recorded for these answers.'}</p><p class="small">This score has not been independently verified. Prior exposure or help outside this app cannot be ruled out.</p>${qz.answers.map(a=>{const q=sessionQuestion(qz,a.questionId);return `<div class="review-line"><strong>${a.correct?'✓':'↻'} ${esc(q.topic)}</strong><p>Your answer: ${a.choice} · Key: ${q.correct} · Confidence: ${esc(a.confidence)}${a.assisted?' · Assisted':''}</p><p>${esc(q.explanation)}</p></div>`;}).join('')}<div class="actions"><button id="reviewResults" class="primary">Review my learning record</button><button id="morePractice">New practice attempt</button><button id="discussResults">Discuss with the tutor</button></div></section>`);$('reviewResults').onclick=()=>navigate('record');$('morePractice').onclick=()=>{state.attempts.push(state.quiz);state.quiz=null;save();render();};$('discussResults').onclick=()=>{state.draft=isGemini(settings)?'How can I review a statistics practice test and plan what to study next?':'Help me understand these provisional practice results and plan my next study step:\n'+qz.answers.map(a=>{const q=sessionQuestion(qz,a.questionId);return `${q.topic}: chose ${a.choice}; key ${q.correct}. ${q.explanation}`;}).join('\n');navigate('study');};return;}
   const q=sessionQuestion(qz,qz.questionIds[qz.answers.length]);
   $('main').insertAdjacentHTML('beforeend',`<section class="card"><div class="eyebrow">${qz.mode==='test'?'INDEPENDENT':'SUPPORTED'} · QUESTION ${qz.answers.length+1} OF ${qz.questionIds.length}</div>${qz.course?`<p class="small">${esc(qz.course.title)} · version ${esc(qz.course.version)}</p>`:''}<p class="question">${esc(q.stem)}</p>${learningTargetHTML(q,esc)}<form id="answerForm"><div class="options">${q.options.map(o=>`<label class="option"><input type="radio" name="answer" value="${o.id}" required><span><b>${o.id}.</b> ${esc(o.text)}</span></label>`).join('')}</div><div class="form-row"><div><label for="confidence">How confident are you?</label><select id="confidence" required><option value="">Choose confidence</option><option value="unsure">Unsure</option><option value="fairly">Fairly confident</option><option value="confident">Confident</option></select></div><div><label for="reasoning">Your reasoning (optional)</label><textarea id="reasoning" rows="2" maxlength="1500" placeholder="What led you to this answer?"></textarea></div></div><div class="actions"><button class="primary" type="submit">Submit first answer</button>${qz.mode==='learn'?'<button id="hint" type="button">Give me a hint</button><button id="teach" type="button">Explain the principle</button>':''}</div></form><div id="hintText" class="small"></div><button id="endPractice" class="link-button">End this attempt early</button></section><div id="feedback"></div>`);
   $('answerForm').onsubmit=e=>{e.preventDefault();const choice=new FormData(e.target).get('answer');const confidence=$('confidence').value;const reasoning=$('reasoning').value;try{recordAnswer(qz,q.id,choice,confidence,reasoning);activity(`Answered ${q.id}: ${choice}; confidence ${confidence}${qz.mode==='learn'?'; '+(choice===q.correct?'correct':'incorrect'):''}`);if(qz.mode==='learn'){feedback={q,choice};renderFeedback();}else render();}catch(error){notice(error.message);}};
@@ -360,7 +372,10 @@ window.statsDirectLearn={
     if(!loaded)throw Error('The learning record is not ready. No document context was shared.');
     state.sharingConsents.push(value);save();return {state:packPortfolio(state)};
   },
-  workspace(value){workspace=value;renderWorkspace();refreshEvidenceChoices();},
+  workspace(value){
+    workspace=value;renderWorkspace();refreshEvidenceChoices();
+    if(isGemini(settings)&&$('connectionPrivacy'))$('connectionPrivacy').textContent=sharingNote(settings,workspace);
+  },
   partial(value){if(value.id!==pending)return;streamedText=value.text;if(!streamTimer)streamTimer=setTimeout(()=>{streamTimer=null;renderStream();},80);},
   resumeReply(event){if(!loaded||!event?.value?.id)return;pending=event.value.id;streamedText=event.partial??'';if(event.action==='reply')this.reply(event.value);else if(event.action==='tutorError')this.tutorError(event.value);else render();},
   diagnostics(value){state.diagnostics=value;save();},
@@ -375,8 +390,8 @@ window.statsDirectLearn={
     // A reply that stopped inside a code block has the block closed first, so that the notice is not shown as code.
     const id=pending,question=state.conversation.findLast(c=>c.role==='user');pending=null;
     if(streamedText&&id){state.conversation=state.conversation.filter(c=>c.id!==id);transcriptEntry(state,'assistant',streamedText+closingFence(streamedText)+'\n\n[Reply stopped before completion.]','StatsDirect AI tutor',{id,lessonId:lesson().id,lessonTitle:lesson().title,recipient:question?.recipient});}
-    if(id&&question&&value.reason==='recipientChanged'){
-      // Another account is connected. The question waits in its box for the learner to send, and one that never left is not kept as asked.
+    if(id&&question&&(value.reason==='recipientChanged'||isGemini(settings))){
+      // Account changes and interrupted Gemini questions return to the composer for review.
       state.draft=state.draft.trim()?question.text+'\n\n'+state.draft:question.text;
       if(value.sent===false)state.conversation=state.conversation.filter(c=>c!==question);
     }

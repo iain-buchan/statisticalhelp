@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newPortfolio,transcriptEntry,packPortfolio,restorePortfolio,reviewRecord,reviewText} from './portfolio.mjs';
 import {conversationForTutor} from './lesson-context.mjs';
-import {disconnected,isConnected,sendButton,connectionButton,sendHelp,connectionHelp,sharingNote,currentFrom,earlierMessages} from './connection.mjs';
+import {disconnected,isConnected,sendButton,connectionButton,sendHelp,connectionHelp,sharingNote,currentFrom,earlierMessages,isGemini,suggestionAction,tutorContext,tutorWorkspace} from './connection.mjs';
 const provider={id:'chatgpt',name:'ChatGPT'},at=(state,more={})=>({state,provider,account:null,recipient:null,label:'',...more});
 const person=at('connected',{account:{display:'researcher@example.org',workspace:null},recipient:'account-a'});
 const atWork=at('connected',{account:{display:'researcher@example.org',workspace:'University of X'},recipient:'account-b'});
@@ -68,6 +68,57 @@ test('Claude speaks of an API key and Microsoft Copilot of a work or school acco
 test('where the organisation fixes the provider the page does not offer a choice of one',()=>{
   assert.equal(sendHelp(at('signedOut',{providerManaged:true})),'Sign in to use AI. Your draft is kept.');
   assert.equal(sendHelp(at('signedOut',{providerManaged:false})),sendHelp(at('signedOut')));
+});
+test('Gemini drafts suggestions and explains how to approve document sharing',()=>{
+  const provider={id:'gemini',name:'Google Gemini'};
+  const settings={...unnamed,provider};
+  assert.equal(isGemini(settings),true);
+  assert.equal(suggestionAction(settings),'draft');
+  assert.equal(connectionButton(settings),'Google Gemini');
+  assert.equal(sendHelp(settings),'Send to Google Gemini. Account details unavailable.');
+  for(const sharingRestriction of [undefined,'','  ']){
+    const description=sharingNote({...settings,sharingRestriction});
+    assert.match(description,/confirm sharing/);
+    assert.match(description,/2 to 4,000 cells in up to 32 columns/);
+    assert.match(description,/Earlier messages, lessons and learning settings stay here/);
+    assert.doesNotMatch(description,/recent messages/);
+  }
+  assert.equal(sharingNote({...settings,sharingRestriction:'Question only.'}),'Question only.');
+  for(const state of ['signedOut','restoring','signingIn','offline','disabled']){
+    const next=at(state,{provider});
+    assert.notEqual(suggestionAction(next),'send');
+    assert.equal(sharingNote(next),sendHelp(next));
+  }
+});
+test('Gemini displays the local document chooser only when policy permits it',()=>{
+  const settings={...unnamed,provider:{id:'gemini',name:'Google Gemini'}};
+  const workspace={choice:'__none__',label:'Lessons only',choices:[{id:'report',kind:'report',title:'PRIVATE_REPORT'}]};
+  assert.deepEqual(tutorWorkspace(settings,workspace),{none:'Question only · no documents',label:'Open documents are not shared'});
+  const selected={...workspace,choice:'report',label:'Selected context: PRIVATE_REPORT'};
+  assert.equal(tutorWorkspace(settings,selected).label,selected.label);
+  const restricted={...settings,sharingRestriction:'Question only.'};
+  assert.deepEqual(tutorWorkspace(restricted,selected),{locked:true,label:'Question only.'});
+  assert.equal(suggestionAction(restricted),'draft');
+  const locked={...workspace,guidanceOnly:true,label:'Question only.'};
+  assert.deepEqual(tutorWorkspace(settings,locked),{locked:true,label:'Question only.'});
+  assert.match(sharingNote(settings,locked),/only your current question/);
+  assert.deepEqual(tutorWorkspace({...settings,state:'disabled',label:'Disabled'},selected),{locked:true,label:'Disabled'});
+  assert.equal(locked.choices[0].title,'PRIVATE_REPORT','local evidence remains available');
+  assert.deepEqual(tutorWorkspace(person,workspace),{none:'Lessons only · no documents',label:workspace.label});
+});
+test('the Gemini ask has no lesson prefix, learning metadata or previous turn',()=>{
+  const text='When should I use a paired test?';
+  const settings={...person,provider:{id:'gemini',name:'Google Gemini'}};
+  const context=tutorContext(settings,text,()=>assert.fail('Gemini must not collect ordinary learning context'));
+  assert.deepEqual(context,{profile:'',stage:'',practiceContext:'',learningGoals:{},messages:[{role:'user',text}]});
+  const ordinary={profile:'PRIVATE_PROFILE',stage:'PRIVATE_LEVEL',practiceContext:'PRIVATE_RESULT',learningGoals:{style:'PRIVATE_GOAL'},messages:[{role:'user',text:'PRIVATE_TURN'}]};
+  for(const id of ['chatgpt','microsoftcopilot','claude']){
+    const connected={...person,provider:{id}};
+    assert.equal(isGemini(connected),false);
+    assert.equal(suggestionAction(connected),'send');
+    assert.equal(suggestionAction({...connected,recipient:null}),'connect');
+    assert.equal(tutorContext(connected,text,()=>ordinary),ordinary);
+  }
 });
 test('another provider is named in every sentence',()=>{
   const other={...person,provider:{id:'example',name:'Example AI'}};
