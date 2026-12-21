@@ -15,7 +15,7 @@ export const tutorContext=(settings,text,ordinary)=>isGemini(settings)
   ?{profile:'',stage:'',practiceContext:'',learningGoals:{},messages:[{role:'user',text}]}
   :ordinary();
 const geminiSharing='StatsDirect sends only your current question to Google Gemini. It leaves out earlier messages, documents, lessons and settings. Leave out confidential information and anything that could identify someone.';
-const geminiDocuments='Google Gemini receives your current question. Choose documents in Tutor context and confirm sharing to include names and excerpts. With one workbook, Send includes the sheet name, range, row 1 headings and selected cells (2 to 4,000 cells in up to 32 columns). Earlier messages, lessons and learning settings stay here. Leave out confidential or identifying information.';
+const geminiDocuments='Google Gemini receives your current question. Choose documents in Tutor context and confirm sharing to include names and excerpts. With one workbook, Send includes the sheet name, range, row 1 headings and the selected block of cells, or the whole worksheet in view when no block is selected (at most 4,000 cells in up to 32 columns). Earlier messages, lessons and learning settings stay here. Leave out confidential or identifying information.';
 export function tutorWorkspace(settings,workspace){
   if(!isGemini(settings))return {none:'Lessons only · no documents',label:workspace.label};
   if(settings.state==='disabled')return {locked:true,label:settings.label||help.disabled()};
