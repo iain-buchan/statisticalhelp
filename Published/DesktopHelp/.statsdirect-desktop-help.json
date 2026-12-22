@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "format": "statsdirect-desktop-help-v1",
-  "publishedAtUtc": "2026-12-22T12:22:31.5616852+00:00",
-  "sourceSha256": "b834718794c65fbe9430d314ca62a76fe3b4f8b95236ec027fa41c5a7cf92e72",
+  "publishedAtUtc": "2026-12-22T13:14:27.9914108+00:00",
+  "sourceSha256": "04e1456e6b17c6c43fbf7b971df81d0a9aab4a18a2c83444dbe11e7934ee8f15",
   "entryPage": "index.html",
   "topicCount": 406,
   "searchDocumentCount": 405,
@@ -2291,8 +2291,8 @@
     },
     {
       "path": "basics/script_ai.htm",
-      "bytes": 24403,
-      "sha256": "a94930d3b15b6be91f922241fa1d736f2f23a2981228f3df9224fbab89458f62"
+      "bytes": 24450,
+      "sha256": "08bd472973ed0faf2d75a112380f102c0e1d1cbca3aff35395740d76e027b734"
     },
     {
       "path": "basics/statistics.htm",
@@ -2322,7 +2322,7 @@
     {
       "path": "build-info.json",
       "bytes": 220,
-      "sha256": "df34c17f8d6ede61841c8db78bc9bc391f79ee1d31ce4b5f6759403f39e07bf1"
+      "sha256": "cd0ae1a6cbd34e96e12a63926a79fa08adf0f096e31ce85a61f38ea305d4c72f"
     },
     {
       "path": "chi_square_tests/22.htm",
@@ -5517,7 +5517,7 @@
     {
       "path": "resources/help-editor-runtime/publication.json",
       "bytes": 133,
-      "sha256": "04bd9a6070cf71d843a512d4484882576b3dba6e62d5f58a46e2b5d3e5d1ceb9"
+      "sha256": "d7b382deebc33184ec9000e13bd1fba2a2ad687f7c52dbbe9c7ce100ea3327c0"
     },
     {
       "path": "resources/help-editor-runtime/topic.css",
@@ -6096,8 +6096,8 @@
     },
     {
       "path": "search-index.js",
-      "bytes": 894174,
-      "sha256": "7c3a2bfc356c39ffdb616a4b0ff25d5ad462d09ce4b1839277cdb0a360b29ee4"
+      "bytes": 894181,
+      "sha256": "c93afe9958561320c875fa4fd895564930ff93de4c4dda14e71f90e3da26419e"
     },
     {
       "path": "survival_analysis/abridged_life_table.htm",
@@ -6435,5 +6435,5 @@
       "sha256": "10f5155b3fbf0d431bb8ad559e3b8103fcf3b355e001208dfacb2855b22936c9"
     }
   ],
-  "publicationSnapshotSha256": "6254ac571b61cfc5d73522fd074fa99001f2b494a0e36da92bb3771644fa391b"
+  "publicationSnapshotSha256": "585b587d507b45f3ca4ae16d7dde73797c1ccd6b1e2dd7a97a82448bf05f321b"
 }
