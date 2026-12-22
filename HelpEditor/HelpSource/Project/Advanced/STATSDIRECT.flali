@@ -405,4 +405,5 @@
     <Map Name="EXAMPLE_WORKBOOK" Link="/Content/basics/example.htm" />
     <Map Name="REPORT_WINDOW" Link="/Content/basics/report_window.htm" />
     <Map Name="COPILOT_SETUP" Link="/Content/basics/copilot_setup.htm" />
+    <Map Name="GRAPHICAL_MODELS" Link="/Content/graphics/graphical_models.htm" />
 </CatapultAliasFile>
