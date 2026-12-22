@@ -260,6 +260,9 @@
       Title="Forest (meta-analysis) plot"
       Link="/Content/graphics/forest.htm" />
     <TocEntry
+      Title="Graphical models"
+      Link="/Content/graphics/graphical_models.htm" />
+    <TocEntry
       Title="Histogram"
       Link="/Content/graphics/histogram.htm" />
     <TocEntry
