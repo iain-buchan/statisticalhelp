@@ -1,0 +1,20 @@
+# Propensity scores and regression, the job training data of the MatchIt package (185 trainees, 429 controls): weighting to the treated with linear terms, then nearest-neighbour matching without and with a caliper of 0.2.
+6,349.14
+5,135.07
+1,214.07
+798.15
+-350.28 to 2,778.43
+99.8
+3.743
+0.119
+-0.396
+1.762
+185 pairs
+5,454.78
+894.37
+-495.12 to 2,283.86
+117 pairs
+6,625.71
+4,855.10
+1,770.60
+-56.03 to 3,597.23

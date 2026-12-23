@@ -890,6 +890,9 @@
     <TocEntry
       Title="Non-linear models"
       Link="/Content/regression_and_correlation/nonlinear.htm" />
+    <TocEntry
+      Title="Propensity scores and regression"
+      Link="/Content/regression_and_correlation/propensity_scores.htm" />
   </TocEntry>
   <TocEntry
     Title="Sample size estimation"
