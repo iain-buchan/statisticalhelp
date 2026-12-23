@@ -807,6 +807,9 @@
     <TocEntry
       Title="Cox regression"
       Link="/Content/survival_analysis/cox_regression.htm" />
+    <TocEntry
+      Title="Propensity scores and regression"
+      Link="/Content/regression_and_correlation/propensity_scores.htm" />
   </TocEntry>
   <TocEntry
     Title="Sample size estimation"
