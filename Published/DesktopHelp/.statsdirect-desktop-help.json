@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "format": "statsdirect-desktop-help-v1",
-  "publishedAtUtc": "2026-12-25T17:15:58.1413606+00:00",
-  "sourceSha256": "5bf66879c8c6ccbfe005fbf31a131b520144a1af3061e2ea620f55cc0cb4129f",
+  "publishedAtUtc": "2026-12-25T17:21:31.8256039+00:00",
+  "sourceSha256": "1c3239828f2b0eae3a93c70e0838fa4058c2b6f5511c625144e348c263dfe00d",
   "entryPage": "index.html",
   "topicCount": 408,
   "searchDocumentCount": 407,
@@ -2332,7 +2332,7 @@
     {
       "path": "build-info.json",
       "bytes": 220,
-      "sha256": "da275d2ad73bb360f5f09824af34cf28533c9056edcb68d877f014a2c93b32f3"
+      "sha256": "8e40a43d308576830b698e4efeb1ff608e61fe7bcd59175958f8a1618490be8d"
     },
     {
       "path": "chi_square_tests/22.htm",
@@ -2461,8 +2461,8 @@
     },
     {
       "path": "data_preparation/date_time_intervals.htm",
-      "bytes": 11183,
-      "sha256": "abca401a4bf24fbe2cc628b6736a9a3607f250b671ab6b8a3c289fec885f8e89"
+      "bytes": 11215,
+      "sha256": "328250fd3a2602b046639277ce22e1235d065fa56a17b4b2c1a63d2b36b8232d"
     },
     {
       "path": "data_preparation/dates_and_times.htm",
@@ -5537,7 +5537,7 @@
     {
       "path": "resources/help-editor-runtime/publication.json",
       "bytes": 133,
-      "sha256": "72075a19c2557572b756c5dc4a38588ca8bcdde70d9e5d9815e4517c21f7b673"
+      "sha256": "10ab6d8c45437c08419ffcdaddde4c0499599d95fbef0f4ab90d3f976e6dbbf0"
     },
     {
       "path": "resources/help-editor-runtime/topic.css",
@@ -6127,7 +6127,7 @@
     {
       "path": "search-index.js",
       "bytes": 912441,
-      "sha256": "85ce18eb4fd5a496b3b4e1c1155fadd8711c190d23ff88b2b675cb9a21688141"
+      "sha256": "47355db1fa3dd78b16c16a033e49085357b7b713f5d7722d443b898172010cd9"
     },
     {
       "path": "survival_analysis/abridged_life_table.htm",
@@ -6456,8 +6456,8 @@
     },
     {
       "path": "workbook/working_with_data_in_worksheets.htm",
-      "bytes": 58720,
-      "sha256": "1bd5cc37c4617598b0757cc1dc0209064ad5fa9a13571028afd1aa50a381c650"
+      "bytes": 58706,
+      "sha256": "42fa75accebcac5a4eb3eb7ce2c5de48dbbeee241c8a38fb9fc2d4ec674eed39"
     },
     {
       "path": "workbook/worksheet_functions.htm",
@@ -6465,5 +6465,5 @@
       "sha256": "10f5155b3fbf0d431bb8ad559e3b8103fcf3b355e001208dfacb2855b22936c9"
     }
   ],
-  "publicationSnapshotSha256": "26119f64de30e45959ca11a82e4e8f09e0baab31aebe1eebc09bec38e071af6f"
+  "publicationSnapshotSha256": "a5616ae21ab98f64ec76b86eff8eb4bd140e7a3857f9d9b35d4e5ce1c977a533"
 }
