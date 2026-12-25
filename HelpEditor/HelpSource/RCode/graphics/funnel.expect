@@ -1,0 +1,30 @@
+# Funnel plot to compare units, eight invented hospitals (Graphics worksheet: Hospital, Deaths, Operations): the totals, the target, each hospital's proportion and exact limits to 6 decimals, and its mark. One fragment per line.
+Cases = 2820
+Events = 285
+0.101064
+0.071175 to 0.130276
+0.056142 to 0.149167
+0.053422 to 0.147156
+0.032016 to 0.178488
+0.095556
+0.081241 to 0.120632
+0.070748 to 0.132804
+0.033121 to 0.165704
+0.005603 to 0.211662
+0.079167
+0.062549 to 0.138732
+0.043723 to 0.163656
+0.076763 to 0.124953
+0.06413 to 0.140052
+above 99.8% limit
+0.033333
+0.045828 to 0.154205
+0.021932 to 0.190697
+below 95% limit
+0.046875
+0.067609 to 0.133721
+0.051078 to 0.155048
+below 99.8% limit
+HP: Units (Hospital) = 8
+HP: Units outside the 95% limits = 3
+HP: Units outside the 99.8% limits = 2

@@ -260,6 +260,9 @@
       Title="Forest (meta-analysis) plot"
       Link="/Content/graphics/forest.htm" />
     <TocEntry
+      Title="Funnel plot to compare units"
+      Link="/Content/graphics/funnel.htm" />
+    <TocEntry
       Title="Graphical Model Designer"
       Link="/Content/graphics/graphical_models.htm" />
     <TocEntry
