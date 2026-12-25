@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "format": "statsdirect-desktop-help-v1",
-  "publishedAtUtc": "2026-12-25T21:48:47.7979166+00:00",
-  "sourceSha256": "352cea353d04ade785d1bb8ecf23baf8c716f33ea1250949e4f5e5773e50e3f0",
+  "publishedAtUtc": "2026-12-25T21:56:57.7391132+00:00",
+  "sourceSha256": "6c149c714753557bc8469da824ec441a5d665467e3b5adcc7a1b6ca7336d116b",
   "entryPage": "index.html",
   "topicCount": 409,
   "searchDocumentCount": 408,
@@ -2337,7 +2337,7 @@
     {
       "path": "build-info.json",
       "bytes": 220,
-      "sha256": "a63d8b5716faac490e7dfa13f7cd4ae9ee4c987088ff16135419f2f177c5d989"
+      "sha256": "d6e583ed0fc200df1ed3aabd1876c627fa5814f5788321b4f8fd7f557fb0df06"
     },
     {
       "path": "chi_square_tests/22.htm",
@@ -2791,8 +2791,8 @@
     },
     {
       "path": "graphics/funnel.htm",
-      "bytes": 26472,
-      "sha256": "09e40c240d2d7a8a334ae35948519c85164ff2d21133e9a11ee5f8e9e99bf491"
+      "bytes": 26517,
+      "sha256": "1ce30b60598cf314ae1d5ec0f61c2f22d489e8aefe9b854210e9c1c67733f968"
     },
     {
       "path": "graphics/graphical_models.htm",
@@ -3616,8 +3616,8 @@
     },
     {
       "path": "regression_and_correlation/logistic.htm",
-      "bytes": 46389,
-      "sha256": "8bb6e34e1d763d5a85d9c32e98ae2cc190ba9f42430514afd93e6974c407a383"
+      "bytes": 46411,
+      "sha256": "3f3e7297a62b72a8e60f4733d62bb960425280fd067d794d9b8776e4795fa8f5"
     },
     {
       "path": "regression_and_correlation/multiple_linear.htm",
@@ -5547,7 +5547,7 @@
     {
       "path": "resources/help-editor-runtime/publication.json",
       "bytes": 133,
-      "sha256": "b6440c6e42e49a26d2df228d6eced339c37cb00ad3bc93bb846c1c3e9a15fc72"
+      "sha256": "bb7bd6c0b0aeffc9a15e0c0d216f0a184ef0d4c1749b29a1fdb08fad43c6ae0a"
     },
     {
       "path": "resources/help-editor-runtime/topic.css",
@@ -6146,8 +6146,8 @@
     },
     {
       "path": "search-index.js",
-      "bytes": 917773,
-      "sha256": "42209c715041ee2c35cc1e3ae5003b5c3b48f3fcffc47a7b6ee888842d07780e"
+      "bytes": 917797,
+      "sha256": "b162f1aae7e9038319927f0c117a931f2d979cfd814424eb9134d5652df1c7b5"
     },
     {
       "path": "survival_analysis/abridged_life_table.htm",
@@ -6485,5 +6485,5 @@
       "sha256": "10f5155b3fbf0d431bb8ad559e3b8103fcf3b355e001208dfacb2855b22936c9"
     }
   ],
-  "publicationSnapshotSha256": "40336944fb6e768811fe7f833885d9948866f5f084a528a0cdf031e132f3586e"
+  "publicationSnapshotSha256": "4a26e0ceb6a6000557af9319271bb35becfa6e8d2bd6177d6a45b06768301a73"
 }
