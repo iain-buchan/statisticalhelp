@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "format": "statsdirect-published-content-v1",
   "publisher": "StatsDirectHelpEditor",
-  "publicationId": "facdc6c4-1f8c-4401-b55f-8d15d7b50256",
-  "publishedAtUtc": "2026-12-25T21:58:03.9572236+00:00",
+  "publicationId": "afc5f2e8-96cb-414b-a645-1f8e09048eb3",
+  "publishedAtUtc": "2026-12-25T21:48:51.528615+00:00",
   "producer": {
-    "version": "1.0.7\u002Bd0c65c553c8194c4733066b0367a54d2a37bb11e",
-    "sourceCommit": "d0c65c553c8194c4733066b0367a54d2a37bb11e"
+    "version": "1.0.7\u002B69ebcd613ad88c823e3a85e77d73a51e37183840",
+    "sourceCommit": "69ebcd613ad88c823e3a85e77d73a51e37183840"
   },
-  "helpSourceSha256": "4a26e0ceb6a6000557af9319271bb35becfa6e8d2bd6177d6a45b06768301a73",
+  "helpSourceSha256": "50cafe4fd130b26a9b11b01cd1598f6f47fb7394953d03ab89b9ac272de49e93",
   "tutorSourceSha256": "dfa4de631808c413ad441d3e292d99f120fd9aa9cced6e4ef8659707d32d4f58",
   "artifacts": {
     "website": {
       "path": "Docs",
-      "fileCount": 888,
+      "fileCount": 885,
       "files": [
         {
           "path": ".gitattributes",
@@ -27,13 +27,13 @@
         },
         {
           "path": ".statsdirect-help-website.json",
-          "bytes": 121231,
-          "sha256": "450a9f3fbccb973af2a4e132189064f6452863c7b5e3dc6da83529b7dc7e1287"
+          "bytes": 120027,
+          "sha256": "2c7152dfb9de7703dbe8ed97e9340824d2cde64358c84ea6743146cdede107c9"
         },
         {
           "path": "Data/Alias.xml",
-          "bytes": 36984,
-          "sha256": "6b7ab713062586282f2526d2254fdfab6f250827dad1d4b7b2f035c95f4bf91c"
+          "bytes": 36910,
+          "sha256": "c21e0eed17ca4a960e6e2607779aecc2b8b0fbbbc8acd56724c5f980feafc4e0"
         },
         {
           "path": "agreement/agreement_analyses.htm",
@@ -277,8 +277,8 @@
         },
         {
           "path": "basics/script_ai.htm",
-          "bytes": 25486,
-          "sha256": "2940eef28af30075fc2d3581862bafeaa0fb0809c72c02cdead4a1f7ee186a19"
+          "bytes": 25546,
+          "sha256": "b67a699eeac972273bf62a4eb402bc27923bfdd03b386c92af52c27cdf39ad57"
         },
         {
           "path": "basics/statistics.htm",
@@ -297,8 +297,8 @@
         },
         {
           "path": "basics/worksheet.htm",
-          "bytes": 18465,
-          "sha256": "6924080e04c1c0b9e3a6e2bd3d88e5720c92d6cd7e38ec6ae9b27b15b5ecefd2"
+          "bytes": 18486,
+          "sha256": "2439b472eced9f3a9988d554771fae91f6dc9aa12352f08c1fe018fee2e87fa9"
         },
         {
           "path": "basics/worksheet_ai.htm",
@@ -307,8 +307,8 @@
         },
         {
           "path": "build-info.json",
-          "bytes": 219,
-          "sha256": "7519e9541de47892521e285269f2839f3a47d5327cda0df37d1e9feaaf5eb47f"
+          "bytes": 218,
+          "sha256": "738e7ed95ee0127a0d2541388cfb2ee1001b42e5c257739572b502e7d8df07b0"
         },
         {
           "path": "chi_square_tests/22.htm",
@@ -387,8 +387,8 @@
         },
         {
           "path": "contents-data.js",
-          "bytes": 24076,
-          "sha256": "f319e9e7f9cb544930572edbabe8f91f39fbd4a3bd33537eaf277c6591e52b5a"
+          "bytes": 23992,
+          "sha256": "dcc6444016d47b282050af4a69d07d248b2bc3efd2fa68b685d259fa620eeb33"
         },
         {
           "path": "contents.htm",
@@ -437,13 +437,13 @@
         },
         {
           "path": "data_preparation/date_time_intervals.htm",
-          "bytes": 11447,
-          "sha256": "e5a20b21537039475db06d45b4ca7473bb52c49a4d559e0b6c0206a58d82736b"
+          "bytes": 11477,
+          "sha256": "a1d9d04053c1bf04e611317d5ae17adc0c3eb71f88a0692bfc56a3c9ff17b91f"
         },
         {
           "path": "data_preparation/dates_and_times.htm",
-          "bytes": 11146,
-          "sha256": "e865bba1d13e051c5781f934dcac952ce26167dd435d8cda644851c31ea863c3"
+          "bytes": 11220,
+          "sha256": "26f3d2fede280b952a203ee12289b648786470641baf3a4285a3d6f91e17091f"
         },
         {
           "path": "data_preparation/detabulate.htm",
@@ -761,19 +761,14 @@
           "sha256": "4eca1b99d91099af040641d1cdafcae98620d0c71c8cfd07064a5d8de989a610"
         },
         {
-          "path": "graphics/funnel.htm",
-          "bytes": 26453,
-          "sha256": "8e7cc32faee4bdb0e5585e352403c5a9d85a845ad50c104b574512b5c79dc939"
-        },
-        {
           "path": "graphics/graphical_models.htm",
           "bytes": 20479,
           "sha256": "f542488d3402931fe679af7f7c9677f576919cc1f0df45f6833d4a8705e40231"
         },
         {
           "path": "graphics/graphics.htm",
-          "bytes": 10325,
-          "sha256": "c86e4b6f42323930bb7ddfe449c31ec1db18cae2dd14b2fc33d1c2dc13d2f091"
+          "bytes": 10201,
+          "sha256": "ef2b5f717f39c2ebddc68468c2d4ad5cf6276566661845c6e6852bd39883c3e2"
         },
         {
           "path": "graphics/histogram.htm",
@@ -847,13 +842,13 @@
         },
         {
           "path": "keyword-index.js",
-          "bytes": 139456,
-          "sha256": "b76be60f16816ba011ca96c8735eb8f502c12c4306fdfa4d31daf1c42e6be25e"
+          "bytes": 138778,
+          "sha256": "4c11510fe6c64dcf0f6e818951643e653aafca68f7b6e84a18ca6217cfac71a1"
         },
         {
           "path": "keyword-index.json",
-          "bytes": 102018,
-          "sha256": "c7f71936cc37fd7f16569be0d95d491c0127a787f9a750bd88799273c9cf7b3b"
+          "bytes": 101423,
+          "sha256": "cb60fe7dfcacf87a08de3b48308b7cd6a4d3413db2d18753b95cf1d23a120105"
         },
         {
           "path": "menus/about.htm",
@@ -1542,8 +1537,8 @@
         },
         {
           "path": "references/reference_list.htm",
-          "bytes": 162624,
-          "sha256": "c388fbfb2286a2afb74620b034dc077e796d3be08f24d4cb3e8d4614a744cc4a"
+          "bytes": 162192,
+          "sha256": "0703a12bb749cb614e278ca1c26cd3ebe861b6d3cfb849e2e42fc840515af0d0"
         },
         {
           "path": "references/reference_sources.htm",
@@ -1587,8 +1582,8 @@
         },
         {
           "path": "regression_and_correlation/logistic.htm",
-          "bytes": 46388,
-          "sha256": "19d4ac26d6b8685c778fdc434b60b1f6d6227665b0f00c29cfc5295858808b80"
+          "bytes": 45848,
+          "sha256": "142b278e8de032477297d1c23407c673314a64cad9028ced0febc0e1337e758e"
         },
         {
           "path": "regression_and_correlation/multiple_linear.htm",
@@ -3518,7 +3513,7 @@
         {
           "path": "resources/help-editor-runtime/publication.json",
           "bytes": 132,
-          "sha256": "7b5db9c7f96229bbcf78ff336e23b06aed72f1337bd1218909eaeee94ce1aec0"
+          "sha256": "5e294694b21907bd7e648387d22b3fbcbc2df64c4aa37fb578562088f351c468"
         },
         {
           "path": "resources/help-editor-runtime/topic.css",
@@ -3654,16 +3649,6 @@
           "path": "resources/images/forest2.svg",
           "bytes": 15854,
           "sha256": "0b81dd6889527faf26c71c71be2fa2294ada4297082247c4ac8f3c19efcc60c9"
-        },
-        {
-          "path": "resources/images/funnelunits.png",
-          "bytes": 55247,
-          "sha256": "065778227c89de8c3f246a90ff36784b39cb7bfc1fddffcb4635482516ba9df5"
-        },
-        {
-          "path": "resources/images/funnelunits.svg",
-          "bytes": 120985,
-          "sha256": "e4576a961da8b59c8d3fa167006fbe0e8ce02a6b5a8a582ba9ee67de3550bdfb"
         },
         {
           "path": "resources/images/hazardplot.png",
@@ -4117,8 +4102,8 @@
         },
         {
           "path": "search-index.js",
-          "bytes": 917755,
-          "sha256": "e0d715e72edad52dcce961b4821eb8191cdb9b08018a5c4c6b171676612b96d2"
+          "bytes": 912931,
+          "sha256": "82bbf7d3bad6eb2a8a651780e68166d5bb1d45068d34c4559dfcb1afc06ddeca"
         },
         {
           "path": "survival_analysis/abridged_life_table.htm",
@@ -4447,8 +4432,8 @@
         },
         {
           "path": "workbook/working_with_data_in_worksheets.htm",
-          "bytes": 58783,
-          "sha256": "77ec9d6d25e909730d945341a796894243d8934b937a6e920ac5e938511d897e"
+          "bytes": 59171,
+          "sha256": "c62f4de29a513fd1c7957db9b3d63c66196328c111efdd5c086eeea2edfd6111"
         },
         {
           "path": "workbook/worksheet_functions.htm",
@@ -4456,27 +4441,27 @@
           "sha256": "87cc4ff055d6499124be49416d774d2178c9074d1683109469168f7c1ce5843f"
         }
       ],
-      "topicCount": 409,
-      "searchDocumentCount": 408
+      "topicCount": 408,
+      "searchDocumentCount": 407
     },
     "desktopHelp": {
       "path": "Published/DesktopHelp",
-      "fileCount": 887,
+      "fileCount": 884,
       "files": [
         {
           "path": ".statsdirect-desktop-help.json",
-          "bytes": 223728,
-          "sha256": "59b9b2bbf2775d822b42f8aaa4d97c2a33c65f909bd3e12ecb63c071d282e4ef"
+          "bytes": 223129,
+          "sha256": "102de6b980960ba2cbbbb50a4bb6eff71a831dd18a456124bf96d2e6dc9bbf27"
         },
         {
           "path": ".statsdirect-help-output.json",
-          "bytes": 55430,
-          "sha256": "ddcb77e6828dd3b0003e25a292d098cf6e881f1bb5057c24d62c3f2e94f60211"
+          "bytes": 55338,
+          "sha256": "46900c73e7b7cee123d5f1d6f8c13965f4139ef07508d7e9f9884f5fb300f7c2"
         },
         {
           "path": "Data/Alias.xml",
-          "bytes": 36984,
-          "sha256": "6b7ab713062586282f2526d2254fdfab6f250827dad1d4b7b2f035c95f4bf91c"
+          "bytes": 36910,
+          "sha256": "c21e0eed17ca4a960e6e2607779aecc2b8b0fbbbc8acd56724c5f980feafc4e0"
         },
         {
           "path": "agreement/agreement_analyses.htm",
@@ -4720,8 +4705,8 @@
         },
         {
           "path": "basics/script_ai.htm",
-          "bytes": 25509,
-          "sha256": "b2ab18cf84c2908e9663ee2d1712acba8bb41395a8c7379d47cffaa305130718"
+          "bytes": 25569,
+          "sha256": "f3cabde5b33a0ff14bfe91bd8108a0f3fa1e12ccf360a68148680fdbe9a37f3b"
         },
         {
           "path": "basics/statistics.htm",
@@ -4740,8 +4725,8 @@
         },
         {
           "path": "basics/worksheet.htm",
-          "bytes": 18488,
-          "sha256": "364d0957b0606dbc2087883d24079a298fb7b008554977f2fa2b53b1256de633"
+          "bytes": 18509,
+          "sha256": "ba868b4c261836657cb134b38459ddf8eaf81f71d9ed5f0334f39478ac7ff39c"
         },
         {
           "path": "basics/worksheet_ai.htm",
@@ -4750,8 +4735,8 @@
         },
         {
           "path": "build-info.json",
-          "bytes": 220,
-          "sha256": "d6e583ed0fc200df1ed3aabd1876c627fa5814f5788321b4f8fd7f557fb0df06"
+          "bytes": 219,
+          "sha256": "a2e3ca33070a6750964935b92245092a19f7a06c0fc82f4b617630dee46a39c4"
         },
         {
           "path": "chi_square_tests/22.htm",
@@ -4830,8 +4815,8 @@
         },
         {
           "path": "contents-data.js",
-          "bytes": 24076,
-          "sha256": "f319e9e7f9cb544930572edbabe8f91f39fbd4a3bd33537eaf277c6591e52b5a"
+          "bytes": 23992,
+          "sha256": "dcc6444016d47b282050af4a69d07d248b2bc3efd2fa68b685d259fa620eeb33"
         },
         {
           "path": "contents.htm",
@@ -4880,13 +4865,13 @@
         },
         {
           "path": "data_preparation/date_time_intervals.htm",
-          "bytes": 11470,
-          "sha256": "efe6992fcbbab58ed20a1aeeb1d5929341238ee0540556dc9ac07b219c9085e2"
+          "bytes": 11500,
+          "sha256": "14a776c6dce1e4316815064e0a8537ec6772f73ad3551cd5469314f92d47c49d"
         },
         {
           "path": "data_preparation/dates_and_times.htm",
-          "bytes": 11169,
-          "sha256": "e3d5900bdd3739ad3871f1ab875f861390787b0046f07a261d12e324dd96db6d"
+          "bytes": 11243,
+          "sha256": "d6f92dffb5a73f97fad918f900f62c826fa5c89b640cb11401882c61cc820e5a"
         },
         {
           "path": "data_preparation/detabulate.htm",
@@ -5204,19 +5189,14 @@
           "sha256": "d6806aed30584b7b3df24f13381fe4167ad4f347de7731e0fd6a11c31b56183f"
         },
         {
-          "path": "graphics/funnel.htm",
-          "bytes": 26517,
-          "sha256": "1ce30b60598cf314ae1d5ec0f61c2f22d489e8aefe9b854210e9c1c67733f968"
-        },
-        {
           "path": "graphics/graphical_models.htm",
           "bytes": 20502,
           "sha256": "8dbbbcd2758d044d8e4eec8fc268f2da1c92d3b7b7be0d8d525514e33d664512"
         },
         {
           "path": "graphics/graphics.htm",
-          "bytes": 10348,
-          "sha256": "228c378e8dc94a1a582795f38d579a0ca9501d8b6121de58aafcf5e12074a014"
+          "bytes": 10224,
+          "sha256": "057b872f92a002cc88ed969581234973c5605575c78719ef7409117355fa0cd3"
         },
         {
           "path": "graphics/histogram.htm",
@@ -5290,13 +5270,13 @@
         },
         {
           "path": "keyword-index.js",
-          "bytes": 139456,
-          "sha256": "b76be60f16816ba011ca96c8735eb8f502c12c4306fdfa4d31daf1c42e6be25e"
+          "bytes": 138778,
+          "sha256": "4c11510fe6c64dcf0f6e818951643e653aafca68f7b6e84a18ca6217cfac71a1"
         },
         {
           "path": "keyword-index.json",
-          "bytes": 102018,
-          "sha256": "c7f71936cc37fd7f16569be0d95d491c0127a787f9a750bd88799273c9cf7b3b"
+          "bytes": 101423,
+          "sha256": "cb60fe7dfcacf87a08de3b48308b7cd6a4d3413db2d18753b95cf1d23a120105"
         },
         {
           "path": "menus/about.htm",
@@ -5985,8 +5965,8 @@
         },
         {
           "path": "references/reference_list.htm",
-          "bytes": 162647,
-          "sha256": "d1e4de70c1c6d3c6085077a2df52ae3ffbc91e10bfbc1f06ae28ff2116cd3169"
+          "bytes": 162215,
+          "sha256": "c0b0f5702318c0e0b76a034805e844e868f4f28ed5f487c5497d20d2a6d422a0"
         },
         {
           "path": "references/reference_sources.htm",
@@ -6030,8 +6010,8 @@
         },
         {
           "path": "regression_and_correlation/logistic.htm",
-          "bytes": 46411,
-          "sha256": "3f3e7297a62b72a8e60f4733d62bb960425280fd067d794d9b8776e4795fa8f5"
+          "bytes": 45871,
+          "sha256": "352e72bab7aabc497f0ee283a51ab798f1abf870be6b45d72cad2c634f1261d8"
         },
         {
           "path": "regression_and_correlation/multiple_linear.htm",
@@ -7961,7 +7941,7 @@
         {
           "path": "resources/help-editor-runtime/publication.json",
           "bytes": 133,
-          "sha256": "bb7bd6c0b0aeffc9a15e0c0d216f0a184ef0d4c1749b29a1fdb08fad43c6ae0a"
+          "sha256": "af6eae230b88b8e124c72ecae7fc25687b7a44ece0cf81ff786048b35543540d"
         },
         {
           "path": "resources/help-editor-runtime/topic.css",
@@ -8097,16 +8077,6 @@
           "path": "resources/images/forest2.svg",
           "bytes": 15854,
           "sha256": "0b81dd6889527faf26c71c71be2fa2294ada4297082247c4ac8f3c19efcc60c9"
-        },
-        {
-          "path": "resources/images/funnelunits.png",
-          "bytes": 55247,
-          "sha256": "065778227c89de8c3f246a90ff36784b39cb7bfc1fddffcb4635482516ba9df5"
-        },
-        {
-          "path": "resources/images/funnelunits.svg",
-          "bytes": 120985,
-          "sha256": "e4576a961da8b59c8d3fa167006fbe0e8ce02a6b5a8a582ba9ee67de3550bdfb"
         },
         {
           "path": "resources/images/hazardplot.png",
@@ -8560,8 +8530,8 @@
         },
         {
           "path": "search-index.js",
-          "bytes": 917797,
-          "sha256": "b162f1aae7e9038319927f0c117a931f2d979cfd814424eb9134d5652df1c7b5"
+          "bytes": 912973,
+          "sha256": "e1c2e5a3fda4d8722e20d862fd601793f09a779c5eedc285eac73d5492d1868a"
         },
         {
           "path": "survival_analysis/abridged_life_table.htm",
@@ -8890,8 +8860,8 @@
         },
         {
           "path": "workbook/working_with_data_in_worksheets.htm",
-          "bytes": 58806,
-          "sha256": "3f0506da452eb897f51923e9a2947df856ebf1c6b5e9fe1030c283156ae8ea83"
+          "bytes": 59194,
+          "sha256": "e54dad96a5e6c32cce9f068097e8c33e759f3b95aa9bd69f5d6b2c665d6abd71"
         },
         {
           "path": "workbook/worksheet_functions.htm",
@@ -8899,9 +8869,9 @@
           "sha256": "10f5155b3fbf0d431bb8ad559e3b8103fcf3b355e001208dfacb2855b22936c9"
         }
       ],
-      "topicCount": 409,
-      "searchDocumentCount": 408,
-      "contextCount": 408
+      "topicCount": 408,
+      "searchDocumentCount": 407,
+      "contextCount": 407
     },
     "tutor": {
       "path": "Published/Tutor",
@@ -8925,7 +8895,7 @@
         {
           "path": "manifest.json",
           "bytes": 45742,
-          "sha256": "30403f791535750fe21a8a7ea4d6c7f8946854a9d70d6027e70c546b44f102b1"
+          "sha256": "4af4640f4fc6db97ca2c972213396a32df2f7fa07571acf397107b73abe2a0a1"
         },
         {
           "path": "questions.json",
