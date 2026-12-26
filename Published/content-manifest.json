@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "format": "statsdirect-published-content-v1",
   "publisher": "StatsDirectHelpEditor",
-  "publicationId": "9466a1ee-1966-4929-8c3a-39d1f9145e45",
-  "publishedAtUtc": "2026-12-26T11:42:38.5484469+00:00",
+  "publicationId": "0a45f575-5063-4d7d-a28d-3a23965ddc17",
+  "publishedAtUtc": "2026-12-26T14:16:43.1598016+00:00",
   "producer": {
     "version": "1.0.7\u002Bd0c65c553c8194c4733066b0367a54d2a37bb11e",
     "sourceCommit": "d0c65c553c8194c4733066b0367a54d2a37bb11e"
   },
-  "helpSourceSha256": "aa9136b3781f57873eabf5565d4ad758da7f5772d7c37b232162e745fe5aea9e",
+  "helpSourceSha256": "6b75537e75749b42ce20224fd43165a4e023b9c915924180410d4484b771fdd4",
   "tutorSourceSha256": "dfa4de631808c413ad441d3e292d99f120fd9aa9cced6e4ef8659707d32d4f58",
   "artifacts": {
     "website": {
@@ -28,7 +28,7 @@
         {
           "path": ".statsdirect-help-website.json",
           "bytes": 121449,
-          "sha256": "c9f613d1a6c1e8a26fa4770ac88ffe6039ce28ccc30e166610996d759f15ac08"
+          "sha256": "3319a424608d94d243ae57201090d2f1d61390c8e6adde3fbd618316c35ffcd5"
         },
         {
           "path": "Data/Alias.xml",
@@ -308,7 +308,7 @@
         {
           "path": "build-info.json",
           "bytes": 219,
-          "sha256": "24d046c29f510a39a6523f53e203add9eaae1c5730cc867e3190f7e4d7a12b46"
+          "sha256": "e58f67c389731780f13e3d585d4f6f9dfae25dead492240d2e5b9cb0cdd0a86b"
         },
         {
           "path": "chi_square_tests/22.htm",
@@ -1542,8 +1542,8 @@
         },
         {
           "path": "references/reference_list.htm",
-          "bytes": 162624,
-          "sha256": "c388fbfb2286a2afb74620b034dc077e796d3be08f24d4cb3e8d4614a744cc4a"
+          "bytes": 163337,
+          "sha256": "421ae145758337ad9b6226ff6677696be08eab4ff0793614a5fc5a00327a8c07"
         },
         {
           "path": "references/reference_sources.htm",
@@ -1557,8 +1557,8 @@
         },
         {
           "path": "regression_and_correlation/conditional_logistic.htm",
-          "bytes": 24903,
-          "sha256": "4c7f3440df0975c06b966956e9d9f8fb1ed45ad31a144317d1d53215e0c92cdd"
+          "bytes": 25035,
+          "sha256": "3876682bdbf5b8e04976299692dbab75ce6580e4eb1c42075d4fee56ea5f21ad"
         },
         {
           "path": "regression_and_correlation/correlation_all_pairs.htm",
@@ -1587,8 +1587,8 @@
         },
         {
           "path": "regression_and_correlation/logistic.htm",
-          "bytes": 44197,
-          "sha256": "051e7ae6eb018136172e1a8d9ee443bd1d2a25322703e8ff253256bf90b8386c"
+          "bytes": 45298,
+          "sha256": "f18d6537d4b8740ed5d98789d621a346ad0550dca732b37bfb1725c4031067be"
         },
         {
           "path": "regression_and_correlation/multiple_linear.htm",
@@ -1612,8 +1612,8 @@
         },
         {
           "path": "regression_and_correlation/poisson.htm",
-          "bytes": 60906,
-          "sha256": "4db141cfabf423a2e7d88af3ec391b36e68f15573184b6a920af0469fd0daa6c"
+          "bytes": 61107,
+          "sha256": "4af018cb98981baa65539d95c100d4742152fe0be5fd613cda27cea7858ba3db"
         },
         {
           "path": "regression_and_correlation/polynomial.htm",
@@ -3518,7 +3518,7 @@
         {
           "path": "resources/help-editor-runtime/publication.json",
           "bytes": 132,
-          "sha256": "2f8ce84b96d741a2c2ea5a22110f3702067f2f1b67bcfa03fa5b53225dbfb5d3"
+          "sha256": "7ff599c082c53013c6a0f1c5bb908a02bdd792ffd39590a212c90fb11efd12ce"
         },
         {
           "path": "resources/help-editor-runtime/topic.css",
@@ -4127,8 +4127,8 @@
         },
         {
           "path": "search-index.js",
-          "bytes": 921302,
-          "sha256": "7b3ce3acd606d678c24bdac90769f2a19f97c50fdf7660f34b8cd7777b3bd886"
+          "bytes": 921715,
+          "sha256": "83120c90461c7b2deb0c0ebf62621197c58360c55472459466b1099baa25fd2c"
         },
         {
           "path": "survival_analysis/abridged_life_table.htm",
@@ -4142,8 +4142,8 @@
         },
         {
           "path": "survival_analysis/cox_regression.htm",
-          "bytes": 42145,
-          "sha256": "1dc3ec065df815bf778ecc12e9d196e81e9ab8b0abb569bbc080c78c63bc77b0"
+          "bytes": 42063,
+          "sha256": "80391595906c395fd30db73004d72a787711b6090365a4f9632050af972d9be3"
         },
         {
           "path": "survival_analysis/follow_up_life_table.htm",
@@ -4475,8 +4475,8 @@
       "files": [
         {
           "path": ".statsdirect-desktop-help.json",
-          "bytes": 224065,
-          "sha256": "3969013b3a608364abfdb9f1c0cd1cc5923c422abf8208965685d307cb9f7a53"
+          "bytes": 224064,
+          "sha256": "d7fe75297849ec8efb43000772e823bf88c12f0a55efdcbcb70916862e2bc230"
         },
         {
           "path": ".statsdirect-help-output.json",
@@ -4761,7 +4761,7 @@
         {
           "path": "build-info.json",
           "bytes": 220,
-          "sha256": "60c6fa2d8e3114f94256cc9a80310493c4c344940828483240b30e9c4c7825b3"
+          "sha256": "a84c9111daca698c706fc3436757653959c6591bed8a581d1a59beac4af14ab5"
         },
         {
           "path": "chi_square_tests/22.htm",
@@ -5995,8 +5995,8 @@
         },
         {
           "path": "references/reference_list.htm",
-          "bytes": 162647,
-          "sha256": "d1e4de70c1c6d3c6085077a2df52ae3ffbc91e10bfbc1f06ae28ff2116cd3169"
+          "bytes": 163360,
+          "sha256": "7907d57c54903764d49a6a53aea8ef3ae30dafbd84186f8ca469c57961926616"
         },
         {
           "path": "references/reference_sources.htm",
@@ -6010,8 +6010,8 @@
         },
         {
           "path": "regression_and_correlation/conditional_logistic.htm",
-          "bytes": 24926,
-          "sha256": "d0febae0b5a6942357f0d9ec8529a05a1408ea084857131f0012ff0258a411b6"
+          "bytes": 25058,
+          "sha256": "9e82b50818133e25c279ef5a507298c2918808f1b525e65171bc0141adab0a5f"
         },
         {
           "path": "regression_and_correlation/correlation_all_pairs.htm",
@@ -6040,8 +6040,8 @@
         },
         {
           "path": "regression_and_correlation/logistic.htm",
-          "bytes": 44220,
-          "sha256": "86a4b8b1bca64308d8e3390cc495fe138dccb0050a76fb82b9216cb6fe4b7d3f"
+          "bytes": 45321,
+          "sha256": "b5ecbe33fbcefb80d2f979d936fdc77b6121441593d56b90edaab2d19c4a45f8"
         },
         {
           "path": "regression_and_correlation/multiple_linear.htm",
@@ -6065,8 +6065,8 @@
         },
         {
           "path": "regression_and_correlation/poisson.htm",
-          "bytes": 60970,
-          "sha256": "490a24a88ca025a1280850de256b77997486a59d3c8e0538ab91dfab2de4f10c"
+          "bytes": 61171,
+          "sha256": "9aa670055563f4ac304e624fbbaefa704cff1d63b633d11897b982b2995efd40"
         },
         {
           "path": "regression_and_correlation/polynomial.htm",
@@ -7971,7 +7971,7 @@
         {
           "path": "resources/help-editor-runtime/publication.json",
           "bytes": 133,
-          "sha256": "43c591186825779bc45bab544f2807910ea12dc4818fdc73c9a4973ad3288060"
+          "sha256": "77872c26a5bfe5eb74e6f46be5b2310f06b71e2216ccc2649a9465f2e50ec2f7"
         },
         {
           "path": "resources/help-editor-runtime/topic.css",
@@ -8580,8 +8580,8 @@
         },
         {
           "path": "search-index.js",
-          "bytes": 921344,
-          "sha256": "ea137589d174d73d0a96c604f52566ba0a16acafd4401b7d28780ff17a3a92a9"
+          "bytes": 921757,
+          "sha256": "6946ee18110dad8f63af3bbc44909bb0427a6928fdcfc2a389bd43a8114895e3"
         },
         {
           "path": "survival_analysis/abridged_life_table.htm",
@@ -8595,8 +8595,8 @@
         },
         {
           "path": "survival_analysis/cox_regression.htm",
-          "bytes": 42168,
-          "sha256": "6c17b1972e647bc7ae7f627dbc0bfbcc0cb07e350857704990049c56a7cd45e2"
+          "bytes": 42086,
+          "sha256": "9966795047528fe0b95e3fe072a6a392fef53052cc9464cbe1039ece127d012d"
         },
         {
           "path": "survival_analysis/follow_up_life_table.htm",
@@ -8945,7 +8945,7 @@
         {
           "path": "manifest.json",
           "bytes": 45742,
-          "sha256": "b31413f2589daf99717c3a2fabf4b8dd58cb8379c5c0f2f5233a19d4533d5de9"
+          "sha256": "5d1c59474b927b0aee27dfe334746688b7e44b2847ee63eb1f08afe00fdb7275"
         },
         {
           "path": "questions.json",

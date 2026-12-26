@@ -59,8 +59,7 @@ lowbwt <- data.frame(
 lowbwt$black <- as.numeric(lowbwt$RACE == "black")   # the dummy variable RACE (b)
 
 # R's conditional logistic regression is in the survival package, which comes with
-# R: the strata are the matched pairs. The last place of the widest odds ratio
-# limits depends on where the iterations stop, in R as in StatsDirect
+# R: the strata are the matched pairs
 library(survival)
 fit <- clogit(LBWT ~ black + SMOKE + HT + UI + PTD + LWT + strata(PAIRID),
               data = lowbwt)
