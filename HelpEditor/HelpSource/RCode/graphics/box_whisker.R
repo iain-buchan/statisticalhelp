@@ -7,14 +7,15 @@ mets <- list("CMT 64"  = c(0, 0, 1, 1, 2, 2, 4, 9),
              "CMT 175" = c(0, 3, 5, 6, 10, 19, 56, 100, 132),
              "CMT 181" = c(2, 4, 6, 6, 6, 7, 18, 39, 60))
 
-# R's standard plot: boxplot() draws the box between Tukey's hinges (the medians
-# of the lower and upper halves of the data), the whiskers to the last values
-# within 1.5 times the box length of the box, and the values beyond as circles.
+# R's standard plot matches StatsDirect's optional Tukey-hinge definition.
+# boxplot() uses fivenum() hinges, not quantile()'s default type 7. Its whiskers
+# reach the last values within 1.5 box lengths; points beyond are circles.
+# StatsDirect also distinguishes points beyond its outer (3 box lengths) fence.
 op <- par(mar = c(5, 6, 4, 2))              # room for the column names on the left
 boxplot(mets, horizontal = TRUE, las = 1, main = "boxplot() of the same columns")
 par(op)
 
-# StatsDirect's box runs from the lower to the upper quartile, the (n+1)/4th and
+# StatsDirect's DEFAULT box runs from the lower to the upper quartile, the (n+1)/4th and
 # 3(n+1)/4th ordered values with interpolation between neighbours, which is type
 # 6 of quantile(); the hinges differ from these quartiles for most sample sizes.
 # Its fences are the quartiles minus and plus 1.5 (inner) and 3 (outer) times the

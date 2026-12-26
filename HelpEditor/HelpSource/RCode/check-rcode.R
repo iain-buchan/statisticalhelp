@@ -5,6 +5,7 @@
 #   <topic>.expect  one fragment per line (for example "U = 243") that must appear
 #                   (1) in the script's output, (2) in the help topic's text and, when a
 #                   folder of program reports is given, (3) in StatsDirect's own report.
+# A topic's second example is <topic>.<name>.R with its <topic>.<name>.expect; the topic shows both scripts.
 # Matching ignores case and runs of white space. Lines starting with # are comments.
 # A fragment that the help or the report words differently can be limited to some checks by
 # a prefix: any of the letters R (script output), H (help) and P (program report), as in "RH:" or "HP:".
@@ -19,7 +20,7 @@ root <- normalizePath(file.path(dirname(sub("^--file=", "", grep("^--file=",
 squash <- function(s) tolower(gsub("[[:space:]]+", " ", paste(s, collapse = " ")))
 topic_text <- function(path) {
   s <- paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = " ")
-  s <- sub("<MadCap:dropDown class=\"rcode\".*?</MadCap:dropDown>", " ", s, perl = TRUE)
+  s <- gsub("<(MadCap|sdh):dropDown class=\"rcode\".*?</\\1:dropDown>", " ", s, perl = TRUE)
   s <- gsub("<[^>]+>", "", s)
   s <- gsub("&#160;|&nbsp;", " ", s)
   s <- gsub("&lt;", "<", s); s <- gsub("&gt;", ">", s); s <- gsub("&amp;", "&", s)
@@ -33,7 +34,7 @@ failures <- 0
 for (rel in scripts) {
   stem <- sub("\\.R$", "", rel)
   expect_file <- file.path(root, "RCode", paste0(stem, ".expect"))
-  topic_file <- file.path(root, "Content", paste0(stem, ".htm"))
+  topic_file <- file.path(root, "Content", paste0(sub("\\.[^./]*$", "", stem), ".htm"))
   # scripts run from a scratch folder: every script carries its own data, and R leaves its Rplots.pdf there
   old <- setwd(tempdir())
   out <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
@@ -46,11 +47,12 @@ for (rel in scripts) {
     texts$P <- squash(readLines(report_file, warn = FALSE, encoding = "UTF-8"))
   # the code in the topic must be the tested script
   topic_raw <- paste(readLines(topic_file, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-  shown <- regmatches(topic_raw, regexpr("(?s)<pre class=\"rcode\"[^>]*>.*?</pre>", topic_raw, perl = TRUE))
+  shown <- regmatches(topic_raw, gregexpr("(?s)<pre class=\"rcode\"[^>]*>.*?</pre>", topic_raw, perl = TRUE))[[1]]
   shown <- gsub("<[^>]+>", "", shown)
   shown <- gsub("&lt;", "<", shown); shown <- gsub("&gt;", ">", shown); shown <- gsub("&amp;", "&", shown)
-  same <- length(shown) == 1 &&
-    identical(squash(shown), squash(readLines(file.path(root, "RCode", rel), warn = FALSE, encoding = "UTF-8")))
+  # the topic may install a package that is missing; the tested script does not
+  shown <- gsub("(?m)^if \\(!requireNamespace\\(.*install\\.packages\\(.*$", "", shown, perl = TRUE)
+  same <- squash(readLines(file.path(root, "RCode", rel), warn = FALSE, encoding = "UTF-8")) %in% vapply(shown, squash, "")
   bad <- if (same) character() else "the code shown in the topic differs from the script"
   for (line in readLines(expect_file, warn = FALSE, encoding = "UTF-8")) {
     line <- trimws(line)

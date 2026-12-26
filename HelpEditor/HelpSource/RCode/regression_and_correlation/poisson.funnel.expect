@@ -1,0 +1,57 @@
+# Funnel plot after a Poisson regression, ten invented hospitals (Regression worksheet: Hospital, Infections, Bed-days, Surgical, Intensive care): the totals, the overall rate, each hospital's expected infections, ratio, risk-adjusted rate per 1,000 and exact Poisson limits to 6 decimals, and its mark. One fragment per line.
+Events observed = 496
+Events expected = 496
+Bed-days = 280600
+Overall rate per 1,000 = 1.767641
+61.400334
+0.798041
+1.41065
+1.325232 to 2.209141
+1.098296 to 2.490993
+23.080546
+1.12649
+1.991229
+1.043282 to 2.487959
+0.705284 to 2.972225
+42.345084
+1.062697
+1.878467
+1.23356 to 2.298278
+0.968434 to 2.644763
+89.357523
+1.488403
+2.630962
+1.400635 to 2.133552
+1.208839 to 2.363569
+above 99.8% limit
+56.259329
+0.977616
+1.728073
+1.304528 to 2.228366
+1.070275 to 2.524339
+50.685745
+0.828635
+1.46473
+1.279864 to 2.253688
+1.033446 to 2.566619
+13.613957
+1.10181
+1.947605
+0.822363 to 2.703064
+0.415796 to 3.359407
+74.283961
+0.498089
+0.880442
+1.364835 to 2.168871
+1.156256 to 2.422791
+below 99.8% limit
+32.597724
+1.135049
+2.006358
+1.158622 to 2.373216
+0.86622 to 2.771503
+52.375795
+1.088289
+1.923704
+1.28811 to 2.245832
+1.04659 to 2.553058
