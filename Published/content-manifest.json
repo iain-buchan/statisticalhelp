@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "format": "statsdirect-published-content-v1",
   "publisher": "StatsDirectHelpEditor",
-  "publicationId": "a23738e7-7e80-48f2-8e13-9fc62c215563",
-  "publishedAtUtc": "2026-12-26T09:17:37.9241923+00:00",
+  "publicationId": "db3e52c1-82d1-49a1-b018-e0ecdeab0f3c",
+  "publishedAtUtc": "2026-12-26T09:32:07.3559217+00:00",
   "producer": {
     "version": "1.0.7\u002Bd0c65c553c8194c4733066b0367a54d2a37bb11e",
     "sourceCommit": "d0c65c553c8194c4733066b0367a54d2a37bb11e"
   },
-  "helpSourceSha256": "ede19522665b87eacab87f21c2ddba02ab3815c3044c2aa92e7a32ad1183a8cc",
+  "helpSourceSha256": "3613ae27e63da3517607538e34bd5e0aceb45e7ffd40e214f0326e8c61d5df58",
   "tutorSourceSha256": "dfa4de631808c413ad441d3e292d99f120fd9aa9cced6e4ef8659707d32d4f58",
   "artifacts": {
     "website": {
@@ -28,7 +28,7 @@
         {
           "path": ".statsdirect-help-website.json",
           "bytes": 121449,
-          "sha256": "9add5f360a5f6b1cdc71a18bf8ccab8fffc7e67e808eae2eba6c4c0c3bf36c15"
+          "sha256": "8f31abc9f1a68fbcd820c7e0db49a05bbff53c6c824fcfe4cd38e0c5ce578206"
         },
         {
           "path": "Data/Alias.xml",
@@ -308,7 +308,7 @@
         {
           "path": "build-info.json",
           "bytes": 219,
-          "sha256": "efe64ac56225d8433b3adf85dbb5dc9bf3857df023880fd319c186767f6618b4"
+          "sha256": "faae140161243d1223745eda8953a4b52e8c067a910cd6770dbfe425e6ae1674"
         },
         {
           "path": "chi_square_tests/22.htm",
@@ -1612,8 +1612,8 @@
         },
         {
           "path": "regression_and_correlation/poisson.htm",
-          "bytes": 63838,
-          "sha256": "898395ffbc79035d91091d8415952085e60f4187826130d5f8cdc1097992a3c2"
+          "bytes": 63836,
+          "sha256": "0edc6512343449437d6ce9879e867c59111019739714f790f7c729a994389cb8"
         },
         {
           "path": "regression_and_correlation/polynomial.htm",
@@ -3518,7 +3518,7 @@
         {
           "path": "resources/help-editor-runtime/publication.json",
           "bytes": 132,
-          "sha256": "268b43136a6f2387fec7d22f79b324ea33cfc6195c07a9e410e37c6a0e7aaa8c"
+          "sha256": "3d97043a91ba4923f4c578b97a646d286117a1f767a49fed1ab7cdc35934def5"
         },
         {
           "path": "resources/help-editor-runtime/topic.css",
@@ -4475,8 +4475,8 @@
       "files": [
         {
           "path": ".statsdirect-desktop-help.json",
-          "bytes": 224064,
-          "sha256": "ccb35941b8eefce81063a587d12e93ae38fe94d31fcaf4dc1a200e2bee8d9e7d"
+          "bytes": 224065,
+          "sha256": "3b52c66c7e64369982687afa7cf1e1b7e79d179d5834b8220bf87f4ffb589c08"
         },
         {
           "path": ".statsdirect-help-output.json",
@@ -4761,7 +4761,7 @@
         {
           "path": "build-info.json",
           "bytes": 219,
-          "sha256": "c07c96e81a5565c2d8cc6b080f801d4233a4e21e91bdfea95ddf46a082e1c261"
+          "sha256": "56e0d3614f92053e37ff398f720796f32228184633c04744394147e679df3a9b"
         },
         {
           "path": "chi_square_tests/22.htm",
@@ -6065,8 +6065,8 @@
         },
         {
           "path": "regression_and_correlation/poisson.htm",
-          "bytes": 63902,
-          "sha256": "f017209b9c32dcfc6c4e5e579b9f5120823f2e190f75dd056658c78ad0edb59c"
+          "bytes": 63900,
+          "sha256": "1307e2a01440dc4b9a24e5bfa1862b4fb12e78a01daa6e49e307d3cbfbf8f539"
         },
         {
           "path": "regression_and_correlation/polynomial.htm",
@@ -7971,7 +7971,7 @@
         {
           "path": "resources/help-editor-runtime/publication.json",
           "bytes": 133,
-          "sha256": "74aa6c3828d8bd30576104317e8a0bdde45b25a24c4761bc98260c22407e68d1"
+          "sha256": "b8763703f7053c288ac4c1e90332b970f96aef93502b17df3c071580a49ca3b1"
         },
         {
           "path": "resources/help-editor-runtime/topic.css",
@@ -8945,7 +8945,7 @@
         {
           "path": "manifest.json",
           "bytes": 45742,
-          "sha256": "5b2aa7c4d5289a577c1e13de456078acdc98d18dd0ab5c156bbe1fa51fc8dcfe"
+          "sha256": "24874d1379c395e1c037819129e008632c5286369292264f3c684f5e65bae918"
         },
         {
           "path": "questions.json",
