@@ -7,7 +7,7 @@
     python precise.py make list.txt
     python precise.py judge excel.txt engine.txt judged.txt
 
-`accuracy/nist.py` does the same with the Statistical Reference Datasets of the American National Institute of Standards and Technology, in exact fractions. Michelson and Longley are read from StatsDirect's Example workbook:
+`accuracy/nist.py` does the same with the Statistical Reference Datasets of the American National Institute of Standards and Technology, in exact fractions. An answer is held against the exact one for the data as published, which is NIST's certified value; the most that is possible is the exact answer for the data as a cell holds them. Michelson and Longley are read from StatsDirect's Example workbook:
 
     python nist.py make test.xlsx list.txt
     python nist.py judge test.xlsx excel.txt engine.txt

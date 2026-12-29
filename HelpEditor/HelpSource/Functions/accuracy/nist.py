@@ -38,8 +38,9 @@ def longley(b):
                     except ValueError: continue
                     if all(len(q) == 16 for q in cols): return grab(0), cols
     return None
-def solve(y, X):
-    A = [[F(1)] * len(y)] + [[F(v) for v in c] for c in X]; y = [F(v) for v in y]; p = len(A); M = [[sum(a * b for a, b in zip(A[i], A[j])) for j in range(p)] + [sum(a * b for a, b in zip(A[i], y))] + [F(int(i == j)) for j in range(p)] for i in range(p)]
+def published(v): return F(repr(v)) if isinstance(v, float) else F(v)          # the number as NIST gives it; F(v) is the number as a cell holds it
+def solve(y, X, num=published):
+    A = [[F(1)] * len(y)] + [[num(v) for v in c] for c in X]; y = [num(v) for v in y]; p = len(A); M = [[sum(a * b for a, b in zip(A[i], A[j])) for j in range(p)] + [sum(a * b for a, b in zip(A[i], y))] + [F(int(i == j)) for j in range(p)] for i in range(p)]
     for i in range(p):
         k = next(k for k in range(i, p) if M[k][i]); M[i], M[k] = M[k], M[i]; q = M[i][i]; M[i] = [v / q for v in M[i]]
         for k in range(p):
@@ -47,14 +48,14 @@ def solve(y, X):
     beta = [M[i][p] for i in range(p)]; sse = sum((v - sum(b * A[i][r] for i, b in enumerate(beta))) ** 2 for r, v in enumerate(y)); m = sum(y) / len(y); sst = sum((v - m) ** 2 for v in y); df = len(y) - p; s2 = sse / df
     root = lambda f: (Decimal(f.numerator) / Decimal(f.denominator)).sqrt()
     return beta, [root(s2 * M[i][p + 1 + i]) for i in range(p)], root(s2), 1 - sse / sst
-def questions(path):
+def questions(path, num=published):          # with the exact answers for the data as published: NIST's certified values
     b, uni, reg = data(path); lo = longley(b); cells = []; ask = []; c = 1; dec = lambda f: Decimal(f.numerator) / Decimal(f.denominator)
     if lo: reg['Longley'] = lo
     for n, v in uni.items():
-        L = letters(c); c += 1; cells += [f'{L}{i}\t{repr(x)}' for i, x in enumerate(v, 1)]; f = [F(x) for x in v]; m = sum(f) / len(f); ss = sum((x - m) ** 2 for x in f); R = f'{L}1:{L}{len(v)}'
+        L = letters(c); c += 1; cells += [f'{L}{i}\t{repr(x)}' for i, x in enumerate(v, 1)]; f = [num(x) for x in v]; m = sum(f) / len(f); ss = sum((x - m) ** 2 for x in f); R = f'{L}1:{L}{len(v)}'
         ask += [(n, 'mean', f'AVERAGE({R})', dec(m)), (n, 'standard deviation', f'_xlfn.STDEV.S({R})', dec(ss / (len(f) - 1)).sqrt()), (n, 'sum of squares', f'DEVSQ({R})', dec(ss))]
     for n, (y, X) in reg.items():
-        L = letters(c); a, z = letters(c + 1), letters(c + len(X)); k = len(y); cells += [f'{letters(c + j)}{i}\t{repr(v)}' for j, q in enumerate([y] + X) for i, v in enumerate(q, 1)]; c += 1 + len(X); beta, se, s, r2 = solve(y, X); p = len(X); line = f'LINEST({L}1:{L}{k},{a}1:{z}{k})'; fit = line[:-1] + ',TRUE,TRUE)'          # the coefficients are asked without the statistics
+        L = letters(c); a, z = letters(c + 1), letters(c + len(X)); k = len(y); cells += [f'{letters(c + j)}{i}\t{repr(v)}' for j, q in enumerate([y] + X) for i, v in enumerate(q, 1)]; c += 1 + len(X); beta, se, s, r2 = solve(y, X, num); p = len(X); line = f'LINEST({L}1:{L}{k},{a}1:{z}{k})'; fit = line[:-1] + ',TRUE,TRUE)'          # the coefficients are asked without the statistics
         ask += [(n, f'b{i}', f'INDEX({line},1,{p + 1 - i})', dec(beta[i])) for i in range(p + 1)] + [(n, f'se{i}', f'INDEX({fit},2,{p + 1 - i})', se[i]) for i in range(p + 1)] + [(n, 'r squared', f'INDEX({fit},3,1)', dec(r2)), (n, 'residual sd', f'INDEX({fit},3,2)', s)]
     return cells, ask
 if __name__ == '__main__':
@@ -67,6 +68,6 @@ if __name__ == '__main__':
             except ValueError: return v
             if e == 0: return 'exact' if x == 0 else f'{float(x):.0e} for 0'
             return min(15.0, round(-math.log10(abs((x - e) / e)), 1)) if x != e else 15.0
-        for i, (n, w, f, e) in enumerate(ask, 1): by.setdefault(n, []).append((w, figures(ex.get(str(2000 + i), '-'), e), figures(en.get(f, '-'), e)))
-        print('right figures (15 = all): Excel for Windows / new engine')
-        for n, l in by.items(): print(f'{n:10}', '; '.join(f'{w} {a} / {b}' for w, a, b in l))
+        for i, ((n, w, f, e), (_, _, _, h)) in enumerate(zip(ask, questions(sys.argv[2], F)[1]), 1): by.setdefault(n, []).append((w, figures(h, e), figures(ex.get(str(2000 + i), '-'), e), figures(en.get(f, '-'), e)))
+        print("figures that agree with NIST's certified values: the most that is possible with the data as cells hold them / Excel for Windows / new engine")
+        for n, l in by.items(): print(f'{n:10}', '; '.join(f'{w} {h} / {a} / {b}' for w, h, a, b in l))
