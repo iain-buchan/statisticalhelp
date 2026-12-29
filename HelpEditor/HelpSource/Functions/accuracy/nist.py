@@ -54,8 +54,8 @@ def questions(path):
         L = letters(c); c += 1; cells += [f'{L}{i}\t{repr(x)}' for i, x in enumerate(v, 1)]; f = [F(x) for x in v]; m = sum(f) / len(f); ss = sum((x - m) ** 2 for x in f); R = f'{L}1:{L}{len(v)}'
         ask += [(n, 'mean', f'AVERAGE({R})', dec(m)), (n, 'standard deviation', f'_xlfn.STDEV.S({R})', dec(ss / (len(f) - 1)).sqrt()), (n, 'sum of squares', f'DEVSQ({R})', dec(ss))]
     for n, (y, X) in reg.items():
-        L = letters(c); a, z = letters(c + 1), letters(c + len(X)); k = len(y); cells += [f'{letters(c + j)}{i}\t{repr(v)}' for j, q in enumerate([y] + X) for i, v in enumerate(q, 1)]; c += 1 + len(X); beta, se, s, r2 = solve(y, X); p = len(X); fit = f'LINEST({L}1:{L}{k},{a}1:{z}{k},TRUE,TRUE)'
-        ask += [(n, f'b{i}', f'INDEX({fit},1,{p + 1 - i})', dec(beta[i])) for i in range(p + 1)] + [(n, f'se{i}', f'INDEX({fit},2,{p + 1 - i})', se[i]) for i in range(p + 1)] + [(n, 'r squared', f'INDEX({fit},3,1)', dec(r2)), (n, 'residual sd', f'INDEX({fit},3,2)', s)]
+        L = letters(c); a, z = letters(c + 1), letters(c + len(X)); k = len(y); cells += [f'{letters(c + j)}{i}\t{repr(v)}' for j, q in enumerate([y] + X) for i, v in enumerate(q, 1)]; c += 1 + len(X); beta, se, s, r2 = solve(y, X); p = len(X); line = f'LINEST({L}1:{L}{k},{a}1:{z}{k})'; fit = line[:-1] + ',TRUE,TRUE)'          # the coefficients are asked without the statistics
+        ask += [(n, f'b{i}', f'INDEX({line},1,{p + 1 - i})', dec(beta[i])) for i in range(p + 1)] + [(n, f'se{i}', f'INDEX({fit},2,{p + 1 - i})', se[i]) for i in range(p + 1)] + [(n, 'r squared', f'INDEX({fit},3,1)', dec(r2)), (n, 'residual sd', f'INDEX({fit},3,2)', s)]
     return cells, ask
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8'); cells, ask = questions(sys.argv[2])
