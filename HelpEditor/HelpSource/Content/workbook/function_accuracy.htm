@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:sdh="https://raw.githubusercontent.com/iain-buchan/statisticalhelp/master/HelpEditor/Schema/StatsDirectHelp.xsd">
+    <head><title>Accuracy of worksheet functions</title>
+        <link rel="StyleSheet" href="../resources/Stylesheets/STATSDIRECT.css" type="text/css" />
+        <meta name="description" content="How the worksheet functions of StatsDirect are tested, and where their answers are more accurate than those of Microsoft Excel." />
+    </head>
+    <body>
+        <h1><sdh:keyword term="Accuracy: worksheet functions" />Accuracy of Worksheet Functions</h1>
+        <p>&#160;</p>
+        <p>This page describes the worksheet of StatsDirect for Mac. Its functions use the numerical methods of the StatsDirect analyses, in <a href="../basics/precision.htm">double precision</a>.</p>
+        <p>&#160;</p>
+        <h2>How the functions are tested</h2>
+        <p>The answers are compared with those of Microsoft Excel. The probability functions are also judged by an independent calculation in 60 figure arithmetic: 7,451 formulas, with probabilities down to 1E-300 and up to 1,000,000 degrees of freedom. StatsDirect is right to at least 12 significant figures in all but one of them. Means, standard deviations and regression are tested with the <a href="https://www.itl.nist.gov/div898/strd/" target="_blank" rel="noopener noreferrer">reference data sets</a> of the American National Institute of Standards and Technology.</p>
+        <p>&#160;</p>
+        <h2>Where StatsDirect is more accurate than Excel</h2>
+        <p>With probabilities from 0.000001 to 0.999999 and up to 10,000 degrees of freedom, Excel is right to at least 9 significant figures, which is enough for nearly every purpose. It is less accurate further out in the tails, with very many degrees of freedom and very close to 0. StatsDirect's answers in this table are right to every figure shown.</p>
+        <p>&#160;</p>
+        <table style="margin-left: 0;margin-right: auto;">
+            <tr>
+                <td><b>Formula</b></td>
+                <td style="text-align: right;padding-left: 1em;"><b>StatsDirect</b></td>
+                <td style="text-align: right;padding-left: 1em;"><b>Excel</b></td>
+            </tr>
+            <tr>
+                <td>=CHISQ.INV.RT(1E-12,1)</td>
+                <td style="text-align: right;padding-left: 1em;">50.8441279118</td>
+                <td style="text-align: right;padding-left: 1em;">50.8441713324</td>
+            </tr>
+            <tr>
+                <td>=CHISQ.INV.RT(1E-20,1)</td>
+                <td style="text-align: right;padding-left: 1em;">87.1617334269</td>
+                <td style="text-align: right;padding-left: 1em;">#NUM!</td>
+            </tr>
+            <tr>
+                <td>=T.INV.2T(1E-100,1000)</td>
+                <td style="text-align: right;padding-left: 1em;">23.9760788687</td>
+                <td style="text-align: right;padding-left: 1em;">58.5130768693</td>
+            </tr>
+            <tr>
+                <td>=F.INV(1E-50,1000,4)</td>
+                <td style="text-align: right;padding-left: 1em;">0.0147733015017</td>
+                <td style="text-align: right;padding-left: 1em;">0.000428840092883</td>
+            </tr>
+            <tr>
+                <td>=F.INV.RT(1E-12,2,1000)</td>
+                <td style="text-align: right;padding-left: 1em;">28.4087546068</td>
+                <td style="text-align: right;padding-left: 1em;">28.4087955326</td>
+            </tr>
+            <tr>
+                <td>=BETA.INV(1E-15,10000,1)</td>
+                <td style="text-align: right;padding-left: 1em;">0.996552080135</td>
+                <td style="text-align: right;padding-left: 1em;">#NUM!</td>
+            </tr>
+            <tr>
+                <td>=CONFIDENCE.NORM(1E-12,15,30)</td>
+                <td style="text-align: right;padding-left: 1em;">19.5276972359</td>
+                <td style="text-align: right;padding-left: 1em;">19.5276637287</td>
+            </tr>
+            <tr>
+                <td>=F.DIST.RT(100,2,1000000)</td>
+                <td style="text-align: right;padding-left: 1em;">3.75745835195E-44</td>
+                <td style="text-align: right;padding-left: 1em;">0</td>
+            </tr>
+            <tr>
+                <td>=ERF(6,7)</td>
+                <td style="text-align: right;padding-left: 1em;">2.15196948742E-17</td>
+                <td style="text-align: right;padding-left: 1em;">0</td>
+            </tr>
+            <tr>
+                <td>=FISHER(1E-10)</td>
+                <td style="text-align: right;padding-left: 1em;">1E-10</td>
+                <td style="text-align: right;padding-left: 1em;">1.00000008264E-10</td>
+            </tr>
+            <tr>
+                <td>=GAUSS(1E-10)</td>
+                <td style="text-align: right;padding-left: 1em;">3.98942280401E-11</td>
+                <td style="text-align: right;padding-left: 1em;">3.98943100777E-11</td>
+            </tr>
+        </table>
+        <p>&#160;</p>
+        <p>The next table gives the number of significant figures that are right, up to 15. For a regression it is that of the least accurate coefficient (function LINEST).</p>
+        <p>&#160;</p>
+        <table style="margin-left: 0;margin-right: auto;">
+            <tr>
+                <td><b>Reference data set</b></td>
+                <td style="text-align: right;padding-left: 1em;"><b>StatsDirect</b></td>
+                <td style="text-align: right;padding-left: 1em;"><b>Excel</b></td>
+            </tr>
+            <tr>
+                <td>Longley, regression</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+                <td style="text-align: right;padding-left: 1em;">13</td>
+            </tr>
+            <tr>
+                <td>Wampler 1, regression</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+                <td style="text-align: right;padding-left: 1em;">9</td>
+            </tr>
+            <tr>
+                <td>Wampler 2, regression</td>
+                <td style="text-align: right;padding-left: 1em;">not calculated</td>
+                <td style="text-align: right;padding-left: 1em;">12</td>
+            </tr>
+            <tr>
+                <td>Wampler 3, regression</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+                <td style="text-align: right;padding-left: 1em;">9</td>
+            </tr>
+            <tr>
+                <td>Wampler 4, regression</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+                <td style="text-align: right;padding-left: 1em;">8</td>
+            </tr>
+            <tr>
+                <td>Wampler 5, regression</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+                <td style="text-align: right;padding-left: 1em;">6</td>
+            </tr>
+            <tr>
+                <td>Michelson, standard deviation</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+            </tr>
+            <tr>
+                <td>NumAcc1, standard deviation</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+            </tr>
+            <tr>
+                <td>NumAcc2, standard deviation</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+                <td style="text-align: right;padding-left: 1em;">14</td>
+            </tr>
+            <tr>
+                <td>NumAcc3, standard deviation</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+                <td style="text-align: right;padding-left: 1em;">14</td>
+            </tr>
+            <tr>
+                <td>NumAcc4, standard deviation</td>
+                <td style="text-align: right;padding-left: 1em;">15</td>
+                <td style="text-align: right;padding-left: 1em;">12</td>
+            </tr>
+        </table>
+        <p>&#160;</p>
+        <h2>What is not calculated</h2>
+        <p>StatsDirect marks an answer that it cannot vouch for with ≈, for viewing only, or does not calculate it. An example is Wampler 2, where the answer depends on the last figures of the data.</p>
+        <p>&#160;</p>
+        <h2>Other tests of Excel</h2>
+        <p>These comparisons were made with Excel for Windows 16.0 (build 20625) in December 2026. Others have tested earlier versions: <a href="../references/reference_list.htm#ref-mccullough-1999">McCullough and Wilson (1999)</a>, <a href="../references/reference_list.htm#ref-knusel-2005">Knüsel (2005)</a>, <a href="../references/reference_list.htm#ref-mccullough-2008">McCullough and Heiser (2008)</a> and <a href="../references/reference_list.htm#ref-melard-2014">Mélard (2014)</a>.</p>
+    </body>
+</html>

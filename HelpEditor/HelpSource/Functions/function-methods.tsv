@@ -1,0 +1,45 @@
+function	method	references	described on	example	exact	StatsDirect	Excel	formulas tested	least right figures, StatsDirect	least right figures, Excel, ordinary arguments	least right figures, Excel
+NORM.S.DIST	Error function and its complement by the Chebyshev series of Fullerton (1977). The smaller tail is calculated directly.	fullerton-1977	distributions/normal.htm					60	12	15	12
+NORM.DIST	Error function and its complement by the Chebyshev series of Fullerton (1977). The smaller tail is calculated directly.	fullerton-1977	distributions/normal.htm					30	12	15	12
+LOGNORM.DIST	Error function and its complement by the Chebyshev series of Fullerton (1977). The smaller tail is calculated directly.	fullerton-1977	distributions/normal.htm					10	12	14	12
+GAUSS	Error function by the Chebyshev series of Fullerton (1977), so that figures are kept near 0.	fullerton-1977	distributions/normal.htm	=GAUSS(1E-10)	3.98942280401433E-11	3.98942280401433E-11	3.98943100776705E-11	30	15		5
+PHI	The formula of the density.		distributions/normal.htm					30	13		15
+ERF	Chebyshev series of Fullerton (1977). Between two limits, from the function or its complement, whichever loses nothing.	fullerton-1977	distributions/normal.htm	=ERF(6,7)	2.15196948742428E-17	2.15196948742428E-17	0	39	10	11	none
+ERF.PRECISE	Chebyshev series of Fullerton (1977).	fullerton-1977	distributions/normal.htm					30	15	15	15
+ERFC	Chebyshev series of Fullerton (1977).	fullerton-1977	distributions/normal.htm					28	14	15	15
+ERFC.PRECISE	Chebyshev series of Fullerton (1977).	fullerton-1977	distributions/normal.htm					28	14	15	15
+NORM.S.INV	Algorithm AS 241 of Wichura (1988).	wichura-1988	distributions/normal.htm					27	15	15	15
+NORM.INV	Algorithm AS 241 of Wichura (1988).	wichura-1988	distributions/normal.htm					27	14	15	14
+LOGNORM.INV	Algorithm AS 241 of Wichura (1988).	wichura-1988	distributions/normal.htm					27	14	15	14
+CONFIDENCE.NORM	Normal quantile by algorithm AS 241 of Wichura (1988).	wichura-1988	distributions/normal.htm	=CONFIDENCE.NORM(1E-12,15,30)	19.5276972359425	19.5276972359425	19.527663728728	81	15	9	none
+T.DIST	Incomplete beta function by the methods of DiDonato and Morris (1992). The smaller tail is calculated directly. Density by the method of Loader (2000).	didonato-1992 loader-2000	distributions/t.htm					252	13	13	13
+T.DIST.RT	Incomplete beta function by the methods of DiDonato and Morris (1992). The smaller tail is calculated directly.	didonato-1992	distributions/t.htm					81	13	13	13
+T.DIST.2T	Incomplete beta function by the methods of DiDonato and Morris (1992). The smaller tail is calculated directly.	didonato-1992	distributions/t.htm					81	13	13	13
+T.INV	Newton's method on the logarithm of the tail probability, from the incomplete beta function of DiDonato and Morris (1992).	didonato-1992	distributions/t.htm	=T.INV(1E-100,1000)	-23.9306170878264	-23.9306170878264	-58.17719725152	270	13	10	none
+T.INV.2T	Newton's method on the logarithm of the tail probability, from the incomplete beta function of DiDonato and Morris (1992).	didonato-1992	distributions/t.htm	=T.INV.2T(1E-100,1000)	23.9760788687023	23.9760788687023	58.5130768692995	270	13	10	none
+CONFIDENCE.T	Newton's method on the logarithm of the tail probability, from the incomplete beta function of DiDonato and Morris (1992).	didonato-1992	distributions/t.htm	=CONFIDENCE.T(1E-100,15,1000)	11.374246271081	11.374246271081	27.7790195699383	81	14	12	none
+CHISQ.DIST	As the F distribution with infinitely many denominator degrees of freedom: incomplete beta function by the methods of DiDonato and Morris (1992). The smaller tail is calculated directly. Density by the method of Loader (2000).	didonato-1992 loader-2000	distributions/chisq.htm					167	12	14	13
+CHISQ.DIST.RT	As the F distribution with infinitely many denominator degrees of freedom: incomplete beta function by the methods of DiDonato and Morris (1992). The smaller tail is calculated directly.	didonato-1992	distributions/chisq.htm					86	12	14	13
+CHISQ.INV	Newton's method on the logarithm of the tail probability, from the incomplete beta function of DiDonato and Morris (1992).	didonato-1992	distributions/chisq.htm					269	13	13	13
+CHISQ.INV.RT	Newton's method on the logarithm of the tail probability, from the incomplete beta function of DiDonato and Morris (1992).	didonato-1992	distributions/chisq.htm	=CHISQ.INV.RT(1E-15,1)	64.4304635201237	64.4304635201237	64.4320389693635	270	14	11	none
+F.DIST	Incomplete beta function by the methods of DiDonato and Morris (1992). The smaller tail is calculated directly. Density by the method of Loader (2000).	didonato-1992 loader-2000	distributions/f.htm					492	12	13	12
+F.DIST.RT	Incomplete beta function by the methods of DiDonato and Morris (1992). The smaller tail is calculated directly.	didonato-1992	distributions/f.htm	=F.DIST.RT(100,2,1000000)	3.75745835194921E-44	3.75745835194921E-44	0	248	12	12	none
+F.INV	Newton's method on the logarithm of the tail probability, from the incomplete beta function of DiDonato and Morris (1992).	didonato-1992	distributions/f.htm	=F.INV(1E-50,1000,4)	0.0147733015016873	0.0147733015016873	0.000428840092883425	805	13	11	0
+F.INV.RT	Newton's method on the logarithm of the tail probability, from the incomplete beta function of DiDonato and Morris (1992).	didonato-1992	distributions/f.htm	=F.INV.RT(1E-12,2,1000)	28.4087546068292	28.4087546068292	28.4087955325841	804	13	11	none
+BETA.DIST	Incomplete beta function by the methods of DiDonato and Morris (1992). The smaller tail is calculated directly. Density by the method of Loader (2000).	didonato-1992 loader-2000	distributions/f.htm					476	13	12	12
+BETA.INV	Newton's method on the logarithm of the tail probability, from the incomplete beta function of DiDonato and Morris (1992).	didonato-1992	distributions/f.htm	=BETA.INV(1E-15,10000,1)	0.996552080134768	0.996552080134768	#NUM!	1110	13	10	none
+GAMMA.DIST	As the F distribution with infinitely many denominator degrees of freedom: incomplete beta function by the methods of DiDonato and Morris (1992). The smaller tail is calculated directly. Density by the method of Loader (2000).	didonato-1992 loader-2000	distributions/chisq.htm					84	13	14	14
+GAMMA.INV	Newton's method on the logarithm of the tail probability, from the incomplete beta function of DiDonato and Morris (1992).	didonato-1992	distributions/chisq.htm					185	13	13	13
+BINOM.DIST	Cumulative: incomplete beta function by the methods of DiDonato and Morris (1992). One number: the method of Loader (2000).	didonato-1992 loader-2000						194	12	14	12
+BINOM.DIST.RANGE	Few numbers: their probabilities added. Many: from the cumulative probabilities of BINOM.DIST.							0			
+BINOM.INV	Halving, on the cumulative probability of BINOM.DIST.							0			
+NEGBINOM.DIST	Cumulative: incomplete beta function by the methods of DiDonato and Morris (1992). One number: the method of Loader (2000).	didonato-1992 loader-2000						93	12	14	13
+POISSON.DIST	Cumulative: incomplete beta function by the methods of DiDonato and Morris (1992). One number: the method of Loader (2000).	didonato-1992 loader-2000						50	13	15	13
+HYPGEOM.DIST	Each probability from that of its neighbour, outwards from the most probable number.							14	15	15	13
+GAMMA	Chebyshev series of Fullerton (1977).	fullerton-1977						14	13		15
+GAMMALN	Stirling's series and, for small numbers, a Taylor series (NIST Digital Library of Mathematical Functions, 5.11.1 and 5.7.3).							17	15		15
+GAMMALN.PRECISE	As GAMMALN.							17	15		15
+EXPON.DIST	The formula, in a form that keeps the figures near 0.							16	15	15	15
+WEIBULL.DIST	The formula, in a form that keeps the figures near 0.							48	15	15	13
+FISHER	The inverse hyperbolic tangent, which keeps the figures near 0.			=FISHER(1E-10)	1E-10	1E-10	1.00000008264037E-10	8	15		none
+FISHERINV	The hyperbolic tangent, which keeps the figures near 0.			=FISHERINV(1E-10)	1E-10	1E-10	1.00000008264037E-10	8	15		none
