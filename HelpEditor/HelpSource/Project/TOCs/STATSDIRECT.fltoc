@@ -98,6 +98,9 @@
         <TocEntry
           Title="Worksheet Learn and AI Assist"
           Link="/Content/basics/worksheet_ai.htm" />
+        <TocEntry
+          Title="Worksheet functions"
+          Link="/Content/workbook/worksheet_functions.htm" />
       </TocEntry>
       <TocEntry
         Title="Missing data"

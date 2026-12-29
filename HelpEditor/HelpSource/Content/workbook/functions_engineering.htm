@@ -1,0 +1,398 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:sdh="https://raw.githubusercontent.com/iain-buchan/statisticalhelp/master/HelpEditor/Schema/StatsDirectHelp.xsd">
+    <head><title>Functions: Engineering</title>
+        <link rel="StyleSheet" href="../resources/Stylesheets/STATSDIRECT.css" type="text/css" />
+        <meta name="description" content="Engineering workbook functions in StatsDirect, such as CONVERT, ERF, BIN2DEC and COMPLEX: what each one takes and returns." />
+    </head>
+    <body>
+        <h1><sdh:keyword term="Functions: Engineering" />Workbook Functions: Engineering</h1>
+        <p>&#160;</p>
+        <p>Where an entry says that a result is for viewing only, StatsDirect for Mac marks it ≈ and does not use it in an analysis.</p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BESSELI</span><span style="color: #000000;">(x, order)</span>
+        </p>
+        <p><span style="color: #000000;">Modified Bessel function I of x.</span>
+        </p>
+        <p><span style="color: #000000;">On Mac the result is for viewing only (≈).</span>
+        </p>
+        <p><span style="color: #000000;">See also: BESSELJ, BESSELK</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BESSELJ</span><span style="color: #000000;">(x, order)</span>
+        </p>
+        <p><span style="color: #000000;">Bessel function J of x.</span>
+        </p>
+        <p><span style="color: #000000;">On Mac the result is for viewing only (≈).</span>
+        </p>
+        <p><span style="color: #000000;">See also: BESSELI, BESSELY</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BESSELK</span><span style="color: #000000;">(x, order)</span>
+        </p>
+        <p><span style="color: #000000;">Modified Bessel function K of x.</span>
+        </p>
+        <p><span style="color: #000000;">On Mac the result is for viewing only (≈).</span>
+        </p>
+        <p><span style="color: #000000;">See also: BESSELI, BESSELY</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BESSELY</span><span style="color: #000000;">(x, order)</span>
+        </p>
+        <p><span style="color: #000000;">Bessel function Y of x.</span>
+        </p>
+        <p><span style="color: #000000;">On Mac the result is for viewing only (≈).</span>
+        </p>
+        <p><span style="color: #000000;">See also: BESSELJ, BESSELK</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BIN2DEC</span><span style="color: #000000;">(binary number)</span>
+        </p>
+        <p><span style="color: #000000;">Changes a binary number into a decimal one.</span>
+        </p>
+        <p><span style="color: #000000;">See also: DEC2BIN</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BIN2HEX</span><span style="color: #000000;">(binary number [,digits])</span>
+        </p>
+        <p><span style="color: #000000;">Changes a binary number into a hexadecimal one, as text.</span>
+        </p>
+        <p><span style="color: #000000;">See also: HEX2BIN</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BIN2OCT</span><span style="color: #000000;">(binary number [,digits])</span>
+        </p>
+        <p><span style="color: #000000;">Changes a binary number into an octal one, as text.</span>
+        </p>
+        <p><span style="color: #000000;">See also: OCT2BIN</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BITAND</span><span style="color: #000000;">(number 1, number 2)</span>
+        </p>
+        <p><span style="color: #000000;">Number made of the bits that are 1 in both numbers.</span>
+        </p>
+        <p><span style="color: #000000;">See also: BITOR, BITXOR</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BITLSHIFT</span><span style="color: #000000;">(number, bits)</span>
+        </p>
+        <p><span style="color: #000000;">Moves the bits of the number to the left: each step doubles it.</span>
+        </p>
+        <p><span style="color: #000000;">See also: BITRSHIFT</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BITOR</span><span style="color: #000000;">(number 1, number 2)</span>
+        </p>
+        <p><span style="color: #000000;">Number made of the bits that are 1 in either number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: BITAND, BITXOR</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BITRSHIFT</span><span style="color: #000000;">(number, bits)</span>
+        </p>
+        <p><span style="color: #000000;">Moves the bits of the number to the right: each step halves it, without the remainder.</span>
+        </p>
+        <p><span style="color: #000000;">See also: BITLSHIFT</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">BITXOR</span><span style="color: #000000;">(number 1, number 2)</span>
+        </p>
+        <p><span style="color: #000000;">Number made of the bits that differ between the numbers.</span>
+        </p>
+        <p><span style="color: #000000;">See also: BITAND, BITOR</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">COMPLEX</span><span style="color: #000000;">(real part, imaginary part [,suffix])</span>
+        </p>
+        <p><span style="color: #000000;">Makes a complex number, such as "3+4i", for the functions whose names begin with IM.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMAGINARY, IMREAL</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">CONVERT</span><span style="color: #000000;">(number, from unit, to unit)</span>
+        </p>
+        <p><span style="color: #000000;">Changes a number from one unit to another, such as CONVERT(A2,"lbm","kg") or CONVERT(A2,"F","C"). Upper and lower case count.</span>
+        </p>
+        <p><span style="color: #000000;">See also: <a href="../data_preparation/conversion_factors.htm">conversion factors</a></span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DEC2BIN</span><span style="color: #000000;">(number [,digits])</span>
+        </p>
+        <p><span style="color: #000000;">Changes a decimal number into a binary one, as text.</span>
+        </p>
+        <p><span style="color: #000000;">See also: BASE, BIN2DEC</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DEC2HEX</span><span style="color: #000000;">(number [,digits])</span>
+        </p>
+        <p><span style="color: #000000;">Changes a decimal number into a hexadecimal one, as text.</span>
+        </p>
+        <p><span style="color: #000000;">See also: BASE, HEX2DEC</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DEC2OCT</span><span style="color: #000000;">(number [,digits])</span>
+        </p>
+        <p><span style="color: #000000;">Changes a decimal number into an octal one, as text.</span>
+        </p>
+        <p><span style="color: #000000;">See also: BASE, OCT2DEC</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DELTA</span><span style="color: #000000;">(number 1 [,number 2])</span>
+        </p>
+        <p><span style="color: #000000;">1 if the numbers are equal, otherwise 0. The second is 0 unless you give it.</span>
+        </p>
+        <p><span style="color: #000000;">See also: GESTEP</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">ERF</span><span style="color: #000000;">(limit 1 [,limit 2])</span>
+        </p>
+        <p><span style="color: #000000;">Error function from 0 to the limit, or between the two limits.</span>
+        </p>
+        <p><span style="color: #000000;">See also: ERFC, NORM.S.DIST</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">ERF.PRECISE</span><span style="color: #000000;">(x)</span>
+        </p>
+        <p><span style="color: #000000;">Error function from 0 to x.</span>
+        </p>
+        <p><span style="color: #000000;">See also: ERF</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">ERFC</span><span style="color: #000000;">(x)</span>
+        </p>
+        <p><span style="color: #000000;">Complement of the error function: 1-ERF(x).</span>
+        </p>
+        <p><span style="color: #000000;">See also: ERF</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">ERFC.PRECISE</span><span style="color: #000000;">(x)</span>
+        </p>
+        <p><span style="color: #000000;">The same as ERFC.</span>
+        </p>
+        <p><span style="color: #000000;">See also: ERFC</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">GESTEP</span><span style="color: #000000;">(number [,limit])</span>
+        </p>
+        <p><span style="color: #000000;">1 if the number is at least the limit, otherwise 0. The limit is 0 unless you give it.</span>
+        </p>
+        <p><span style="color: #000000;">See also: DELTA</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">HEX2BIN</span><span style="color: #000000;">(hexadecimal number [,digits])</span>
+        </p>
+        <p><span style="color: #000000;">Changes a hexadecimal number into a binary one, as text.</span>
+        </p>
+        <p><span style="color: #000000;">See also: BIN2HEX</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">HEX2DEC</span><span style="color: #000000;">(hexadecimal number)</span>
+        </p>
+        <p><span style="color: #000000;">Changes a hexadecimal number into a decimal one.</span>
+        </p>
+        <p><span style="color: #000000;">See also: DEC2HEX</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">HEX2OCT</span><span style="color: #000000;">(hexadecimal number [,digits])</span>
+        </p>
+        <p><span style="color: #000000;">Changes a hexadecimal number into an octal one, as text.</span>
+        </p>
+        <p><span style="color: #000000;">See also: OCT2HEX</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMABS</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Absolute value (modulus) of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMARGUMENT</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMAGINARY</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Imaginary part of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: COMPLEX, IMREAL</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMARGUMENT</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Angle of a complex number in radians.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMABS</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMCONJUGATE</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Conjugate of a complex number: the sign of its imaginary part changes.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMAGINARY</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMCOS</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Cosine of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMSIN</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMCOSH</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Hyperbolic cosine of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMSINH</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMCOT</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Cotangent of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMTAN</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMCSC</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Cosecant of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMSEC, IMSIN</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMCSCH</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Hyperbolic cosecant of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMSECH, IMSINH</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMDIV</span><span style="color: #000000;">(complex number 1, complex number 2)</span>
+        </p>
+        <p><span style="color: #000000;">First complex number divided by the second.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMPRODUCT</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMEXP</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Exponential of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMLN</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMLN</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Natural logarithm of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMEXP, IMLOG10</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMLOG10</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Logarithm of a complex number to base 10.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMLN</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMLOG2</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Logarithm of a complex number to base 2.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMLN</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMPOWER</span><span style="color: #000000;">(complex number, power)</span>
+        </p>
+        <p><span style="color: #000000;">Complex number raised to a power.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMSQRT</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMPRODUCT</span><span style="color: #000000;">(complex number list)</span>
+        </p>
+        <p><span style="color: #000000;">Product of complex numbers.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMDIV, IMSUM</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMREAL</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Real part of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: COMPLEX, IMAGINARY</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMSEC</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Secant of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMCOS, IMCSC</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMSECH</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Hyperbolic secant of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMCOSH, IMCSCH</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMSIN</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Sine of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMCOS</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMSINH</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Hyperbolic sine of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMCOSH</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMSQRT</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Square root of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMPOWER</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMSUB</span><span style="color: #000000;">(complex number 1, complex number 2)</span>
+        </p>
+        <p><span style="color: #000000;">First complex number less the second.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMSUM</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMSUM</span><span style="color: #000000;">(complex number list)</span>
+        </p>
+        <p><span style="color: #000000;">Sum of complex numbers.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMSUB</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">IMTAN</span><span style="color: #000000;">(complex number)</span>
+        </p>
+        <p><span style="color: #000000;">Tangent of a complex number.</span>
+        </p>
+        <p><span style="color: #000000;">See also: IMCOT</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">OCT2BIN</span><span style="color: #000000;">(octal number [,digits])</span>
+        </p>
+        <p><span style="color: #000000;">Changes an octal number into a binary one, as text.</span>
+        </p>
+        <p><span style="color: #000000;">See also: BIN2OCT</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">OCT2DEC</span><span style="color: #000000;">(octal number)</span>
+        </p>
+        <p><span style="color: #000000;">Changes an octal number into a decimal one.</span>
+        </p>
+        <p><span style="color: #000000;">See also: DEC2OCT</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">OCT2HEX</span><span style="color: #000000;">(octal number [,digits])</span>
+        </p>
+        <p><span style="color: #000000;">Changes an octal number into a hexadecimal one, as text.</span>
+        </p>
+        <p><span style="color: #000000;">See also: HEX2OCT</span>
+        </p>
+    </body>
+</html>
