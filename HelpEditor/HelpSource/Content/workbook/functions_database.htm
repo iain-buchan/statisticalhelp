@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:sdh="https://raw.githubusercontent.com/iain-buchan/statisticalhelp/master/HelpEditor/Schema/StatsDirectHelp.xsd">
+    <head><title>Functions: Database</title>
+        <link rel="StyleSheet" href="../resources/Stylesheets/STATSDIRECT.css" type="text/css" />
+        <meta name="description" content="Database workbook functions in StatsDirect, such as DCOUNT, DSUM and DGET: what each one takes and returns." />
+    </head>
+    <body>
+        <h1><sdh:keyword term="Functions: Database" />Workbook Functions: Database</h1>
+        <p>&#160;</p>
+        <p>Each of these functions works on a table with a heading in its first row. Give the column by its heading in quotation marks or by its number. The criteria range has headings in its first row and the criteria below them: criteria beside each other must all be met, and of criteria below each other one is enough.</p>
+        <p>&#160;</p>
+        <p>On Mac, formulae work from version 1.4.0. Where an entry says that a result is for viewing only, StatsDirect for Mac marks it ≈ and does not use it in an analysis.</p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DAVERAGE</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">Mean of the numbers in a column of a table over the rows that meet the criteria.</span>
+        </p>
+        <p><span style="color: #000000;">See also: AVERAGEIFS, DSUM</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DCOUNT</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">Number of cells with numbers in a column of a table over the rows that meet the criteria.</span>
+        </p>
+        <p><span style="color: #000000;">See also: COUNTIFS, DCOUNTA</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DCOUNTA</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">Number of cells that are not empty in a column of a table over the rows that meet the criteria.</span>
+        </p>
+        <p><span style="color: #000000;">See also: COUNTIFS, DCOUNT</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DGET</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">The one value in a column of a table from the row that meets the criteria. #VALUE! if no row meets them and #NUM! if several do.</span>
+        </p>
+        <p><span style="color: #000000;">See also: XLOOKUP</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DMAX</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">Largest number in a column of a table over the rows that meet the criteria.</span>
+        </p>
+        <p><span style="color: #000000;">See also: DMIN, MAXIFS</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DMIN</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">Smallest number in a column of a table over the rows that meet the criteria.</span>
+        </p>
+        <p><span style="color: #000000;">See also: DMAX, MINIFS</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DPRODUCT</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">Product of the numbers in a column of a table over the rows that meet the criteria.</span>
+        </p>
+        <p><span style="color: #000000;">See also: PRODUCT</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DSTDEV</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">Standard deviation of a sample: the numbers in a column of a table over the rows that meet the criteria.</span>
+        </p>
+        <p><span style="color: #000000;">See also: DSTDEVP, STDEV.S</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DSTDEVP</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">Standard deviation of a population: the numbers in a column of a table over the rows that meet the criteria.</span>
+        </p>
+        <p><span style="color: #000000;">See also: DSTDEV, STDEV.P</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DSUM</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">Sum of the numbers in a column of a table over the rows that meet the criteria.</span>
+        </p>
+        <p><span style="color: #000000;">See also: SUMIFS</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DVAR</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">Variance of a sample: the numbers in a column of a table over the rows that meet the criteria.</span>
+        </p>
+        <p><span style="color: #000000;">See also: DVARP, VAR.S</span>
+        </p>
+        <p>&#160;</p>
+        <p><span style="font-weight: bold;color: #000000;">DVARP</span><span style="color: #000000;">(table, column, criteria range)</span>
+        </p>
+        <p><span style="color: #000000;">Variance of a population: the numbers in a column of a table over the rows that meet the criteria.</span>
+        </p>
+        <p><span style="color: #000000;">See also: DVAR, VAR.P</span>
+        </p>
+    </body>
+</html>
