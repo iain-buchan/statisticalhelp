@@ -143,6 +143,8 @@
         <p>&#160;</p>
         <p>- here Conover (1999) describes how three people ran their own separate scoring systems for predicting the outcomes of basketball games; the table above shows 1 if they predicted the outcome correctly and 0 if not for 12 games. Whenever binary data is used StatsDirect will run the Cochran variant of this test - providing the T<sub>1</sub> statistic above, which is equal to Q. If there are fewer than 25 blocks with at least one observation then the chi-square approximation may be weak, therefore you should select the "Simulate Exact P" option.</p>
         <p>&#160;</p>
+        <p>If your values have more decimal places than you measured, round them first: see <a href="nonmarametric_methods.htm#ties-and-rounding">ties and rounding</a>.</p>
+        <p>&#160;</p>
         <p><u>Technical Validation</u>
         </p>
         <p>The overall test statistic is T<sub>2</sub>  calculated as above (<a href="../references/reference_list.htm#ref-iman-1980">Iman and Davenport, 1980</a>). T<sub>2</sub> is approximately distributed as an F random variable with k-1 numerator and (b-1)(k-1) denominator degrees of freedom, this is how the P value is derived. Older literature and some software uses an alternative statistic that is tested against a chi-square distribution, the method used in StatsDirect is more accurate (<a href="../references/reference_list.htm#ref-conover-1999">Conover, 1999</a>). A simulated exact P is provided as an option - this permutes the blocks at random and provides a Monte Carlo P value with the margin of simulation error expressed as a 99% confidence interval.</p>

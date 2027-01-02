@@ -61,6 +61,11 @@
             </li>
         </ul>
         <p>&#160;</p>
+        <p><a name="ties-and-rounding" id="ties-and-rounding"></a><u>Ties and rounding</u>
+        </p>
+        <p>Values that your measurement cannot tell apart should share a rank (<a href="../references/reference_list.htm#ref-neuhauser-2009">Neuhäuser and Ruxton, 2009</a>). If your values have more decimal places than you measured, round them before you use a rank-based method, for example with the worksheet function <a href="../workbook/functions_arithmetic.htm">ROUND</a>. Choose the number of places from the measurement, not from the result.</p>
+        <p>You do not need to round to remove the computer's own error. For example, 0.4 - 0.3 and 0.3 - 0.2 are stored as slightly different numbers, and StatsDirect ranks them as ties.</p>
+        <p>&#160;</p>
         <p>The numerical methods used in rank-based calculations have progressed in recent years. StatsDirect utilises modern developments, including some calculations of exact probability in the presence of tied data. An excellent account of nonparametric methods is given by <a href="../references/reference_list.htm#ref-conover-1999">Conover (1999)</a>.</p>
     </body>
 </html>

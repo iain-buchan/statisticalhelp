@@ -34,6 +34,8 @@
             <li>measurement scale of D<sub>i</sub> is at least interval</li>
         </ul>
         <p>&#160;</p>
+        <p>If your values or their differences have more decimal places than you measured, round them first: see <a href="nonmarametric_methods.htm#ties-and-rounding">ties and rounding</a>.</p>
+        <p>&#160;</p>
         <p><u>Technical Validation</u>
         </p>
         <p>Exact permutational probability associated with the test statistic is calculated for up to 200 non-zero differences (pairs that do not differ are set aside before ranking). A normal approximation is used with more than 200 non-zero differences. Differences that are equal but for rounding in the computer's arithmetic, such as 0.4 - 0.3 and 0.3 - 0.2, are ranked as ties; in R, wilcox.test does this only with its digits.rank option. Note that StatsDirect uses more accurate methods than some other statistical software for calculating probabilities associated with this statistic, therefore, you may notice a difference in results, especially where there are tied observations - you should find that StatsDirect and StatXact give the same answers. Confidence limits are calculated using the exact critical value k from the signed rank distribution for samples of 4 to 199 observations, or by calculating the normal approximation K* for samples of 200 or more observations; the exact confidence level attained is evaluated for samples of up to 1000 observations (<a href="../references/reference_list.htm#ref-conover-1999">Conover, 1999</a>; <a href="../references/reference_list.htm#ref-neumann-1988">Neumann, 1988</a>).</p>
